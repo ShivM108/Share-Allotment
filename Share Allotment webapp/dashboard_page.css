@@ -1,0 +1,69 @@
+/* dashboard_page.css - Page-specific styles for Dashboard */
+/* 1) Typography override for this page */
+body {
+    font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Noto Sans Devanagari", Helvetica, Arial !important
+    }
+/* 2) Layout helpers */
+.has-bottom-nav {
+    padding-bottom: 76px;
+    /* space for bottom nav */
+    }
+/* 3) Cards & list tuning for issues */
+.PublicIssueList .IssueCard {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast)
+    }
+.PublicIssueList .IssueCard:hover {
+    transform: translatey(-2px);
+    box-shadow: var(--shadow-md)
+    }
+/* 4) Tabs styling alignment with theme */
+.IssueFilterTabs .nav-link {
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted)
+    }
+.IssueFilterTabs .nav-link.active {
+    color: var(--color-info);
+    border-bottom-color: var(--color-info);
+    background: transparent
+    }
+/* 5) Searchbar width in toolbar */
+.card-header .searchbar {
+    min-width: 240px
+    }
+@media (max-width: 576px) {
+    .card-header .searchbar {
+        min-width: 160px
+        }
+    }
+/* 6) Bottom nav aesthetics */
+.bottom-nav {
+    border-top: 1px solid var(--border-color)
+    }
+.bottom-nav .nav-link {
+    color: var(--text-default)
+    }
+.bottom-nav .nav-link.active {
+    color: var(--color-info)
+    }
+/* 7) Chart container spacing */
+#issuesChart {
+    width: 100% !important
+    }
+/* 8) Empty state image responsiveness */
+#issuesEmpty img {
+    max-width: 60%
+    }
+@media (max-width: 768px) {
+    #issuesEmpty img {
+        max-width: 90%
+        }
+    }
+/* 9) Registrar status table */
+.table th, .table td {
+    vertical-align: middle
+    }
+/* 10) Minor utility */
+.pointer {
+    cursor: pointer
+    }

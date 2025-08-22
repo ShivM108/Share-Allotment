@@ -1,0 +1,53 @@
+/* News Feed Page Specific Styles (news_feed.css) */
+/* Brand font override for this page (keeps Nepali fallback) */
+body {
+    font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Noto Sans Devanagari", Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"
+    }
+/* Clamp article titles to two lines */
+.ArticleTitle.clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden
+    }
+/* Hover state for announcement cards */
+.AnnouncementListItem:hover {
+    box-shadow: var(--shadow-md);
+    cursor: pointer
+    }
+/* Utility for hover shadow (in case class present) */
+.hover-shadow:hover {
+    box-shadow: var(--shadow-md)
+    }
+/* Make the filter card header sticky on small screens for better UX */
+@media (max-width: 576px) {
+    .PageHeader {
+        position: sticky;
+        top: 56px;
+        z-index: var(--z-stickybar)
+        }
+    }
+/* Adjust grid gaps in list for compact look */
+#announcementList.u-grid {
+    gap: var(--space-2)
+    }
+/* Skeleton height variations if needed */
+#listSkeleton .card.skeleton {
+    height: 96px
+    }
+/* Chart container height */
+#newsChart {
+    min-height: 220px
+    }
+/* Empty state image responsiveness */
+#emptyState img {
+    max-width: 420px;
+    width: 100%;
+    height: auto
+    }
+/* Pagination info alignment on small screens */
+@media (max-width: 576px) {
+    #paginationInfo {
+        margin-bottom: var(--space-2)
+        }
+    }

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html class="lang-en" lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Add/Edit BOID • SEBON Allotment Tracker
+  </title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Global Theme CSS -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page-specific CSS -->
+  <link href="add_boid.css" rel="stylesheet"/>
+ </head>
+ <body class="page page--grid-bg d-flex flex-column min-vh-100">
+  <!-- Header/Navbar (Included on this page) -->
+  <style>
+   .ri-navbar { background:#FFFFFF; border-bottom:1px solid #eee; }
+    .ri-navbar .navbar-brand span { color:#000000; }
+    .ri-navbar .nav-link, .ri-navbar .navbar-text { color:#000000; }
+    .ri-navbar .nav-link:hover { color:#000000; opacity:.8; }
+    .ri-quick-btn { border-color:#000000; color:#000000; }
+    .ri-quick-btn:hover { background:rgba(0,0,0,0.06); color:#000000; }
+  </style>
+  <nav class="navbar navbar-expand-lg ri-navbar sticky-top">
+   <div class="container-fluid">
+    <button aria-controls="riSidebar" aria-label="Open Menu" class="btn" data-bs-target="#riSidebar" data-bs-toggle="offcanvas" type="button">
+     <i class="fa fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center ms-2" href="./dashboard_page.html">
+     <img alt="SEBON" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold">
+      SEBON Allotment Tracker
+     </span>
+    </a>
+    <button aria-controls="riNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#riNav" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="riNav">
+     <!-- Optional search -->
+     <form action="./dashboard_page.html" class="d-none d-md-flex ms-lg-4 me-auto" role="search">
+      <input aria-label="Search" class="form-control" placeholder="Search issues or companies" type="search"/>
+     </form>
+     <div class="d-flex align-items-center gap-2">
+      <a class="btn btn-outline-dark ri-quick-btn d-none d-md-inline-flex" href="./issue_details.html">
+       Check Result
+      </a>
+      <button aria-label="Notifications" class="btn">
+       <i class="fa fa-bell">
+       </i>
+      </button>
+      <!-- Language -->
+      <div class="dropdown">
+       <button aria-expanded="false" class="btn dropdown-toggle" data-bs-toggle="dropdown">
+        <i class="fa fa-globe me-1">
+        </i>
+        EN
+       </button>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" data-lang="en" href="./language_selection.html">
+          English
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" data-lang="ne" href="./language_selection.html">
+          नेपाली
+         </a>
+        </li>
+       </ul>
+      </div>
+      <!-- Profile -->
+      <div class="dropdown">
+       <button aria-expanded="false" class="btn dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
+        <i class="fa fa-user me-2">
+        </i>
+        Profile
+       </button>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./manage_boids.html">
+          <i class="fa fa-id-card me-2">
+          </i>
+          My BOIDs
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./settings_page.html">
+          <i class="fa fa-gear me-2">
+          </i>
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./dashboard_page.html">
+          <i class="fa fa-door-open me-2">
+          </i>
+          Exit
+         </a>
+        </li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Sidebar (Offcanvas) included on this page) -->
+  <style>
+   /* Sidebar styles scoped to .ri-sidebar */
+    .ri-sidebar { background:#FFFFFF; color:#000000; width: 280px; }
+    .ri-sidebar .nav-link { color:#000000; border-radius:.375rem; padding:.5rem .75rem; }
+    .ri-sidebar .nav-link:hover, .ri-sidebar .nav-link.active { background:rgba(0,0,0,0.06); color:#000000; }
+    .ri-sidebar .section-title { font-size:.75rem; color:#6c757d; text-transform:uppercase; letter-spacing:.05em; margin:1rem .75rem .25rem; }
+    .ri-sidebar .profile { border-bottom:1px solid #eee; }
+    .ri-sidebar .avatar { width:40px; height:40px; border-radius:50%; background:#e9ecef; display:inline-block; }
+  </style>
+  <div aria-labelledby="riSidebarLabel" class="offcanvas offcanvas-start ri-sidebar" id="riSidebar" tabindex="-1">
+   <div class="offcanvas-header align-items-center">
+    <a class="d-flex align-items-center text-decoration-none" href="./dashboard_page.html">
+     <img alt="SEBON" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold" id="riSidebarLabel">
+      SEBON Allotment Tracker
+     </span>
+    </a>
+    <button aria-label="Close" class="btn-close text-reset" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body d-flex flex-column p-0">
+    <!-- User Profile -->
+    <div class="profile d-flex align-items-center gap-3 p-3">
+     <span class="avatar">
+     </span>
+     <div>
+      <div class="fw-semibold">
+       Guest
+      </div>
+      <div class="text-muted small">
+       Investor
+      </div>
+     </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="px-2 py-2">
+     <div class="section-title">
+      Main
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./dashboard_page.html">
+        <i class="fa fa-th-large me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./news_feed.html">
+        <i class="fa fa-newspaper me-2">
+        </i>
+        News &amp; Announcements
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link active" href="./manage_boids.html">
+        <i class="fa fa-id-card me-2">
+        </i>
+        My BOIDs
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./allotment_history.html">
+        <i class="fa fa-history me-2">
+        </i>
+        Allotment History
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Actions
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./issue_details.html">
+        <i class="fa fa-arrow-up-right-from-square me-2">
+        </i>
+        Check Result
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="https://meroshare.cdsc.com.np/" rel="noopener" target="_blank">
+        <i class="fa fa-arrow-up-right-from-square me-2">
+        </i>
+        C-ASBA Portals
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Settings
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./settings_page.html">
+        <i class="fa fa-gear me-2">
+        </i>
+        App Settings
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./language_selection.html">
+        <i class="fa fa-circle-info me-2">
+        </i>
+        Language
+       </a>
+      </li>
+      <li class="nav-item">
+       <a aria-controls="riLegalCollapse" aria-expanded="false" class="nav-link" data-bs-toggle="collapse" href="#riLegalCollapse" role="button">
+        <i class="fa fa-shield me-2">
+        </i>
+        Legal &amp; Info
+       </a>
+       <div class="collapse ms-4" id="riLegalCollapse">
+        <ul class="nav flex-column mt-1">
+         <li class="nav-item">
+          <a class="nav-link" href="./legal_terms.html?doc=terms">
+           <i class="fa fa-file-contract me-2">
+           </i>
+           Terms of Service
+          </a>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="./legal_terms.html?doc=privacy">
+           <i class="fa fa-file-contract me-2">
+           </i>
+           Privacy Policy
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+     </ul>
+    </nav>
+   </div>
+  </div>
+  <!-- Main Content -->
+  <main class="flex-grow-1">
+   <div class="container py-4">
+    <!-- System feedback / connectivity banner -->
+    <div aria-live="polite" class="alert alert-warning d-none" id="connectivityBanner" role="status">
+     <i class="fa-solid fa-triangle-exclamation me-2">
+     </i>
+     You are currently offline. You can view saved BOIDs but cannot add or edit until you’re back online.
+    </div>
+    <!-- Breadcrumbs -->
+    <nav aria-label="breadcrumb" class="mb-3">
+     <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+       <a href="./dashboard_page.html">
+        Dashboard
+       </a>
+      </li>
+      <li class="breadcrumb-item">
+       <a href="./manage_boids.html">
+        My BOIDs
+       </a>
+      </li>
+      <li aria-current="page" class="breadcrumb-item active" id="crumbTitle">
+       Add New BOID
+      </li>
+     </ol>
+    </nav>
+    <!-- Top Illustration -->
+    <img alt="Securely save your BOID" class="boid-hero-image rounded-md shadow-sm mb-4" onerror="this.onerror=null; this.src='https://picsum.photos/seed/boidsecurity/640/360';" src="assets/illustration_for_boid_security_1_70dcca50.jpg">
+     <div class="row g-4">
+      <div class="col-12 col-lg-7 col-xl-6">
+       <div class="card form-card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+         <div class="d-flex align-items-center gap-2">
+          <button aria-label="Back to My BOIDs" class="btn btn-outline btn-sm" id="backBtn" type="button">
+           <i class="fa-solid fa-arrow-left">
+           </i>
+          </button>
+          <h1 class="h4 m-0" id="pageTitle">
+           Add New BOID
+          </h1>
+         </div>
+         <span class="badge badge-neutral text-muted">
+          On-device, secure storage
+         </span>
+        </div>
+        <div class="card-body">
+         <form class="AllotmentCheckForm" id="boidForm" novalidate="">
+          <!-- BOID Input -->
+          <div class="mb-3">
+           <label class="form-label" for="boidInput">
+            BOID Number
+           </label>
+           <input aria-describedby="boidHelp" class="form-control" id="boidInput" inputmode="numeric" maxlength="16" pattern="[0-9]*" placeholder="Enter 16-digit BOID" type="text">
+            <div class="form-text" id="boidHelp">
+             Your 16-digit Beneficiary Owner ID (BOID). Only digits allowed.
+            </div>
+            <div class="invalid-feedback" id="boidError">
+             Please enter a valid 16-digit numeric BOID.
+            </div>
+           </input>
+          </div>
+          <!-- Label Input -->
+          <div class="mb-3">
+           <label class="form-label" for="labelInput">
+            Label (e.g., Self, Dad)
+           </label>
+           <input class="form-control" id="labelInput" maxlength="20" placeholder="Enter a name for this BOID" type="text"/>
+           <div class="form-text">
+            Max 20 characters. This helps you identify whose BOID it is.
+           </div>
+           <div class="invalid-feedback" id="labelError">
+            Label cannot be empty and must be 20 characters or fewer.
+           </div>
+          </div>
+          <!-- Info note -->
+          <div class="alert alert-info d-flex align-items-center" role="note">
+           <i class="fa-solid fa-shield-halved me-2 InfoIcon">
+           </i>
+           <div>
+            Saved BOIDs never leave your device. They are stored locally and used only for quick access.
+           </div>
+          </div>
+          <!-- Actions -->
+          <div class="d-flex flex-wrap gap-2 pt-2">
+           <button class="btn btn-primary" id="saveBtn" type="submit">
+            <span aria-hidden="true" class="spinner-border spinner-border-sm me-2 d-none" id="saveSpinner" role="status">
+            </span>
+            Save BOID
+           </button>
+           <button class="btn btn-outline" id="cancelBtn" type="button">
+            Cancel
+           </button>
+           <button class="btn btn-danger ms-auto d-none" id="deleteBtn" type="button">
+            <i class="fa-solid fa-trash me-1">
+            </i>
+            Delete
+           </button>
+          </div>
+         </form>
+        </div>
+       </div>
+      </div>
+      <!-- Side Panel: Saved BOIDs Preview / List -->
+      <div class="col-12 col-lg-5 col-xl-6">
+       <div class="card side-panel">
+        <div class="card-header d-flex align-items-center justify-content-between">
+         <h2 class="h5 m-0">
+          Saved BOIDs (This Device)
+         </h2>
+         <div class="d-flex align-items-center gap-2">
+          <input class="form-control form-control-sm" id="searchSaved" placeholder="Search label or BOID" style="max-width: 220px;" type="search"/>
+          <select class="form-select form-select-sm" id="sortSaved" style="max-width: 180px;">
+           <option value="createdDesc">
+            Newest
+           </option>
+           <option value="createdAsc">
+            Oldest
+           </option>
+           <option value="labelAsc">
+            Label A-Z
+           </option>
+           <option value="labelDesc">
+            Label Z-A
+           </option>
+          </select>
+         </div>
+        </div>
+        <div class="card-body p-0">
+         <div class="table-responsive">
+          <table aria-describedby="savedTableHelp" class="table table-hover mb-0" id="savedTable">
+           <thead>
+            <tr>
+             <th>
+              Label
+             </th>
+             <th>
+              BOID
+             </th>
+             <th>
+              Added
+             </th>
+             <th class="text-end">
+              Actions
+             </th>
+            </tr>
+           </thead>
+           <tbody id="savedTbody">
+            <!-- Rows injected via JS -->
+           </tbody>
+          </table>
+         </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+         <small id="paginationInfo">
+          Showing 0 of 0
+         </small>
+         <nav>
+          <ul class="pagination pagination-sm mb-0" id="paginationControl">
+           <li class="page-item disabled">
+            <a class="page-link" href="#">
+             Prev
+            </a>
+           </li>
+           <li class="page-item active">
+            <a class="page-link" href="#">
+             1
+            </a>
+           </li>
+           <li class="page-item disabled">
+            <a class="page-link" href="#">
+             Next
+            </a>
+           </li>
+          </ul>
+         </nav>
+        </div>
+        <div class="p-3 pt-0">
+         <div class="form-text" id="savedTableHelp">
+          Manage BOIDs from the list or use the form to add a new one. Tip: You can save up to 10 BOIDs.
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </img>
+   </div>
+  </main>
+  <!-- Footer (Included on this page) -->
+  <style>
+   .ri-footer { background:#FFFFFF; border-top:1px solid #eee; color:#000000; }
+    .ri-footer a { color:#000000; text-decoration:none; }
+    .ri-footer a:hover { text-decoration:underline; }
+    .ri-footer .nav .nav-link { color:#000000; border-radius:.375rem; }
+    .ri-footer .nav .nav-link:hover { background:rgba(0,0,0,0.06); }
+  </style>
+  <footer class="ri-footer mt-auto py-3">
+   <div class="container">
+    <div class="row align-items-center gy-2">
+     <div class="col-12 col-md-6">
+      <ul class="nav">
+       <li class="nav-item">
+        <a class="nav-link" href="./dashboard_page.html">
+         <i class="fa fa-th-large me-1">
+         </i>
+         Dashboard
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./news_feed.html">
+         <i class="fa fa-newspaper me-1">
+         </i>
+         News
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./manage_boids.html">
+         <i class="fa fa-id-card me-1">
+         </i>
+         My BOIDs
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./settings_page.html">
+         <i class="fa fa-gear me-1">
+         </i>
+         Settings
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="col-12 col-md-3 text-md-center">
+      <a class="d-inline-flex align-items-center" href="./dashboard_page.html">
+       <img alt="SEBON" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px;"/>
+       <span class="small">
+        SEBON
+       </span>
+      </a>
+     </div>
+     <div class="col-12 col-md-3 text-md-end">
+      <a class="me-3 small" href="./legal_terms.html?doc=terms">
+       Terms
+      </a>
+      <a class="small" href="./legal_terms.html?doc=privacy">
+       Privacy
+      </a>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.all.min.js">
+  </script>
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   // Utilities
+const MAX_BOIDS = 10;
+const STORAGE_KEY = 'savedBoids';
+
+function readSavedBoids() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function writeSavedBoids(list) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {
+        // Swallow; quota or other issue
+    }
+}
+
+function maskBoid(boid) {
+    const digits = (boid || '').replace(/\D/g, '').padStart(16, '0');
+    const last4 = digits.slice(-4);
+    return `•••• •••• •••• ${last4}`;
+}
+
+function formatDate(ts) {
+    const d = new Date(ts);
+    return d.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit'
+    });
+}
+
+function validateBoid(val) {
+    const cleaned = (val || '').replace(/\D/g, '');
+    return cleaned.length === 16;
+}
+
+function validateLabel(val) {
+    const v = (val || '').trim();
+    return v.length > 0 && v.length <= 20;
+}
+
+// DOM Elements
+const pageTitleEl = document.getElementById('pageTitle');
+const crumbTitleEl = document.getElementById('crumbTitle');
+const boidInput = document.getElementById('boidInput');
+const labelInput = document.getElementById('labelInput');
+const boidError = document.getElementById('boidError');
+const labelError = document.getElementById('labelError');
+const saveBtn = document.getElementById('saveBtn');
+const saveSpinner = document.getElementById('saveSpinner');
+const cancelBtn = document.getElementById('cancelBtn');
+const deleteBtn = document.getElementById('deleteBtn');
+const backBtn = document.getElementById('backBtn');
+
+const savedTbody = document.getElementById('savedTbody');
+const paginationInfo = document.getElementById('paginationInfo');
+const sortSaved = document.getElementById('sortSaved');
+const searchSaved = document.getElementById('searchSaved');
+
+// Connectivity banner
+const connectivityBanner = document.getElementById('connectivityBanner');
+
+function updateConnectivityBanner() {
+    if (navigator.onLine) {
+        connectivityBanner.classList.add('d-none');
+    } else {
+        connectivityBanner.classList.remove('d-none');
+    }
+}
+window.addEventListener('online', updateConnectivityBanner);
+window.addEventListener('offline', updateConnectivityBanner);
+
+// Mode detection via query params
+const params = new URLSearchParams(location.search);
+const mode = params.get('mode') === 'edit' ? 'edit' : 'add';
+const paramBoid = (params.get('boid') || '').replace(/\D/g, '');
+const paramLabel = params.get('label') || '';
+const isEdit = mode === 'edit';
+
+function setModeUI() {
+    if (isEdit) {
+        pageTitleEl.textContent = 'Edit BOID';
+        crumbTitleEl.textContent = 'Edit BOID';
+        deleteBtn.classList.remove('d-none');
+        boidInput.setAttribute('disabled', 'disabled');
+    } else {
+        pageTitleEl.textContent = 'Add New BOID';
+        crumbTitleEl.textContent = 'Add New BOID';
+        deleteBtn.classList.add('d-none');
+        boidInput.removeAttribute('disabled');
+    }
+}
+
+// Prefill if edit
+function prefill() {
+    if (isEdit) {
+        const list = readSavedBoids();
+        const found = list.find(x => (x.boid || '').replace(/\D/g, '') === paramBoid);
+        if (found) {
+            boidInput.value = found.boid;
+            labelInput.value = found.label || '';
+        } else {
+            // If not found but params provided, use them
+            if (paramBoid) boidInput.value = paramBoid;
+            if (paramLabel) labelInput.value = paramLabel;
+        }
+    }
+}
+
+// Input handling: numeric only for BOID
+boidInput.addEventListener('input', () => {
+    const cleaned = boidInput.value.replace(/\D/g, '').slice(0, 16);
+    boidInput.value = cleaned;
+    validateFields();
+});
+labelInput.addEventListener('input', () => validateFields());
+
+function validateFields() {
+    // BOID
+    const bOK = validateBoid(boidInput.value);
+    boidInput.classList.toggle('is-invalid', !bOK);
+    // Label
+    const lOK = validateLabel(labelInput.value);
+    labelInput.classList.toggle('is-invalid', !lOK);
+    // Save button
+    saveBtn.disabled = !(bOK && lOK);
+    return bOK && lOK;
+}
+
+// Navigation controls
+function goBackToManage() {
+    window.location.href = './manage_boids.html';
+}
+cancelBtn.addEventListener('click', goBackToManage);
+backBtn.addEventListener('click', goBackToManage);
+
+// Delete flow (edit only)
+deleteBtn.addEventListener('click', async () => {
+    const result = await Swal.fire({
+        title: 'Delete this BOID?',
+        text: 'This action cannot be undone.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, delete',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#CD2026'
+    });
+    if (result.isConfirmed) {
+        const list = readSavedBoids();
+        const toDelete = boidInput.value.replace(/\D/g, '');
+        const filtered = list.filter(x => (x.boid || '').replace(/\D/g, '') !== toDelete);
+        writeSavedBoids(filtered);
+        await Swal.fire({
+            icon: 'success',
+            title: 'BOID deleted',
+            timer: 1000,
+            showConfirmButton: false
+        });
+        goBackToManage();
+    }
+});
+
+// Save flow
+document.getElementById('boidForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validateFields()) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Please correct the errors',
+            text: 'Make sure the BOID is 16 digits and the label is provided.'
+        });
+        return;
+    }
+    // Offline guard
+    if (!navigator.onLine) {
+        Swal.fire({
+            icon: 'info',
+            title: 'Offline',
+            text: 'Please reconnect to save changes.'
+        });
+        return;
+    }
+    saveBtn.disabled = true;
+    saveSpinner.classList.remove('d-none');
+    const enteredBoid = boidInput.value.replace(/\D/g, '');
+    const label = labelInput.value.trim();
+    const list = readSavedBoids();
+
+    // Checks
+    if (!isEdit) {
+        if (list.length >= MAX_BOIDS) {
+            saveSpinner.classList.add('d-none');
+            saveBtn.disabled = false;
+            Swal.fire({
+                icon: 'error',
+                title: 'Limit reached',
+                text: `You can save up to ${MAX_BOIDS} BOIDs on this device.`
+            });
+            return;
+        }
+        const dup = list.some(x => (x.boid || '').replace(/\D/g, '') === enteredBoid);
+        if (dup) {
+            saveSpinner.classList.add('d-none');
+            saveBtn.disabled = false;
+            Swal.fire({
+                icon: 'error',
+                title: 'Duplicate BOID',
+                text: 'This BOID is already saved on this device.'
+            });
+            return;
+        }
+    }
+
+    // Simulate processing delay
+    setTimeout(async () => {
+        let updated = [...list];
+        if (isEdit) {
+            updated = updated.map(x => {
+                const norm = (x.boid || '').replace(/\D/g, '');
+                if (norm === enteredBoid) return {
+                    ...x,
+                    label
+                };
+                return x;
+            });
+        } else {
+            updated.push({
+                boid: enteredBoid,
+                label,
+                createdAt: Date.now()
+            });
+        }
+        writeSavedBoids(updated);
+        saveSpinner.classList.add('d-none');
+        await Swal.fire({
+            icon: 'success',
+            title: 'BOID saved successfully',
+            timer: 1000,
+            showConfirmButton: false
+        });
+        goBackToManage();
+    }, 650);
+});
+
+// Saved BOIDs table rendering with basic filter/sort
+let currentPage = 1;
+const pageSize = 6; // show up to 6 to align with guideline
+
+function getFilteredSorted(list) {
+    const q = (searchSaved.value || '').toLowerCase();
+    let filtered = list.filter(x => {
+        const b = (x.boid || '').toString();
+        const l = (x.label || '').toString();
+        return b.includes(q.replace(/\D/g, '')) || l.toLowerCase().includes(q);
+    });
+    switch (sortSaved.value) {
+        case 'createdAsc':
+            filtered.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            break;
+        case 'createdDesc':
+            filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            break;
+        case 'labelAsc':
+            filtered.sort((a, b) => (a.label || '').localeCompare(b.label || ''));
+            break;
+        case 'labelDesc':
+            filtered.sort((a, b) => (b.label || '').localeCompare(a.label || ''));
+            break;
+    }
+    return filtered;
+}
+
+function renderSavedTable() {
+    const list = readSavedBoids();
+    let data = getFilteredSorted(list);
+
+    // If empty, show sample rows (mock data) to meet guideline
+    const showingMock = data.length === 0;
+    if (showingMock) {
+        data = [{
+            label: 'Self',
+            boid: '1301234567890123',
+            createdAt: Date.now() - 86400000 * 5
+        }, {
+            label: 'Dad',
+            boid: '1309876543210987',
+            createdAt: Date.now() - 86400000 * 10
+        }, {
+            label: 'Mom',
+            boid: '1301111222233334',
+            createdAt: Date.now() - 86400000 * 20
+        }, {
+            label: 'Spouse',
+            boid: '1304444555566667',
+            createdAt: Date.now() - 86400000 * 30
+        }, {
+            label: 'Brother',
+            boid: '1302222333344445',
+            createdAt: Date.now() - 86400000 * 40
+        }, {
+            label: 'Sister',
+            boid: '1307777888899990',
+            createdAt: Date.now() - 86400000 * 50
+        }];
+    }
+
+    const total = data.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage - 1) * pageSize;
+    const pageItems = data.slice(start, start + pageSize);
+
+    savedTbody.innerHTML = '';
+    pageItems.forEach(item => {
+        const tr = document.createElement('tr');
+        const boidDigits = (item.boid || '').replace(/\D/g, '');
+        tr.innerHTML = `
+          <td>${item.label || '-'}</td>
+          <td class="MaskedBOIDDisplay">${maskBoid(boidDigits)}</td>
+          <td>${formatDate(item.createdAt || Date.now())}</td>
+          <td class="text-end">
+            ${showingMock ? '<span class="text-muted small">Sample</span>' : `<a href="./add_boid.html?mode=edit&boid=${boidDigits}&label=${encodeURIComponent(item.label || '')}" class="btn btn-sm btn-outline"><i class=\"fa-solid fa-pen\"></i></a>`}
+          </td>
+        `;
+        savedTbody.appendChild(tr);
+    });
+
+    paginationInfo.textContent = `Showing ${Math.min(total, start + pageSize)} of ${total}`;
+    const prevDisabled = currentPage === 1;
+    const nextDisabled = currentPage === totalPages;
+    document.getElementById('paginationControl').innerHTML = `
+        <li class="page-item ${prevDisabled ? 'disabled' : ''}"><a class="page-link" href="#" data-page="prev">Prev</a></li>
+        <li class="page-item active"><a class="page-link" href="#">${currentPage}</a></li>
+        <li class="page-item ${nextDisabled ? 'disabled' : ''}"><a class="page-link" href="#" data-page="next">Next</a></li>
+      `;
+}
+
+document.getElementById('paginationControl').addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    const action = a.getAttribute('data-page');
+    const list = getFilteredSorted(readSavedBoids());
+    const totalPages = Math.max(1, Math.ceil((list.length || 1) / pageSize));
+    if (action === 'prev' && currentPage > 1) currentPage--;
+    if (action === 'next' && currentPage < totalPages) currentPage++;
+    renderSavedTable();
+});
+sortSaved.addEventListener('change', () => {
+    currentPage = 1;
+    renderSavedTable();
+});
+searchSaved.addEventListener('input', () => {
+    currentPage = 1;
+    renderSavedTable();
+});
+
+// Init
+setModeUI();
+prefill();
+validateFields();
+updateConnectivityBanner();
+renderSavedTable();
+  </script>
+ </body>
+</html>

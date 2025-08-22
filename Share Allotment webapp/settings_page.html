@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Settings • SEBON Allotment Tracker
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" referrerpolicy="no-referrer" rel="stylesheet">
+   <!-- SweetAlert2 CSS -->
+   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet"/>
+   <!-- Global Theme CSS -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page-specific CSS -->
+   <link href="settings_page.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body class="page page--grid-bg d-flex flex-column min-vh-100">
+  <!-- Header/Navbar (Common Component) -->
+  <style>
+   .ri-navbar { background:#FFFFFF; border-bottom:1px solid #eee; }
+    .ri-navbar .navbar-brand span { color:#000000; }
+    .ri-navbar .nav-link, .ri-navbar .navbar-text { color:#000000; }
+    .ri-navbar .nav-link:hover { color:#000000; opacity:.8; }
+    .ri-quick-btn { border-color:#000000; color:#000000; }
+    .ri-quick-btn:hover { background:rgba(0,0,0,0.06); color:#000000; }
+  </style>
+  <nav class="navbar navbar-expand-lg ri-navbar sticky-top">
+   <div class="container-fluid">
+    <button aria-controls="riSidebar" aria-label="Open Menu" class="btn" data-bs-target="#riSidebar" data-bs-toggle="offcanvas" type="button">
+     <i class="fa-solid fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center ms-2" href="./dashboard_page.html">
+     <img alt="SEBON" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebon-logo/160/32';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold">
+      SEBON Allotment Tracker
+     </span>
+    </a>
+    <button aria-controls="riNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#riNav" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="riNav">
+     <!-- Optional search -->
+     <form action="./dashboard_page.html" class="d-none d-md-flex ms-lg-4 me-auto" role="search">
+      <input aria-label="Search" class="form-control" placeholder="Search issues or companies" type="search"/>
+     </form>
+     <div class="d-flex align-items-center gap-2">
+      <a class="btn btn-outline-dark ri-quick-btn d-none d-md-inline-flex" href="./issue_details.html">
+       Check Result
+      </a>
+      <button aria-label="Notifications" class="btn">
+       <i class="fa-solid fa-bell">
+       </i>
+      </button>
+      <!-- Language -->
+      <div class="dropdown">
+       <button aria-expanded="false" class="btn dropdown-toggle" data-bs-toggle="dropdown">
+        <i class="fa-solid fa-globe me-1">
+        </i>
+        <span id="navLang">
+         EN
+        </span>
+       </button>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" data-lang="en" href="./language_selection.html">
+          English
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" data-lang="ne" href="./language_selection.html">
+          नेपाली
+         </a>
+        </li>
+       </ul>
+      </div>
+      <!-- Profile -->
+      <div class="dropdown">
+       <button aria-expanded="false" class="btn dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
+        <i class="fa-solid fa-user me-2">
+        </i>
+        Profile
+       </button>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./manage_boids.html">
+          <i class="fa-solid fa-id-card me-2">
+          </i>
+          My BOIDs
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./settings_page.html">
+          <i class="fa-solid fa-gear me-2">
+          </i>
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./dashboard_page.html">
+          <i class="fa-solid fa-door-open me-2">
+          </i>
+          Exit
+         </a>
+        </li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Sidebar (Common Component) -->
+  <style>
+   /* Sidebar styles scoped to .ri-sidebar */
+    .ri-sidebar { background:#FFFFFF; color:#000000; width: 280px; }
+    .ri-sidebar .nav-link { color:#000000; border-radius:.375rem; padding:.5rem .75rem; }
+    .ri-sidebar .nav-link:hover, .ri-sidebar .nav-link.active { background:rgba(0,0,0,0.06); color:#000000; }
+    .ri-sidebar .section-title { font-size:.75rem; color:#6c757d; text-transform:uppercase; letter-spacing:.05em; margin:1rem .75rem .25rem; }
+    .ri-sidebar .profile { border-bottom:1px solid #eee; }
+    .ri-sidebar .avatar { width:40px; height:40px; border-radius:50%; background:#e9ecef; display:inline-block; }
+  </style>
+  <div aria-labelledby="riSidebarLabel" class="offcanvas offcanvas-start ri-sidebar" id="riSidebar" tabindex="-1">
+   <div class="offcanvas-header align-items-center">
+    <a class="d-flex align-items-center text-decoration-none" href="./dashboard_page.html">
+     <img alt="SEBON" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebon-logo/160/32';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold" id="riSidebarLabel">
+      SEBON Allotment Tracker
+     </span>
+    </a>
+    <button aria-label="Close" class="btn-close text-reset" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body d-flex flex-column p-0">
+    <!-- User Profile -->
+    <div class="profile d-flex align-items-center gap-3 p-3">
+     <span class="avatar">
+     </span>
+     <div>
+      <div class="fw-semibold">
+       Guest
+      </div>
+      <div class="text-muted small">
+       Investor
+      </div>
+     </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="px-2 py-2">
+     <div class="section-title">
+      Main
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./dashboard_page.html">
+        <i class="fa-solid fa-table-cells-large me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./news_feed.html">
+        <i class="fa-solid fa-newspaper me-2">
+        </i>
+        News &amp; Announcements
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./manage_boids.html">
+        <i class="fa-solid fa-id-card me-2">
+        </i>
+        My BOIDs
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./allotment_history.html">
+        <i class="fa-solid fa-clock-rotate-left me-2">
+        </i>
+        Allotment History
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Actions
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./issue_details.html">
+        <i class="fa-solid fa-arrow-up-right-from-square me-2">
+        </i>
+        Check Result
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="https://meroshare.cdsc.com.np/" rel="noopener" target="_blank">
+        <i class="fa-solid fa-arrow-up-right-from-square me-2">
+        </i>
+        C-ASBA Portals
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Settings
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link active" href="./settings_page.html">
+        <i class="fa-solid fa-gear me-2">
+        </i>
+        App Settings
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./language_selection.html">
+        <i class="fa-solid fa-circle-info me-2">
+        </i>
+        Language
+       </a>
+      </li>
+      <li class="nav-item">
+       <a aria-controls="riLegalCollapse" aria-expanded="false" class="nav-link" data-bs-toggle="collapse" href="#riLegalCollapse" role="button">
+        <i class="fa-solid fa-shield me-2">
+        </i>
+        Legal &amp; Info
+       </a>
+       <div class="collapse ms-4" id="riLegalCollapse">
+        <ul class="nav flex-column mt-1">
+         <li class="nav-item">
+          <a class="nav-link" href="./legal_terms.html?doc=terms">
+           <i class="fa-solid fa-file-contract me-2">
+           </i>
+           Terms of Service
+          </a>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="./legal_terms.html?doc=privacy">
+           <i class="fa-solid fa-file-contract me-2">
+           </i>
+           Privacy Policy
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+     </ul>
+    </nav>
+   </div>
+  </div>
+  <!-- Main Content -->
+  <main class="flex-grow-1">
+   <div class="container py-3">
+    <!-- Page Header -->
+    <div class="PageHeader d-flex align-items-center justify-content-between">
+     <div class="d-flex align-items-center gap-3">
+      <div class="avatar">
+       <i class="fa-solid fa-gear">
+       </i>
+      </div>
+      <div>
+       <div class="TitleText h4 m-0">
+        Settings
+       </div>
+       <div class="text-muted small">
+        Manage your preferences, notifications, language and legal info
+       </div>
+      </div>
+     </div>
+     <div class="d-none d-md-flex align-items-center gap-2">
+      <button class="btn btn-outline" id="btnSync" type="button">
+       <i class="fa-solid fa-rotate me-1">
+       </i>
+       Sync
+      </button>
+      <button class="btn btn-primary" id="btnSupport" type="button">
+       <i class="fa-solid fa-circle-info me-1">
+       </i>
+       Help
+      </button>
+     </div>
+    </div>
+    <!-- System Status Banner -->
+    <div aria-live="polite" class="SystemStatusBanner is-ok mt-3" role="status">
+     <span aria-hidden="true" class="status-dot status-ok">
+     </span>
+     <div class="flex-grow-1">
+      <div class="CurrentStatusDisplay">
+       All registrar APIs operational
+      </div>
+      <div class="text-muted small">
+       Gateway healthy • Last updated
+       <span id="statusUpdated">
+        just now
+       </span>
+      </div>
+     </div>
+     <a class="btn btn-link p-0" href="./monitoring_dashboard.html">
+      View status
+     </a>
+    </div>
+    <!-- Loading State -->
+    <div aria-hidden="true" class="card mt-3" id="settingsLoading">
+     <div class="card-body">
+      <div class="skeleton mb-3" style="height:20px; width:40%;">
+      </div>
+      <div class="skeleton mb-2" style="height:56px; width:100%;">
+      </div>
+      <div class="skeleton mb-2" style="height:56px; width:100%;">
+      </div>
+      <div class="skeleton mb-2" style="height:56px; width:100%;">
+      </div>
+     </div>
+    </div>
+    <div class="mt-3" hidden="" id="settingsContent">
+     <!-- Account & Data -->
+     <section class="settings-group">
+      <div class="card">
+       <div class="card-header">
+        Account &amp; Data
+       </div>
+       <div class="list-group list-group-flush">
+        <a class="list-group-item list-group-item-action d-flex align-items-center justify-content-between" href="./manage_boids.html">
+         <div class="d-flex align-items-center gap-3">
+          <div class="settings-item-icon">
+           <i class="fa-solid fa-id-card">
+           </i>
+          </div>
+          <div>
+           <div class="fw-semibold">
+            Manage BOIDs
+           </div>
+           <div class="text-muted small">
+            Add labels and manage up to 10 BOIDs
+           </div>
+          </div>
+         </div>
+         <i class="fa-solid fa-chevron-right text-muted">
+         </i>
+        </a>
+       </div>
+      </div>
+     </section>
+     <!-- General Preferences -->
+     <section class="settings-group">
+      <div class="card">
+       <div class="card-header">
+        General Preferences
+       </div>
+       <div class="list-group list-group-flush">
+        <!-- Push Notifications Toggle -->
+        <div class="list-group-item d-flex align-items-center justify-content-between">
+         <div class="d-flex align-items-center gap-3">
+          <div class="settings-item-icon">
+           <i class="fa-solid fa-bell">
+           </i>
+          </div>
+          <div>
+           <div class="fw-semibold">
+            Push Notifications
+           </div>
+           <div class="text-muted small">
+            Get alerts for new issues and results
+           </div>
+          </div>
+         </div>
+         <div class="form-switch m-0">
+          <input class="form-check-input PushNotificationToggle" id="pushNotifications" role="switch" type="checkbox"/>
+         </div>
+        </div>
+        <!-- Language Selector -->
+        <a class="list-group-item list-group-item-action d-flex align-items-center justify-content-between" href="./language_selection.html">
+         <div class="d-flex align-items-center gap-3">
+          <div class="settings-item-icon">
+           <i class="fa-solid fa-globe">
+           </i>
+          </div>
+          <div>
+           <div class="fw-semibold">
+            Language
+           </div>
+           <div class="text-muted small">
+            Choose app language (English/नेपाली)
+           </div>
+          </div>
+         </div>
+         <div class="d-flex align-items-center gap-2">
+          <span class="badge badge-info" id="currentLanguageBadge">
+           English
+          </span>
+          <i class="fa-solid fa-chevron-right text-muted">
+          </i>
+         </div>
+        </a>
+       </div>
+      </div>
+     </section>
+     <!-- Legal & Information -->
+     <section class="settings-group">
+      <div class="card">
+       <div class="card-header">
+        Legal &amp; Information
+       </div>
+       <div class="list-group list-group-flush">
+        <a class="list-group-item list-group-item-action d-flex align-items-center justify-content-between" href="./legal_terms.html?doc=terms">
+         <div class="d-flex align-items-center gap-3">
+          <div class="settings-item-icon">
+           <i class="fa-solid fa-file-contract">
+           </i>
+          </div>
+          <div>
+           <div class="fw-semibold">
+            Terms of Service
+           </div>
+           <div class="text-muted small">
+            Read the application terms
+           </div>
+          </div>
+         </div>
+         <i class="fa-solid fa-chevron-right text-muted">
+         </i>
+        </a>
+        <a class="list-group-item list-group-item-action d-flex align-items-center justify-content-between" href="./legal_terms.html?doc=privacy">
+         <div class="d-flex align-items-center gap-3">
+          <div class="settings-item-icon">
+           <i class="fa-solid fa-shield">
+           </i>
+          </div>
+          <div>
+           <div class="fw-semibold">
+            Privacy Policy
+           </div>
+           <div class="text-muted small">
+            How we collect and use your data
+           </div>
+          </div>
+         </div>
+         <i class="fa-solid fa-chevron-right text-muted">
+         </i>
+        </a>
+        <div class="list-group-item d-flex align-items-center justify-content-between">
+         <div class="d-flex align-items-center gap-3">
+          <div class="settings-item-icon">
+           <i class="fa-solid fa-code-branch">
+           </i>
+          </div>
+          <div>
+           <div class="fw-semibold">
+            App Version
+           </div>
+           <div class="text-muted small">
+            <span id="appVersion">
+             1.0.3 (1003)
+            </span>
+           </div>
+          </div>
+         </div>
+         <span class="badge badge-neutral">
+          Stable
+         </span>
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- Feedback / Alerts anchor -->
+     <div class="mt-3" id="feedbackArea">
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer (Common Component) -->
+  <style>
+   .ri-footer { background:#FFFFFF; border-top:1px solid #eee; color:#000000; }
+    .ri-footer a { color:#000000; text-decoration:none; }
+    .ri-footer a:hover { text-decoration:underline; }
+    .ri-footer .nav .nav-link { color:#000000; border-radius:.375rem; }
+    .ri-footer .nav .nav-link:hover { background:rgba(0,0,0,0.06); }
+  </style>
+  <footer class="ri-footer mt-auto py-3">
+   <div class="container">
+    <div class="row align-items-center gy-2">
+     <div class="col-12 col-md-6">
+      <ul class="nav">
+       <li class="nav-item">
+        <a class="nav-link" href="./dashboard_page.html">
+         <i class="fa-solid fa-table-cells-large me-1">
+         </i>
+         Dashboard
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./news_feed.html">
+         <i class="fa-solid fa-newspaper me-1">
+         </i>
+         News
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./manage_boids.html">
+         <i class="fa-solid fa-id-card me-1">
+         </i>
+         My BOIDs
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./settings_page.html">
+         <i class="fa-solid fa-gear me-1">
+         </i>
+         Settings
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="col-12 col-md-3 text-md-center">
+      <a class="d-inline-flex align-items-center" href="./dashboard_page.html">
+       <img alt="SEBON" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebon-footer/160/32';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px;"/>
+       <span class="small">
+        SEBON
+       </span>
+      </a>
+     </div>
+     <div class="col-12 col-md-3 text-md-end">
+      <a class="me-3 small" href="./legal_terms.html?doc=terms">
+       Terms
+      </a>
+      <a class="small" href="./legal_terms.html?doc=privacy">
+       Privacy
+      </a>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast container for potential Bootstrap toasts (not currently used) -->
+  <div aria-atomic="true" aria-live="polite" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+   <div aria-atomic="true" aria-live="polite" class="toast align-items-center text-bg-primary border-0" id="liveToast" role="status">
+    <div class="d-flex">
+     <div class="toast-body">
+      Preferences updated.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- JS: Bootstrap Bundle, SweetAlert2 -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js">
+  </script>
+  <!-- Page Script -->
+  <script>
+   (function() {
+    const STORAGE_KEY = 'sebon_settings_v1';
+    const elLoading = document.getElementById('settingsLoading');
+    const elContent = document.getElementById('settingsContent');
+    const elPush = document.getElementById('pushNotifications');
+    const elLangBadge = document.getElementById('currentLanguageBadge');
+    const elNavLang = document.getElementById('navLang');
+    const elStatusUpdated = document.getElementById('statusUpdated');
+
+    const defaults = {
+        notificationsEnabled: false,
+        language: 'en',
+        version: '1.0.3 (1003)'
+    };
+
+    function loadSettings() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? {
+                ...defaults,
+                ...JSON.parse(raw)
+            } : {
+                ...defaults
+            };
+        } catch (e) {
+            return {
+                ...defaults
+            };
+        }
+    }
+
+    function saveSettings(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function langLabel(code) {
+        return code === 'ne' ? 'नेपाली' : 'English';
+    }
+
+    function showToast(message, icon = 'success') {
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: icon,
+            title: message,
+            showConfirmButton: false,
+            timer: 1800,
+            timerProgressBar: true
+        });
+    }
+
+    function updateSystemTime() {
+        elStatusUpdated.textContent = 'a moment ago';
+        setTimeout(() => {
+            elStatusUpdated.textContent = 'just now';
+        }, 1000);
+    }
+
+    // Initialize
+    const state = loadSettings();
+    // Simulate loading
+    setTimeout(() => {
+        elLoading.setAttribute('hidden', 'hidden');
+        elContent.hidden = false;
+        // Bind values
+        elPush.checked = !!state.notificationsEnabled;
+        elLangBadge.textContent = langLabel(state.language);
+        elLangBadge.classList.toggle('badge-info', true);
+        elNavLang.textContent = state.language.toUpperCase();
+        document.getElementById('appVersion').textContent = state.version;
+        updateSystemTime();
+    }, 500);
+
+    // Push Notifications toggle handler
+    elPush.addEventListener('change', async (e) => {
+        const enabled = e.target.checked;
+        let settings = loadSettings();
+        if (enabled) {
+            // If permission API exists
+            if (typeof Notification !== 'undefined' && Notification.permission !== 'granted') {
+                const {
+                    isConfirmed
+                } = await Swal.fire({
+                    title: 'Enable Notifications?',
+                    text: 'Allow alerts for new issues, results, and updates.',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Allow',
+                    cancelButtonText: 'Not now'
+                });
+                if (!isConfirmed) {
+                    e.target.checked = false;
+                    return;
+                }
+                try {
+                    const perm = await Notification.requestPermission();
+                    if (perm !== 'granted') {
+                        await Swal.fire({
+                            icon: 'info',
+                            title: 'Permission Needed',
+                            text: 'Please enable notifications from your browser settings to receive alerts.',
+                            confirmButtonText: 'OK'
+                        });
+                        e.target.checked = false;
+                        return;
+                    }
+                } catch (err) {
+                    // Fallback: cannot prompt; instruct user
+                    await Swal.fire({
+                        icon: 'info',
+                        title: 'Enable Notifications',
+                        text: 'Please enable notifications from your device/app settings.',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            }
+            // Simulate subscription call
+            settings.notificationsEnabled = true;
+            saveSettings(settings);
+            showToast('Notifications enabled');
+        } else {
+            const {
+                isConfirmed
+            } = await Swal.fire({
+                title: 'Turn off notifications?',
+                text: 'You will stop receiving SEBON alerts.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Turn off',
+                cancelButtonText: 'Cancel'
+            });
+            if (!isConfirmed) {
+                e.target.checked = true;
+                return;
+            }
+            // Simulate unsubscription call
+            settings.notificationsEnabled = false;
+            saveSettings(settings);
+            showToast('Notifications disabled', 'info');
+        }
+    });
+
+    // Quick Help
+    document.getElementById('btnSupport').addEventListener('click', () => {
+        Swal.fire({
+            title: 'Need help with Settings?',
+            html: '<div class="text-start">\
+                  <p>• Manage BOIDs for yourself and family under <strong>Account & Data</strong>.</p>\
+                  <p>• Enable <strong>Push Notifications</strong> to receive result alerts.</p>\
+                  <p>• Change <strong>Language</strong> to English or नेपाली.</p>\
+                  <p>• Read our <strong>Terms</strong> and <strong>Privacy</strong> policies.</p>\
+                </div>',
+            icon: 'info',
+            confirmButtonText: 'Got it'
+        });
+    });
+
+    // Sync action (demo)
+    document.getElementById('btnSync').addEventListener('click', async () => {
+        const toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 1600,
+            timerProgressBar: true
+        });
+        await toast.fire({
+            icon: 'info',
+            title: 'Syncing preferences…'
+        });
+        await toast.fire({
+            icon: 'success',
+            title: 'Preferences are up to date'
+        });
+    });
+
+    // Persist language selection if user returned from language page
+    const params = new URLSearchParams(window.location.search);
+    const langParam = params.get('lang');
+    if (langParam === 'en' || langParam === 'ne') {
+        const s = loadSettings();
+        s.language = langParam;
+        saveSettings(s);
+        elLangBadge.textContent = langLabel(langParam);
+        elNavLang.textContent = langParam.toUpperCase();
+        showToast('Language set to ' + langLabel(langParam));
+    }
+})();
+  </script>
+ </body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Language Selection - SEBON Allotment Tracker
+  </title>
+  <!-- Brand Typography: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+   <!-- SweetAlert2 CSS -->
+   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet"/>
+   <!-- Global Theme Styles -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page-specific CSS -->
+   <link href="language_selection.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body>
+  <div class="page page--grid-bg min-vh-100 d-flex flex-column" id="app">
+   <!-- Onboarding: minimal brand header (no app sidebar/header/footer on this page) -->
+   <header class="py-3 text-center no-print">
+    <a aria-label="SEBON Home" class="d-inline-flex align-items-center justify-content-center text-decoration-none" href="./dashboard_page.html">
+     <img alt="SEBON" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebonlogo/160/28';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold text-strong">
+      SEBON Allotment Tracker
+     </span>
+    </a>
+   </header>
+   <main class="flex-grow-1 d-flex align-items-center justify-content-center py-2">
+    <div class="container" style="max-width: 720px;">
+     <!-- Feedback area (hidden by default; SweetAlert2 also used) -->
+     <div aria-live="polite" class="alert alert-info d-none" id="inlineFeedback" role="status">
+      <i class="fa fa-circle-info me-2">
+      </i>
+      <span id="inlineFeedbackText">
+       Your preference will be saved on this device.
+      </span>
+     </div>
+     <!-- Language Selection Card -->
+     <section aria-labelledby="langTitle" class="card p-4 p-md-5 shadow-sm fade-in">
+      <div class="text-center mb-4">
+       <h1 class="h2 mb-2" id="langTitle">
+        Choose Your Language / भाषा छान्नुहोस्
+       </h1>
+       <p class="text-muted" id="langInstruction">
+        Select your preferred language to continue.
+       </p>
+      </div>
+      <!-- Language Options -->
+      <div class="mb-4">
+       <div aria-label="Language options" class="row g-3" id="languageGroup" role="radiogroup">
+        <div class="col-12 col-md-6">
+         <button aria-checked="false" aria-label="Nepali" class="language-card btn w-100 p-3 d-flex align-items-center justify-content-between border" data-lang="ne" role="radio" type="button">
+          <span class="d-flex align-items-center gap-2">
+           <span class="avatar">
+            ने
+           </span>
+           <span class="fs-5 fw-semibold">
+            नेपाली
+           </span>
+          </span>
+          <span aria-hidden="true" class="checkmark">
+           <i class="fa fa-check">
+           </i>
+          </span>
+         </button>
+        </div>
+        <div class="col-12 col-md-6">
+         <button aria-checked="false" aria-label="English" class="language-card btn w-100 p-3 d-flex align-items-center justify-content-between border" data-lang="en" role="radio" type="button">
+          <span class="d-flex align-items-center gap-2">
+           <span class="avatar">
+            EN
+           </span>
+           <span class="fs-5 fw-semibold">
+            English
+           </span>
+          </span>
+          <span aria-hidden="true" class="checkmark">
+           <i class="fa fa-check">
+           </i>
+          </span>
+         </button>
+        </div>
+       </div>
+      </div>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+       <small class="text-muted" id="changeLaterMsg">
+        You can change this later in Settings.
+       </small>
+       <a class="btn btn-link p-0" href="./settings_page.html">
+        Open Settings
+       </a>
+      </div>
+     </section>
+    </div>
+   </main>
+   <!-- Sticky confirmation bar -->
+   <div aria-label="Confirm selection" class="confirm-bar shadow-sm no-print" role="region">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
+     <div class="d-flex align-items-center gap-2">
+      <i class="fa fa-language text-accent">
+      </i>
+      <span class="text-muted" id="selectedSummary">
+       No language selected
+      </span>
+     </div>
+     <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-primary" disabled="" id="btnContinue" type="button">
+       <span class="me-1">
+        <i class="fa fa-arrow-right">
+        </i>
+       </span>
+       <span id="continueLabel">
+        Continue
+       </span>
+      </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js">
+  </script>
+  <!-- Bootstrap 5 Bundle JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   (function() {
+    const STORAGE_KEY = 'sebonPreferredLanguage';
+    const languageButtons = Array.from(document.querySelectorAll('.language-card'));
+    const continueBtn = document.getElementById('btnContinue');
+    const selectedSummary = document.getElementById('selectedSummary');
+    const inlineFeedback = document.getElementById('inlineFeedback');
+    const inlineFeedbackText = document.getElementById('inlineFeedbackText');
+    const langInstruction = document.getElementById('langInstruction');
+    const continueLabel = document.getElementById('continueLabel');
+    const changeLaterMsg = document.getElementById('changeLaterMsg');
+    let selectedLanguage = null;
+
+    // Translations
+    const t = {
+        en: {
+            instruction: 'Select your preferred language to continue.',
+            continue: 'Continue',
+            changeLater: 'You can change this later in Settings.',
+            summary: 'Selected: English',
+            savedTitle: 'Preference Saved',
+            savedText: 'Next: You will be asked for Push Notification consent.',
+            savedOk: 'Go to Dashboard'
+        },
+        ne: {
+            instruction: 'अगाडि बढ्न तपाईंको प्राथमिक भाषा चयन गर्नुहोस्।',
+            continue: 'जारी राख्नुहोस्',
+            changeLater: 'यो सेटिङ्समा पछि परिवर्तन गर्न सक्नुहुन्छ।',
+            summary: 'चयन गरियो: नेपाली',
+            savedTitle: 'प्राथमिकता सुरक्षित भयो',
+            savedText: 'अर्को चरण: Push Notification सहमतिको लागि सोधिनेछ।',
+            savedOk: 'ड्यासबोर्डमा जानुहोस्'
+        }
+    };
+
+    function applyLanguageUI(lang) {
+        const dict = t[lang] || t.en;
+        langInstruction.textContent = dict.instruction;
+        continueLabel.textContent = dict.continue;
+        changeLaterMsg.textContent = dict.changeLater;
+        selectedSummary.textContent = dict.summary;
+        document.documentElement.setAttribute('lang', lang === 'ne' ? 'ne' : 'en');
+    }
+
+    function setSelection(lang) {
+        selectedLanguage = lang;
+        languageButtons.forEach(btn => {
+            const isActive = btn.dataset.lang === lang;
+            btn.classList.toggle('selected', isActive);
+            btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+        });
+        continueBtn.disabled = !selectedLanguage;
+        applyLanguageUI(lang);
+        inlineFeedback.classList.remove('d-none');
+        inlineFeedbackText.textContent = (lang === 'ne') ?
+            'तपाईंको प्राथमिक भाषा यसै यन्त्रमा सुरक्षित गरिनेछ।' :
+            'Your preferred language will be saved on this device.';
+    }
+
+    // Load saved preference if any
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'en' || saved === 'ne') {
+        setSelection(saved);
+    }
+
+    languageButtons.forEach(btn => {
+        btn.addEventListener('click', () => setSelection(btn.dataset.lang));
+        // Keyboard support (Enter/Space)
+        btn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setSelection(btn.dataset.lang);
+            }
+        });
+    });
+
+    continueBtn.addEventListener('click', async () => {
+        if (!selectedLanguage) {
+            return Swal.fire({
+                icon: 'warning',
+                title: 'Select a language',
+                text: 'Please choose a language to continue.',
+                confirmButtonText: 'OK'
+            });
+        }
+        try {
+            localStorage.setItem(STORAGE_KEY, selectedLanguage);
+            const dict = t[selectedLanguage] || t.en;
+            await Swal.fire({
+                icon: 'success',
+                title: dict.savedTitle,
+                text: dict.savedText,
+                confirmButtonText: dict.savedOk
+            });
+            // Navigate to next onboarding step (simulated): Dashboard
+            window.location.href = './dashboard_page.html';
+        } catch (err) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'We could not save your preference. Please try again.',
+                confirmButtonText: 'Retry'
+            });
+        }
+    });
+})();
+  </script>
+ </body>
+</html>

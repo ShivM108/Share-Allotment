@@ -1,0 +1,1271 @@
+/*
+  SEBON Allotment Tracker - Global Light Theme Stylesheet
+  Framework: Bootstrap 5 compatible
+  Theme: Dynamic, Secure, Insightful (Light Mode Default)
+  Notes: Accessible, responsive, and component-driven CSS using CSS Custom Properties
+*/
+/* 1) CSS Reset and Base */
+*, *::before, *::after {
+    box-sizing: border-box
+    }
+html {
+    -webkit-text-size-adjust: 100%
+    }
+html, body {
+    height: 100%
+    }
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Noto Sans Devanagari", Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    color: #000;
+    background-color: #FFF;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: light
+    }
+img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    max-width: 100%
+    }
+img {
+    height: auto
+    }
+button, input, select, textarea {
+    font: inherit;
+    color: inherit
+    }
+[hidden] {
+    display: none !important
+    }
+:focus {
+    outline: none
+    }
+:focus-visible {
+    outline: 2px solid rgba(0, 153, 210, 0.6);
+    outline-offset: 2px
+    }
+/* 2) Theme Variables - Light Mode (Default) */
+:root {
+    /* Core brand palette */
+    --color-primary: #FFF;
+    /* surface primary */
+    --color-secondary: #000;
+    /* text primary */
+    --color-info: #0099D2;
+    /* accent */
+    --color-success: #00774E;
+    --color-warning: #FFA500;
+    --color-error: #CD2026;
+    --color-neutral: #6C757D;
+    /* Surfaces and borders */
+    --surface-0: #FFF;
+    --surface-1: #FAFBFC;
+    --surface-2: #F4F6F8;
+    --surface-3: #EEF1F4;
+    --border-color: #E6E9ED;
+    --border-strong: #D5D9DF;
+    /* Text */
+    --text-strong: #000;
+    --text-default: #1F2328;
+    --text-muted: #6C757D;
+    --text-inverse: #FFF;
+    --text-link: #0099D2;
+    --text-link-hover: #0080B1;
+    /* States (hover/active) */
+    --info-600: #0080B1;
+    --info-700: #006A90;
+    --success-600: #006042;
+    --success-700: #004F37;
+    --warning-600: #E69500;
+    --warning-700: #CC8400;
+    --error-600: #A8181D;
+    --error-700: #8F1418;
+    --neutral-600: #5B636B;
+    --neutral-700: #4C535A;
+    /* Focus ring */
+    --focus-ring: rgba(0, 153, 210, 0.58);
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    /* Radii */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-full: 9999px;
+    /* Spacing scale (4px baseline) */
+    --space-0: 0;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 28px;
+    --space-8: 32px;
+    --space-9: 36px;
+    --space-10: 40px;
+    /* Z-index */
+    --z-base: 1;
+    --z-sticky: 100;
+    --z-dropdown: 1000;
+    --z-stickybar: 1020;
+    --z-modal-backdrop: 1040;
+    --z-offcanvas: 1045;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    /* Transitions */
+    --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --transition-fast: 120ms var(--easing-standard);
+    --transition-mid: 200ms var(--easing-standard);
+    --transition-slow: 320ms var(--easing-standard);
+    /* Grid background (light subtle) */
+    --grid-line: rgba(0, 0, 0, 0.03);
+    /* Bootstrap variable mappings */
+    --bs-body-bg: var(--surface-0);
+    --bs-body-color: var(--text-default);
+    --bs-primary: var(--color-info);
+    --bs-secondary: var(--color-neutral);
+    --bs-success: var(--color-success);
+    --bs-info: var(--color-info);
+    --bs-warning: var(--color-warning);
+    --bs-danger: var(--color-error);
+    --bs-light: var(--surface-1);
+    --bs-dark: #000;
+    --bs-border-color: var(--border-color);
+    --bs-border-radius: var(--radius-md);
+    --bs-focus-ring-color: var(--focus-ring)
+    }
+/* 3) Typography */
+:root {
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-md: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 20px;
+    --font-size-2xl: 24px;
+    --font-size-3xl: 28px
+    }
+body {
+    font-size: var(--font-size-md)
+    }
+h1, .h1 {
+    font-size: var(--font-size-3xl);
+    line-height: 1.2;
+    margin: 0 0 var(--space-4);
+    font-weight: 700;
+    color: var(--text-strong)
+    }
+h2, .h2 {
+    font-size: var(--font-size-2xl);
+    line-height: 1.25;
+    margin: 0 0 var(--space-3);
+    font-weight: 700;
+    color: var(--text-strong)
+    }
+h3, .h3 {
+    font-size: var(--font-size-xl);
+    line-height: 1.3;
+    margin: 0 0 var(--space-3);
+    font-weight: 600;
+    color: var(--text-strong)
+    }
+h4, .h4 {
+    font-size: var(--font-size-lg);
+    line-height: 1.35;
+    margin: 0 0 var(--space-2);
+    font-weight: 600;
+    color: var(--text-default)
+    }
+h5, .h5 {
+    font-size: var(--font-size-md);
+    line-height: 1.4;
+    margin: 0 0 var(--space-2);
+    font-weight: 600;
+    color: var(--text-default)
+    }
+h6, .h6 {
+    font-size: var(--font-size-sm);
+    line-height: 1.4;
+    margin: 0 0 var(--space-2);
+    font-weight: 600;
+    color: var(--text-muted)
+    }
+p {
+    margin: 0 0 var(--space-3)
+    }
+small, .text-small {
+    font-size: var(--font-size-sm)
+    }
+.xs {
+    font-size: var(--font-size-xs)
+    }
+/* Language helpers */
+.lang-en {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial
+    }
+.lang-ne {
+    font-family: "Noto Sans Devanagari", "Hind Siliguri", "Kalimati", sans-serif
+    }
+/* Links */
+a {
+    color: var(--text-link);
+    text-decoration: none;
+    outline-offset: 2px
+    }
+a:hover {
+    color: var(--text-link-hover);
+    text-decoration: underline
+    }
+a:focus-visible {
+    outline: 2px solid var(--focus-ring)
+    }
+/* 4) Layout and Containers */
+.container-fluid, .container {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4)
+    }
+.page {
+    min-height: 100%;
+    background: var(--surface-0)
+    }
+.page--grid-bg {
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px
+    }
+.app-header, .DashboardHeader, .PageHeader, .HeaderContent, .DocumentHeader, .ArticleHeader {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-stickybar);
+    background: var(--surface-0);
+    border-bottom: 1px solid var(--border-color);
+    padding: var(--space-3) var(--space-4);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3)
+    }
+.app-header .title, .PageTitle, .TitleText, .HeaderText {
+    font-weight: 700;
+    color: var(--text-strong);
+    font-size: var(--font-size-xl)
+    }
+.AppNavigationBar, .BottomNavBar, .bottom-nav {
+    position: sticky;
+    bottom: 0;
+    background: var(--surface-0);
+    border-top: 1px solid var(--border-color);
+    padding: var(--space-2) var(--space-4);
+    z-index: var(--z-sticky);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2)
+    }
+.sidebar {
+    background: var(--surface-1);
+    border-right: 1px solid var(--border-color)
+    }
+/* Grid Utilities (Complement Bootstrap) */
+.u-grid {
+    display: grid;
+    gap: var(--space-3)
+    }
+.u-grid.auto {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))
+    }
+.u-grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr)
+    }
+.u-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr)
+    }
+.u-grid.cols-4 {
+    grid-template-columns: repeat(4, 1fr)
+    }
+@media (max-width: 1200px) {
+    .u-grid.cols-4 {
+        grid-template-columns: repeat(3, 1fr)
+        }
+    }
+@media (max-width: 992px) {
+    .u-grid.cols-3, .u-grid.cols-4 {
+        grid-template-columns: repeat(2, 1fr)
+        }
+    }
+@media (max-width: 576px) {
+    .u-grid.cols-2, .u-grid.cols-3, .u-grid.cols-4 {
+        grid-template-columns: 1fr
+        }
+    }
+.flex {
+    display: flex
+    }
+.flex-col {
+    display: flex;
+    flex-direction: column
+    }
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center
+    }
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+    }
+.gap-1 {
+    gap: var(--space-1)
+    }
+.gap-2 {
+    gap: var(--space-2)
+    }
+.gap-3 {
+    gap: var(--space-3)
+    }
+.gap-4 {
+    gap: var(--space-4)
+    }
+/* 5) Cards and Surfaces */
+.card, .IssueCard, .IssueInformationCard, .ResultDisplayCard, .LatencyCard, .RequestsCard, .UptimeCard, .TotalUsersCard, .ActiveSessionsCard, .KeyMetricsWidget, .StatusIndicatorCard, .HistoryItemCard, .AllotmentHistoryComponent, .ApiGatewayMetricsPanel, .SystemHealthSummaryWidget, .KeyMetricsDisplay, .ArticleViewComponent, .LegalContentView {
+    background: var(--surface-0);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-4)
+    }
+.card:hover, .IssueCard:hover, .ResultDisplayCard:hover, .LatencyCard:hover, .RequestsCard:hover, .UptimeCard:hover, .KeyMetricsWidget:hover {
+    box-shadow: var(--shadow-md);
+    transition: box-shadow var(--transition-mid)
+    }
+.card-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-3);
+    font-weight: 600;
+    color: var(--text-strong)
+    }
+.card-footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: var(--space-3);
+    margin-top: var(--space-3)
+    }
+/* 6) Buttons */
+.btn {
+    --btn-bg: var(--surface-2);
+    --btn-color: var(--text-default);
+    --btn-border: var(--border-color);
+    --btn-bg-hover: var(--surface-3);
+    --btn-bg-active: var(--surface-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--btn-border);
+    border-radius: var(--radius-sm);
+    background: var(--btn-bg);
+    color: var(--btn-color);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+    min-height: 40px
+    }
+.btn:hover {
+    background: var(--btn-bg-hover)
+    }
+.btn:active {
+    background: var(--btn-bg-active);
+    transform: translatey(0.5px)
+    }
+.btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px
+    }
+.btn:disabled, .btn.disabled {
+    opacity: 0.6;
+    pointer-events: none
+    }
+.btn-primary, .btn-accent {
+    --btn-bg: var(--color-info);
+    --btn-color: #FFF;
+    --btn-border: var(--color-info);
+    --btn-bg-hover: var(--info-600);
+    --btn-bg-active: var(--info-700)
+    }
+.btn-secondary {
+    --btn-bg: var(--color-neutral);
+    --btn-color: #FFF;
+    --btn-border: var(--color-neutral);
+    --btn-bg-hover: var(--neutral-600);
+    --btn-bg-active: var(--neutral-700)
+    }
+.btn-success {
+    --btn-bg: var(--color-success);
+    --btn-color: #FFF;
+    --btn-border: var(--color-success);
+    --btn-bg-hover: var(--success-600);
+    --btn-bg-active: var(--success-700)
+    }
+.btn-warning {
+    --btn-bg: var(--color-warning);
+    --btn-color: #000;
+    --btn-border: var(--color-warning);
+    --btn-bg-hover: var(--warning-600);
+    --btn-bg-active: var(--warning-700)
+    }
+.btn-danger, .DeclineButton {
+    --btn-bg: var(--color-error);
+    --btn-color: #FFF;
+    --btn-border: var(--color-error);
+    --btn-bg-hover: var(--error-600);
+    --btn-bg-active: var(--error-700)
+    }
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-default)
+    }
+.btn-outline:hover {
+    background: var(--surface-2)
+    }
+.btn-link {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-link);
+    padding: 0;
+    min-height: auto
+    }
+.btn-icon, .icon-button {
+    padding: 8px;
+    min-height: 36px;
+    width: 36px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center
+    }
+.AcceptButton, .ConfirmButton {
+    composes: btn btn-success
+    }
+.CancelButton {
+    composes: btn btn-outline
+    }
+.ApplyNowButton, .Apply\ Now\ CTA {
+    composes: btn btn-primary
+    }
+.Share\ Button {
+    composes: btn btn-outline
+    }
+.Check\ Result\ CTA, .Check\ Another\ BOID\ Button {
+    composes: btn btn-primary
+    }
+/* Note: composes is non-standard; fallback with utility classes in HTML is recommended */
+/* 7) Forms */
+.form-control, input[type="text"], input[type="number"], input[type="email"], input[type="password"], input[type="tel"], select, textarea, .BoidInputField, .BOIDInputField, .BoidTextInput, .LabelInputField, .LabelTextInput, .UsernameField, .PasswordField, .StatusMessageInput {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: #FFF;
+    color: var(--text-default);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+    min-height: 40px
+    }
+.form-control::placeholder, input::placeholder, textarea::placeholder {
+    color: #9AA3AB
+    }
+.form-control:hover, input:hover, select:hover, textarea:hover {
+    border-color: var(--border-strong)
+    }
+.form-control:focus, input:focus, select:focus, textarea:focus {
+    border-color: var(--color-info);
+    box-shadow: 0 0 0 3px rgba(0, 153, 210, 0.16);
+    outline: none
+    }
+.form-label, label, .LabelInputField + label {
+    display: inline-block;
+    margin-bottom: var(--space-1);
+    color: var(--text-muted);
+    font-weight: 500
+    }
+.is-invalid, .invalid {
+    border-color: var(--color-error) !important;
+    box-shadow: 0 0 0 3px rgba(205, 32, 38, 0.12) !important
+    }
+.form-text, .HelpText, .InstructionText, .InfoMessage {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm)
+    }
+.input-group {
+    display: flex;
+    align-items: stretch
+    }
+.input-group > .form-control {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm)
+    }
+.input-group .btn {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0
+    }
+.toggle, .form-switch input[type="checkbox"], .PushNotificationToggle {
+    appearance: none;
+    width: 44px;
+    height: 24px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    position: relative;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast)
+    }
+.toggle::after, .PushNotificationToggle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    transform: translate(0, -50%);
+    width: 18px;
+    height: 18px;
+    background: #FFF;
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+    transition: left var(--transition-mid), background-color var(--transition-mid)
+    }
+.toggle:checked, .PushNotificationToggle:checked {
+    background: var(--color-info);
+    border-color: var(--color-info)
+    }
+.toggle:checked::after, .PushNotificationToggle:checked::after {
+    left: 22px;
+    background: #FFF
+    }
+fieldset {
+    border: none;
+    margin: 0;
+    padding: 0
+    }
+legend {
+    font-weight: 600;
+    margin-bottom: var(--space-2)
+    }
+/* 8) Navigation */
+.navbar, .AppHeader {
+    background: var(--surface-0);
+    border-bottom: 1px solid var(--border-color)
+    }
+.navbar .nav-link, .NavigationItems a {
+    color: var(--text-default);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm)
+    }
+.navbar .nav-link:hover, .NavigationItems a:hover {
+    background: var(--surface-2);
+    color: var(--text-strong)
+    }
+.navbar .nav-link.active, .NavigationItems a.active {
+    color: var(--color-info);
+    background: rgba(0, 153, 210, 0.08)
+    }
+.nav-tabs {
+    border-bottom: 1px solid var(--border-color)
+    }
+.nav-tabs .nav-link {
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    padding: 10px 8px;
+    margin-right: var(--space-3)
+    }
+.nav-tabs .nav-link:hover {
+    color: var(--text-default);
+    background: transparent
+    }
+.nav-tabs .nav-link.active {
+    color: var(--color-info);
+    border-bottom-color: var(--color-info);
+    background: transparent
+    }
+/* 9) Status and Alerts */
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 600
+    }
+.badge-info {
+    background: rgba(0, 153, 210, 0.12);
+    color: var(--color-info)
+    }
+.badge-success {
+    background: rgba(0, 119, 78, 0.12);
+    color: var(--color-success)
+    }
+.badge-warning {
+    background: rgba(255, 165, 0, 0.16);
+    color: #7A4E00
+    }
+.badge-danger {
+    background: rgba(205, 32, 38, 0.12);
+    color: var(--color-error)
+    }
+.badge-neutral {
+    background: rgba(108, 117, 125, 0.15);
+    color: var(--color-neutral)
+    }
+.alert {
+    border: 1px solid var(--border-color);
+    border-left-width: 4px;
+    border-radius: var(--radius-sm);
+    padding: var(--space-3);
+    background: var(--surface-1)
+    }
+.alert-info {
+    border-left-color: var(--color-info)
+    }
+.alert-success {
+    border-left-color: var(--color-success)
+    }
+.alert-warning {
+    border-left-color: var(--color-warning)
+    }
+.alert-danger {
+    border-left-color: var(--color-error)
+    }
+.status-dot {
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: 50%;
+    display: inline-block
+    }
+.status-ok {
+    background: var(--color-success)
+    }
+.status-degraded {
+    background: var(--color-warning)
+    }
+.status-outage {
+    background: var(--color-error)
+    }
+.SystemStatusBanner, .OverallSystemStatus {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border-color);
+    border-left-width: 6px;
+    border-radius: var(--radius-md);
+    background: var(--surface-1)
+    }
+.SystemStatusBanner.is-ok, .OverallSystemStatus.is-ok {
+    border-left-color: var(--color-success)
+    }
+.SystemStatusBanner.is-degraded, .OverallSystemStatus.is-degraded {
+    border-left-color: var(--color-warning)
+    }
+.SystemStatusBanner.is-outage, .OverallSystemStatus.is-outage {
+    border-left-color: var(--color-error)
+    }
+/* 10) Tables and Lists */
+.table {
+    width: 100%;
+    border-collapse: collapse
+    }
+.table th, .table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left
+    }
+.table thead th {
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-1)
+    }
+.table-striped tbody tr:nth-child(odd) {
+    background: var(--surface-1)
+    }
+.table-hover tbody tr:hover {
+    background: rgba(0, 0, 0, 0.02)
+    }
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0
+    }
+.list > li {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color)
+    }
+/* 11) Modals, Popovers, Tooltips */
+.modal-content {
+    background: var(--surface-0);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg)
+    }
+.modal-header {
+    border-bottom: 1px solid var(--border-color)
+    }
+.modal-footer {
+    border-top: 1px solid var(--border-color)
+    }
+.popover {
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md)
+    }
+.tooltip-inner {
+    background: #1F2328;
+    color: #FFF
+    }
+.tooltip .tooltip-arrow::before {
+    border-top-color: #1F2328
+    }
+/* 12) Progress & Loaders */
+.progress {
+    background: var(--surface-2);
+    border-radius: var(--radius-full);
+    height: 8px
+    }
+.progress-bar {
+    background: var(--color-info)
+    }
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(0, 0, 0, 0.08);
+    border-top-color: var(--color-info);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite
+    }
+/* 13) Skeleton Loading */
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, #F0F3F6 25%, #E6EAF0 37%, #F0F3F6 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+    border-radius: var(--radius-sm)
+    }
+/* 14) Panels & Widgets (draggable/resizable) */
+.widget, .AdminDashboardLayout .widget, .ServiceHealthDashboard .widget {
+    background: var(--surface-0);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm)
+    }
+.widget--dragging {
+    box-shadow: var(--shadow-lg);
+    cursor: grabbing
+    }
+.drag-handle {
+    cursor: grab
+    }
+.drag-handle:active {
+    cursor: grabbing
+    }
+.resize-handle {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 14px;
+    height: 14px;
+    cursor: nwse-resize;
+    opacity: 0.6
+    }
+/* 15) Charts Containers */
+.chart, .ErrorRateChart, .RequestRateChart {
+    background: var(--surface-0);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-3)
+    }
+/* 16) App-specific structural classes (generic styling) */
+.PublicIssueList, .IssueListContainer {
+    display: grid;
+    gap: var(--space-3)
+    }
+.IssueFilterTabs, .LanguageTabs {
+    margin-bottom: var(--space-3)
+    }
+.CompanyTitle, .Company\ Name\ Text {
+    font-weight: 600;
+    font-size: var(--font-size-lg);
+    color: var(--text-strong)
+    }
+.IssueDetailsList {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm)
+    }
+.Result\ Details {
+    color: var(--text-default)
+    }
+.StatusText, .Status\ Text {
+    font-weight: 600
+    }
+.StatusMessageDisplay, .Status\ Message {
+    color: var(--text-muted)
+    }
+.SystemStatusBanner .GatewayStatus, .CurrentStatusDisplay {
+    font-weight: 600
+    }
+.StatusManagementForm, .AdminActionsPanel, .StatusBannerControl {
+    display: grid;
+    gap: var(--space-3)
+    }
+.OverallStatusSelector, .OperationalStatusOption, .DegradedStatusOption, .OutageStatusOption {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2)
+    }
+/* 17) Auth & Admin */
+.AdminLoginForm, .CredentialInputs, .AccountSettings, .GeneralPreferences {
+    max-width: 440px;
+    margin-inline: auto;
+    display: grid;
+    gap: var(--space-3)
+    }
+.LoginButton {
+    width: 100%
+    }
+/* 18) Language Switchers */
+.LanguageSelector, .LanguageOptions {
+    display: inline-flex;
+    gap: var(--space-2)
+    }
+.LanguageSelectorButton, .EnglishButton, .NepaliButton {
+    composes: btn btn-outline
+    }
+/* 19) Empty States */
+.EmptyStateView {
+    border: 1px dashed var(--border-color);
+    background: var(--surface-1);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    text-align: center;
+    color: var(--text-muted)
+    }
+.EmptyStateIcon {
+    font-size: 32px;
+    margin-bottom: var(--space-2);
+    opacity: 0.6
+    }
+.EmptyStateMessage {
+    margin-top: var(--space-2)
+    }
+/* 20) Links for Legal */
+.PrivacyPolicyLink, .TermsOfServiceLink {
+    color: var(--text-link);
+    text-decoration: underline
+    }
+/* 21) Logo */
+.app-logo {
+    width: 160px;
+    height: 32px;
+    background-image: url(https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: left center;
+    image-rendering: -webkit-optimize-contrast
+    }
+/* 22) Utilities: Spacing */
+.m-0 {
+    margin: 0 !important
+    }
+.mt-1 {
+    margin-top: var(--space-1) !important
+    }
+.mt-2 {
+    margin-top: var(--space-2) !important
+    }
+.mt-3 {
+    margin-top: var(--space-3) !important
+    }
+.mt-4 {
+    margin-top: var(--space-4) !important
+    }
+.mt-5 {
+    margin-top: var(--space-5) !important
+    }
+.mb-1 {
+    margin-bottom: var(--space-1) !important
+    }
+.mb-2 {
+    margin-bottom: var(--space-2) !important
+    }
+.mb-3 {
+    margin-bottom: var(--space-3) !important
+    }
+.mb-4 {
+    margin-bottom: var(--space-4) !important
+    }
+.mb-5 {
+    margin-bottom: var(--space-5) !important
+    }
+.ms-1 {
+    margin-left: var(--space-1) !important
+    }
+.me-1 {
+    margin-right: var(--space-1) !important
+    }
+.p-0 {
+    padding: 0 !important
+    }
+.p-1 {
+    padding: var(--space-1) !important
+    }
+.p-2 {
+    padding: var(--space-2) !important
+    }
+.p-3 {
+    padding: var(--space-3) !important
+    }
+.p-4 {
+    padding: var(--space-4) !important
+    }
+.p-5 {
+    padding: var(--space-5) !important
+    }
+.px-3 {
+    padding-left: var(--space-3) !important;
+    padding-right: var(--space-3) !important
+    }
+.py-3 {
+    padding-top: var(--space-3) !important;
+    padding-bottom: var(--space-3) !important
+    }
+/* 23) Utilities: Colors */
+.text-strong {
+    color: var(--text-strong) !important
+    }
+.text-muted {
+    color: var(--text-muted) !important
+    }
+.text-inverse {
+    color: var(--text-inverse) !important
+    }
+.text-accent {
+    color: var(--color-info) !important
+    }
+.text-success {
+    color: var(--color-success) !important
+    }
+.text-warning {
+    color: var(--color-warning) !important
+    }
+.text-danger {
+    color: var(--color-error) !important
+    }
+.bg-surface-0 {
+    background: var(--surface-0) !important
+    }
+.bg-surface-1 {
+    background: var(--surface-1) !important
+    }
+.bg-surface-2 {
+    background: var(--surface-2) !important
+    }
+.border-default {
+    border-color: var(--border-color) !important
+    }
+/* 24) Utilities: Layout */
+.rounded-sm {
+    border-radius: var(--radius-sm) !important
+    }
+.rounded-md {
+    border-radius: var(--radius-md) !important
+    }
+.rounded-lg {
+    border-radius: var(--radius-lg) !important
+    }
+.shadow-sm {
+    box-shadow: var(--shadow-sm) !important
+    }
+.shadow-md {
+    box-shadow: var(--shadow-md) !important
+    }
+.shadow-lg {
+    box-shadow: var(--shadow-lg) !important
+    }
+.fit-content {
+    width: -moz-fit-content;
+    width: fit-content
+    }
+/* 25) KBD and Shortcuts */
+kbd {
+    background: var(--surface-2);
+    border: 1px solid var(--border-color);
+    border-bottom-width: 3px;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-weight: 600
+    }
+/* 26) Accessibility helpers */
+.sr-only, .visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important
+    }
+/* 27) Component mapping for domain-specific names */
+.AllotmentCheckForm {
+    display: grid;
+    gap: var(--space-3)
+    }
+.ResultDisplayCard .status {
+    font-weight: 700
+    }
+.AllottedResultView {
+    border: 1px solid rgba(0, 119, 78, 0.3);
+    background: rgba(0, 119, 78, 0.06);
+    color: var(--color-success);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3)
+    }
+.NotAllottedResultView, .PendingResultView {
+    border: 1px solid rgba(205, 32, 38, 0.3);
+    background: rgba(205, 32, 38, 0.06);
+    color: var(--color-error);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3)
+    }
+.PendingResultView {
+    border-color: rgba(255, 165, 0, 0.5);
+    background: rgba(255, 165, 0, 0.08);
+    color: #7A4E00
+    }
+.SavedBOIDList, .HistoryList, .AnnouncementList {
+    display: grid;
+    gap: var(--space-2)
+    }
+.BOIDListItem, .AnnouncementListItem, .HistoryItemCard {
+    padding: var(--space-3);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--surface-0)
+    }
+.StatusIcon, .status-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%
+    }
+/* 28) Breadcrumbs / Page Actions */
+.PageActions, .ActionBar, .ActionButtons, .FormActions, .ActionControls, .QuickActionsWidget {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2)
+    }
+.BackButton, .Back\ Icon, .Back\ to\ Dashboard\ Button {
+    composes: btn btn-outline
+    }
+/* 29) News/Articles */
+.ArticleTitle {
+    font-size: var(--font-size-xl);
+    font-weight: 700
+    }
+.ArticleMetadata {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm)
+    }
+.ArticleBody {
+    color: var(--text-default)
+    }
+/* 30) Forms: Editors */
+.EnglishBodyEditor, .NepaliBodyEditor, .MessageEditor, .AnnouncementEditorComponent, .ContentInputSection {
+    min-height: 160px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: #FFF;
+    padding: var(--space-3)
+    }
+/* 31) Tabs for issue filters */
+.OngoingTab, .UpcomingTab, .RecentlyClosedTab {
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--text-muted)
+    }
+.OngoingTab.active, .UpcomingTab.active, .RecentlyClosedTab.active {
+    background: rgba(0, 153, 210, 0.08);
+    color: var(--color-info)
+    }
+/* 32) Footer & Version */
+.VersionNumberDisplay {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm)
+    }
+/* 33) Accessibility: Minimum hit target */
+button, .btn, .nav-link, .list > li, .card, .IssueCard, .ResultDisplayCard {
+    min-height: 40px
+    }
+/* 34) Animations */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+        }
+    }
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+        } 100% {
+        background-position: 200% 0;
+        }
+    }
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+        } to {
+        opacity: 1;
+        transform: translateY(0);
+        }
+    }
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+        } to {
+        opacity: 1;
+        transform: translateY(0);
+        }
+    }
+.fade-in {
+    animation: fade-in var(--transition-slow)
+    }
+.slide-up {
+    animation: slide-up var(--transition-slow)
+    }
+/* 35) Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important
+        }
+    }
+/* 36) Forms: Error messaging */
+.ErrorMessage {
+    color: var(--color-error);
+    font-weight: 600
+    }
+.InfoIcon {
+    color: var(--color-info)
+    }
+/* 37) Badges for registrar status rows */
+.RegistrarStatusList, .RegistrarApiStatusList {
+    display: grid;
+    gap: var(--space-2)
+    }
+.RegistrarStatusRow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm)
+    }
+.RegistrarCheckbox {
+    width: 18px;
+    height: 18px
+    }
+/* 38) Misc Controls */
+.SaveButton, .SubmitButton, .PublishButton, .UpdateStatusButton, .UpdateStatusBannerButton, .PreviewButton, .EditButton, .DeleteButton, .ManageBOIDsButton, .ManageAnnouncementsButton, .ViewMonitoringDashboardButton {
+    composes: btn btn-primary
+    }
+.CancelButton {
+    composes: btn btn-outline
+    }
+/* 39) Pagination */
+.pagination .page-link {
+    color: var(--text-default);
+    border-color: var(--border-color)
+    }
+.pagination .page-item.active .page-link {
+    background: var(--color-info);
+    border-color: var(--color-info);
+    color: #fff
+    }
+/* 40) Toasts */
+.toast {
+    background: var(--surface-0);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    border-radius: var(--radius-sm)
+    }
+/* 41) App-specific headline blocks */
+.Status Header, .Status\ Header {
+    font-weight: 700
+    }
+/* 42) Icons and Avatars */
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-weight: 700
+    }
+/* 43) Inputs - BOID mask display */
+.MaskedBOIDDisplay, .BOIDLabelDisplay, .BOID\ Input {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    letter-spacing: 1px
+    }
+/* 44) Chips */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: var(--radius-full);
+    background: var(--surface-2);
+    border: 1px solid var(--border-color);
+    font-size: var(--font-size-sm)
+    }
+/* 45) Breadcrumb */
+.breadcrumb {
+    display: flex;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--text-muted)
+    }
+/* 46) Search */
+.searchbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--surface-0);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    padding: 6px 10px
+    }
+.searchbar input {
+    border: none;
+    outline: none;
+    width: 100%;
+    background: transparent
+    }
+/* 47) Footer */
+.footer {
+    border-top: 1px solid var(--border-color);
+    background: var(--surface-0);
+    padding: var(--space-4);
+    color: var(--text-muted)
+    }
+/* 48) Print */
+@media print {
+    .no-print {
+        display: none !important
+        }
+    }

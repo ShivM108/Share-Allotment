@@ -1,0 +1,42 @@
+/* allotment_history.css - Page-specific styles for Allotment History */
+/* Use brand typography */
+body {
+    font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Noto Sans Devanagari", Helvetica, Arial
+    }
+/* Header card spacing */
+.history-page-header .chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border-color)
+    }
+.history-page-header .BackButton {
+    min-width: 44px
+    }
+/* History item hover */
+.HistoryItemCard {
+    transition: background-color var(--transition-fast), box-shadow var(--transition-fast)
+    }
+.HistoryItemCard:hover {
+    background: var(--surface-1);
+    box-shadow: var(--shadow-md);
+    cursor: pointer
+    }
+/* Chart canvas responsive height */
+.chart {
+    height: 220px
+    }
+/* Searchbar tweaks to fit card */
+.searchbar {
+    width: 320px;
+    max-width: 100%
+    }
+/* Status dot sizing override for visibility */
+.status-dot {
+    width: 10px;
+    height: 10px
+    }
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .history-page-header .card-body {
+        gap: 12px
+        }
+    }

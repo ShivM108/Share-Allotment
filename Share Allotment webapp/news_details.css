@@ -1,0 +1,57 @@
+/* news_details.css - Page-specific styles for News Details */
+/* Ensure readable article layout */
+.ArticleViewComponent {
+    overflow: hidden
+    }
+.ArticleHero img.object-fit-cover {
+    object-fit: cover
+    }
+.ArticleHeader .ArticleTitle {
+    word-wrap: break-word
+    }
+.ArticleMetadata span {
+    white-space: nowrap
+    }
+.ArticleToolbar .btn {
+    min-height: 36px
+    }
+/* Article body typography */
+.article-content {
+    color: var(--text-default);
+    line-height: 1.7;
+    font-size: 1em;
+    /* controlled by JS */
+    }
+.article-content p {
+    margin: 0 0 1rem
+    }
+.article-content ul, .article-content ol {
+    padding-left: 1.25rem;
+    margin-bottom: 1rem
+    }
+.article-content li {
+    margin-bottom: 0.5rem
+    }
+.article-content strong {
+    font-weight: 600
+    }
+.article-content em {
+    font-style: italic
+    }
+/* Sortable header indicator hover */
+#relatedTable th.sortable:hover {
+    text-decoration: underline
+    }
+/* Caption styling */
+#relatedCaption {
+    color: var(--text-muted)
+    }
+/* Responsive tweaks */
+@media (max-width: 576px) {
+    .ArticleMetadata span {
+        white-space: normal
+        }
+    .ArticleToolbar .btn-group {
+        width: 100%
+        }
+    }

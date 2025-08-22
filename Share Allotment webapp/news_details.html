@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   News Details • SEBON Allotment Tracker
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Global Theme CSS -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page-specific CSS -->
+  <link href="news_details.css" rel="stylesheet"/>
+  <style>
+   /* Sidebar styles scoped to .ri-sidebar */
+    .ri-sidebar { background:#FFFFFF; color:#000000; width: 280px; }
+    .ri-sidebar .nav-link { color:#000000; border-radius:.375rem; padding:.5rem .75rem; }
+    .ri-sidebar .nav-link:hover, .ri-sidebar .nav-link.active { background:rgba(0,0,0,0.06); color:#000000; }
+    .ri-sidebar .section-title { font-size:.75rem; color:#6c757d; text-transform:uppercase; letter-spacing:.05em; margin:1rem .75rem .25rem; }
+    .ri-sidebar .profile { border-bottom:1px solid #eee; }
+    .ri-sidebar .avatar { width:40px; height:40px; border-radius:50%; background:#e9ecef; display:inline-block; }
+  </style>
+  <style>
+   .ri-navbar { background:#FFFFFF; border-bottom:1px solid #eee; }
+    .ri-navbar .navbar-brand span { color:#000000; }
+    .ri-navbar .nav-link, .ri-navbar .navbar-text { color:#000000; }
+    .ri-navbar .nav-link:hover { color:#000000; opacity:.8; }
+    .ri-quick-btn { border-color:#000000; color:#000000; }
+    .ri-quick-btn:hover { background:rgba(0,0,0,0.06); color:#000000; }
+  </style>
+  <style>
+   .ri-footer { background:#FFFFFF; border-top:1px solid #eee; color:#000000; }
+    .ri-footer a { color:#000000; text-decoration:none; }
+    .ri-footer a:hover { text-decoration:underline; }
+    .ri-footer .nav .nav-link { color:#000000; border-radius:.375rem; }
+    .ri-footer .nav .nav-link:hover { background:rgba(0,0,0,0.06); }
+  </style>
+ </head>
+ <body class="page page--grid-bg" style="font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, 'Noto Sans Devanagari', Helvetica, Arial;">
+  <!-- Header/Navbar (included for content pages) -->
+  <nav class="navbar navbar-expand-lg ri-navbar sticky-top">
+   <div class="container-fluid">
+    <button aria-controls="riSidebar" aria-label="Open Menu" class="btn" data-bs-target="#riSidebar" data-bs-toggle="offcanvas" type="button">
+     <i aria-hidden="true" class="fa fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center ms-2" href="./dashboard_page.html">
+     <img alt="SEBON" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold">
+      SEBON Allotment Tracker
+     </span>
+    </a>
+    <button aria-controls="riNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#riNav" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="riNav">
+     <form action="./dashboard_page.html" class="d-none d-md-flex ms-lg-4 me-auto" role="search">
+      <input aria-label="Search" class="form-control" placeholder="Search issues or companies" type="search"/>
+     </form>
+     <div class="d-flex align-items-center gap-2">
+      <a class="btn btn-outline-dark ri-quick-btn d-none d-md-inline-flex" href="./issue_details.html">
+       Check Result
+      </a>
+      <button aria-label="Notifications" class="btn">
+       <i aria-hidden="true" class="fa fa-bell">
+       </i>
+      </button>
+      <div class="dropdown">
+       <button aria-expanded="false" class="btn dropdown-toggle" data-bs-toggle="dropdown">
+        <i aria-hidden="true" class="fa fa-globe me-1">
+        </i>
+        EN
+       </button>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" data-lang="en" href="./language_selection.html">
+          English
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" data-lang="ne" href="./language_selection.html">
+          नेपाली
+         </a>
+        </li>
+       </ul>
+      </div>
+      <div class="dropdown">
+       <button aria-expanded="false" class="btn dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
+        <i aria-hidden="true" class="fa fa-user me-2">
+        </i>
+        Profile
+       </button>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./manage_boids.html">
+          <i class="fa fa-id-card me-2">
+          </i>
+          My BOIDs
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./settings_page.html">
+          <i class="fa fa-gear me-2">
+          </i>
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./dashboard_page.html">
+          <i class="fa fa-door-open me-2">
+          </i>
+          Exit
+         </a>
+        </li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Sidebar (Offcanvas) -->
+  <div aria-labelledby="riSidebarLabel" class="offcanvas offcanvas-start ri-sidebar" id="riSidebar" tabindex="-1">
+   <div class="offcanvas-header align-items-center">
+    <a class="d-flex align-items-center text-decoration-none" href="./dashboard_page.html">
+     <img alt="SEBON" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold" id="riSidebarLabel">
+      SEBON Allotment Tracker
+     </span>
+    </a>
+    <button aria-label="Close" class="btn-close text-reset" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body d-flex flex-column p-0">
+    <div class="profile d-flex align-items-center gap-3 p-3">
+     <span class="avatar">
+     </span>
+     <div>
+      <div class="fw-semibold">
+       Guest
+      </div>
+      <div class="text-muted small">
+       Investor
+      </div>
+     </div>
+    </div>
+    <nav class="px-2 py-2">
+     <div class="section-title">
+      Main
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./dashboard_page.html">
+        <i class="fa fa-th-large me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./news_feed.html">
+        <i class="fa fa-newspaper me-2">
+        </i>
+        News &amp; Announcements
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./manage_boids.html">
+        <i class="fa fa-id-card me-2">
+        </i>
+        My BOIDs
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./allotment_history.html">
+        <i class="fa fa-history me-2">
+        </i>
+        Allotment History
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Actions
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./issue_details.html">
+        <i class="fa fa-arrow-up-right-from-square me-2">
+        </i>
+        Check Result
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="https://meroshare.cdsc.com.np/" rel="noopener" target="_blank">
+        <i class="fa fa-arrow-up-right-from-square me-2">
+        </i>
+        C-ASBA Portals
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Settings
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./settings_page.html">
+        <i class="fa fa-gear me-2">
+        </i>
+        App Settings
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./language_selection.html">
+        <i class="fa fa-circle-info me-2">
+        </i>
+        Language
+       </a>
+      </li>
+      <li class="nav-item">
+       <a aria-controls="riLegalCollapse" aria-expanded="false" class="nav-link" data-bs-toggle="collapse" href="#riLegalCollapse" role="button">
+        <i class="fa fa-shield me-2">
+        </i>
+        Legal &amp; Info
+       </a>
+       <div class="collapse ms-4" id="riLegalCollapse">
+        <ul class="nav flex-column mt-1">
+         <li class="nav-item">
+          <a class="nav-link" href="./legal_terms.html?doc=terms">
+           <i class="fa fa-file-contract me-2">
+           </i>
+           Terms of Service
+          </a>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="./legal_terms.html?doc=privacy">
+           <i class="fa fa-file-contract me-2">
+           </i>
+           Privacy Policy
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+     </ul>
+    </nav>
+   </div>
+  </div>
+  <!-- Main Content -->
+  <main class="container my-4">
+   <!-- System Status Banner -->
+   <div aria-live="polite" class="SystemStatusBanner is-ok mb-3" id="systemStatus" role="status">
+    <span aria-hidden="true" class="status-dot status-ok">
+    </span>
+    <div>
+     <div class="fw-semibold">
+      All Systems Operational
+     </div>
+     <div class="small text-muted">
+      Registrar APIs healthy • Gateway latency normal
+     </div>
+    </div>
+    <div class="ms-auto">
+     <button class="btn btn-outline btn-sm" id="statusDetailsBtn">
+      <i class="fa fa-circle-info me-1">
+      </i>
+      Details
+     </button>
+    </div>
+   </div>
+   <!-- Breadcrumb / Back -->
+   <nav class="breadcrumb mb-3">
+    <a class="text-muted" href="./news_feed.html">
+     <i class="fa fa-arrow-left me-2">
+     </i>
+     Back to News
+    </a>
+    <span>
+     /
+    </span>
+    <span>
+     News Details
+    </span>
+   </nav>
+   <!-- Alerts/Feedback area -->
+   <div class="alert alert-info d-none" id="pageAlert" role="alert">
+    Loading the article. Please wait...
+   </div>
+   <!-- Article View Component -->
+   <article class="ArticleViewComponent card fade-in" id="articleView">
+    <!-- Feature Image -->
+    <div class="ratio ratio-16x9 rounded mb-3 overflow-hidden ArticleHero">
+     <img alt="Article feature image" class="w-100 h-100 object-fit-cover" id="featureImage" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebon-news/1280/720?grayscale';" src="assets/default_feature_image_for_news_1_bb070ecf.jpg"/>
+    </div>
+    <!-- Header -->
+    <header class="ArticleHeader mb-2">
+     <h1 class="ArticleTitle mb-2" id="articleTitle">
+      Loading title…
+     </h1>
+     <div class="ArticleMetadata d-flex flex-wrap align-items-center gap-2 text-muted" id="articleMeta">
+      <span>
+       <i class="fa fa-building me-1">
+       </i>
+       <span id="articleSource">
+        —
+       </span>
+      </span>
+      <span class="mx-1">
+       •
+      </span>
+      <span>
+       <i class="fa fa-calendar me-1">
+       </i>
+       <span id="articleDateBS">
+        —
+       </span>
+       (BS)
+      </span>
+      <span class="mx-1">
+       /
+      </span>
+      <span>
+       <i class="fa fa-calendar-days me-1">
+       </i>
+       <span id="articleDateAD">
+        —
+       </span>
+       (AD)
+      </span>
+     </div>
+    </header>
+    <!-- Toolbar -->
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3 ArticleToolbar">
+     <div aria-label="Font size controls" class="btn-group" role="group">
+      <button aria-label="Decrease font size" class="btn btn-outline" id="fontDec" title="Decrease font size">
+       <i class="fa fa-minus">
+       </i>
+      </button>
+      <button aria-label="Reset font size" class="btn btn-outline" id="fontReset" title="Reset font size">
+       <i class="fa fa-font">
+       </i>
+      </button>
+      <button aria-label="Increase font size" class="btn btn-outline" id="fontInc" title="Increase font size">
+       <i class="fa fa-plus">
+       </i>
+      </button>
+     </div>
+     <button class="btn btn-outline" id="saveBtn">
+      <i class="fa fa-bookmark me-1">
+      </i>
+      Save
+     </button>
+     <button class="btn btn-outline" id="shareBtn">
+      <i class="fa fa-share-from-square me-1">
+      </i>
+      Share
+     </button>
+     <div class="ms-auto d-flex align-items-center gap-2">
+      <span class="text-muted small">
+       Article ID:
+      </span>
+      <code class="chip" id="articleIdBadge">
+       —
+      </code>
+     </div>
+    </div>
+    <!-- Loading Skeleton -->
+    <div class="d-grid gap-2 mb-2" id="articleSkeleton">
+     <div class="skeleton" style="height:18px;width:60%;">
+     </div>
+     <div class="skeleton" style="height:14px;width:40%;">
+     </div>
+     <div class="skeleton mt-2" style="height:160px;width:100%;">
+     </div>
+     <div class="skeleton" style="height:160px;width:100%;">
+     </div>
+    </div>
+    <!-- Body -->
+    <section aria-label="Article body" class="ArticleBody d-none" id="articleBody" tabindex="0">
+     <div class="article-content" id="articleContent">
+     </div>
+    </section>
+    <!-- Error State -->
+    <div class="alert alert-danger d-none mt-3" id="articleError" role="alert">
+     <i class="fa fa-triangle-exclamation me-2">
+     </i>
+     We couldn’t load this article. Please try again.
+     <button class="btn btn-sm btn-outline ms-2" id="retryBtn">
+      Retry
+     </button>
+    </div>
+   </article>
+   <!-- Related Announcements -->
+   <section class="card mt-4">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+     <h2 class="h4 m-0">
+      Related Announcements
+     </h2>
+     <div class="ms-auto d-flex flex-wrap gap-2">
+      <div class="searchbar">
+       <i class="fa fa-search text-muted">
+       </i>
+       <input aria-label="Filter related table" id="relSearch" placeholder="Filter by title or source" type="text"/>
+      </div>
+      <div class="chip">
+       <i class="fa fa-tag">
+       </i>
+       Source
+       <select class="form-select form-select-sm border-0 bg-transparent" id="relSourceFilter" style="width:auto;">
+        <option value="">
+         All
+        </option>
+        <option value="SEBON">
+         SEBON
+        </option>
+        <option value="CDSC">
+         CDSC
+        </option>
+        <option value="NEPSE">
+         NEPSE
+        </option>
+       </select>
+      </div>
+     </div>
+    </div>
+    <div class="table-responsive">
+     <table aria-describedby="relatedCaption" class="table table-hover" id="relatedTable">
+      <caption class="px-3" id="relatedCaption">
+       Latest official announcements. Click columns to sort.
+      </caption>
+      <thead>
+       <tr>
+        <th class="sortable" data-sort="title" scope="col">
+         Title
+         <i class="fa fa-sort ms-1">
+         </i>
+        </th>
+        <th class="sortable" data-sort="source" scope="col">
+         Source
+         <i class="fa fa-sort ms-1">
+         </i>
+        </th>
+        <th class="sortable" data-sort="dateAD" scope="col">
+         Date (AD)
+         <i class="fa fa-sort ms-1">
+         </i>
+        </th>
+        <th class="text-end" scope="col">
+         Actions
+        </th>
+       </tr>
+      </thead>
+      <tbody id="relatedBody">
+       <!-- rows injected by JS -->
+      </tbody>
+     </table>
+    </div>
+    <div class="card-footer d-flex flex-wrap align-items-center gap-2">
+     <div class="text-muted small" id="relPaginationInfo">
+      Showing 0-0 of 0
+     </div>
+     <div class="ms-auto btn-group">
+      <button class="btn btn-outline btn-sm" disabled="" id="relPrev">
+       <i class="fa fa-chevron-left">
+       </i>
+      </button>
+      <button class="btn btn-outline btn-sm" disabled="" id="relNext">
+       <i class="fa fa-chevron-right">
+       </i>
+      </button>
+     </div>
+    </div>
+   </section>
+  </main>
+  <!-- Footer -->
+  <footer class="ri-footer mt-auto py-3">
+   <div class="container">
+    <div class="row align-items-center gy-2">
+     <div class="col-12 col-md-6">
+      <ul class="nav">
+       <li class="nav-item">
+        <a class="nav-link" href="./dashboard_page.html">
+         <i class="fa fa-th-large me-1">
+         </i>
+         Dashboard
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./news_feed.html">
+         <i class="fa fa-newspaper me-1">
+         </i>
+         News
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./manage_boids.html">
+         <i class="fa fa-id-card me-1">
+         </i>
+         My BOIDs
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./settings_page.html">
+         <i class="fa fa-gear me-1">
+         </i>
+         Settings
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="col-12 col-md-3 text-md-center">
+      <a class="d-inline-flex align-items-center" href="./dashboard_page.html">
+       <img alt="SEBON" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px;"/>
+       <span class="small">
+        SEBON
+       </span>
+      </a>
+     </div>
+     <div class="col-12 col-md-3 text-md-end">
+      <a class="me-3 small" href="./legal_terms.html?doc=terms">
+       Terms
+      </a>
+      <a class="small" href="./legal_terms.html?doc=privacy">
+       Privacy
+      </a>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast container for SweetAlert2 is script-based -->
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.11.1/dist/sweetalert2.all.min.js">
+  </script>
+  <script>
+   // Utility: Parse query params
+function getQueryParam(key) {
+    const params = new URLSearchParams(window.location.search);
+    return params.get(key);
+}
+
+// Mock data store for articles
+const MOCK_ARTICLES = {
+    '1001': {
+        id: '1001',
+        title: 'SEBON issues circular on IPO application guidelines for FY 2081/82',
+        source: 'SEBON',
+        publicationDateBS: '2081-04-15',
+        publicationDateAD: '2024-07-30',
+        featureImage: 'assets/default_feature_image_for_news_2_0c3b4c70.jpg',
+        content: `
+          <p>SEBON has published a new circular outlining standardized guidelines for retail investors applying to public issues via C-ASBA. The circular aims to improve transparency, reduce application errors, and protect investor interests.</p>
+          <p><strong>Key highlights:</strong></p>
+          <ul>
+            <li>Clarified timelines for application windows and result publication.</li>
+            <li>Enhanced disclosure standards for issue managers and registrars.</li>
+            <li>Stricter identity verification requirements to curb fraudulent activity.</li>
+          </ul>
+          <p>Investors are encouraged to review the full circular and contact their banks for any assistance related to C-ASBA applications.</p>
+        `
+    },
+    '1002': {
+        id: '1002',
+        title: 'CDSC announces maintenance window ahead of major IPO result day',
+        source: 'CDSC',
+        publicationDateBS: '2081-05-01',
+        publicationDateAD: '2024-08-17',
+        featureImage: 'assets/default_feature_image_for_news_3_4c1f9b0d.jpg',
+        content: `
+          <p>CDSC will undergo scheduled maintenance to enhance system robustness ahead of upcoming IPO result publication. <em>During this window, some services may be temporarily unavailable.</em></p>
+          <p>Maintenance schedule:</p>
+          <ol>
+            <li>Start: 2024-08-20 22:00 NPT</li>
+            <li>End: 2024-08-21 04:00 NPT</li>
+          </ol>
+          <p>We appreciate your patience and cooperation.</p>
+        `
+    },
+    '1003': {
+        id: '1003',
+        title: 'NEPSE publishes advisory on investor education and risks',
+        source: 'NEPSE',
+        publicationDateBS: '2081-05-10',
+        publicationDateAD: '2024-08-26',
+        featureImage: 'assets/default_feature_image_for_news_4_6769de94.jpg',
+        content: `
+          <p>NEPSE has issued an advisory focusing on investor education, highlighting common pitfalls in both primary and secondary markets.</p>
+          <p><strong>Advisory points include:</strong></p>
+          <ul>
+            <li>Diversification and risk management basics.</li>
+            <li>Understanding allotment processes and timelines.</li>
+            <li>Recognizing fraudulent schemes and reporting mechanisms.</li>
+          </ul>
+        `
+    }
+};
+
+// Mock related announcements data
+const RELATED = [{
+    id: '1004',
+    title: 'Registrar SLA updates published',
+    source: 'SEBON',
+    dateAD: '2024-09-01'
+}, {
+    id: '1005',
+    title: 'Allotment schedule for XYZ Hydropower',
+    source: 'CDSC',
+    dateAD: '2024-09-03'
+}, {
+    id: '1006',
+    title: 'NEPSE trading holiday notice',
+    source: 'NEPSE',
+    dateAD: '2024-09-05'
+}, {
+    id: '1007',
+    title: 'Guidelines on refund timelines',
+    source: 'SEBON',
+    dateAD: '2024-09-06'
+}, {
+    id: '1008',
+    title: 'C-ASBA downtime advisory',
+    source: 'CDSC',
+    dateAD: '2024-09-09'
+}, {
+    id: '1009',
+    title: 'System health dashboard launched',
+    source: 'SEBON',
+    dateAD: '2024-09-10'
+}, {
+    id: '1010',
+    title: 'Corporate disclosure requirements update',
+    source: 'NEPSE',
+    dateAD: '2024-09-12'
+}, {
+    id: '1011',
+    title: 'Registrar performance report Q3',
+    source: 'SEBON',
+    dateAD: '2024-09-14'
+}];
+
+// State
+let sizeScale = 0; // -2..+4
+let relSortKey = 'dateAD';
+let relSortDir = 'desc';
+let relPage = 1;
+const relPageSize = 5;
+
+// DOM refs
+const featureImage = document.getElementById('featureImage');
+const titleEl = document.getElementById('articleTitle');
+const sourceEl = document.getElementById('articleSource');
+const dateBSEl = document.getElementById('articleDateBS');
+const dateADEl = document.getElementById('articleDateAD');
+const articleIdBadge = document.getElementById('articleIdBadge');
+const skel = document.getElementById('articleSkeleton');
+const bodyWrap = document.getElementById('articleBody');
+const contentEl = document.getElementById('articleContent');
+const errorEl = document.getElementById('articleError');
+const alertEl = document.getElementById('pageAlert');
+
+// Load article
+async function loadArticle(id) {
+    articleIdBadge.textContent = id || '—';
+    alertEl.classList.remove('d-none');
+    skel.classList.remove('d-none');
+    bodyWrap.classList.add('d-none');
+    errorEl.classList.add('d-none');
+
+    // Simulate latency (P95<2s target; we use ~600ms)
+    await new Promise(r => setTimeout(r, 600));
+
+    const data = MOCK_ARTICLES[id];
+    if (!data) {
+        alertEl.classList.add('d-none');
+        skel.classList.add('d-none');
+        errorEl.classList.remove('d-none');
+        Swal.fire({
+            icon: 'error',
+            title: 'Not Found',
+            text: 'The requested article could not be found.',
+            confirmButtonText: 'OK'
+        });
+        return;
+    }
+
+    // Populate
+    featureImage.src = data.featureImage || featureImage.src;
+    titleEl.textContent = data.title;
+    sourceEl.textContent = data.source;
+    dateBSEl.textContent = data.publicationDateBS;
+    dateADEl.textContent = data.publicationDateAD;
+    contentEl.innerHTML = data.content;
+
+    alertEl.classList.add('d-none');
+    skel.classList.add('d-none');
+    bodyWrap.classList.remove('d-none');
+
+    // Track scroll
+    bodyWrap.addEventListener('scroll', () => {
+        // placeholder: could save scroll position
+    });
+}
+
+// Font size controls
+function applyFontScale() {
+    const base = 1; // 1em
+    const factor = 0.1; // 10% per step
+    const scale = base + sizeScale * factor;
+    contentEl.style.fontSize = scale.toFixed(2) + 'em';
+    // Adjust line-height slightly
+    contentEl.style.lineHeight = (1.6 + sizeScale * 0.05).toFixed(2);
+}
+
+document.getElementById('fontInc').addEventListener('click', () => {
+    sizeScale = Math.min(sizeScale + 1, 4);
+    applyFontScale();
+});
+document.getElementById('fontDec').addEventListener('click', () => {
+    sizeScale = Math.max(sizeScale - 1, -2);
+    applyFontScale();
+});
+document.getElementById('fontReset').addEventListener('click', () => {
+    sizeScale = 0;
+    applyFontScale();
+});
+
+// Save and Share
+document.getElementById('saveBtn').addEventListener('click', () => {
+    const id = getQueryParam('id') || '1001';
+    const saved = JSON.parse(localStorage.getItem('savedArticles') || '[]');
+    if (!saved.includes(id)) saved.push(id);
+    localStorage.setItem('savedArticles', JSON.stringify(saved));
+    Swal.fire({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 1600,
+        timerProgressBar: true,
+        icon: 'success',
+        title: 'Saved to your device'
+    });
+});
+
+document.getElementById('shareBtn').addEventListener('click', async () => {
+    const shareData = {
+        title: document.title,
+        text: document.getElementById('articleTitle').textContent,
+        url: window.location.href
+    };
+    try {
+        if (navigator.share) {
+            await navigator.share(shareData);
+        } else {
+            await navigator.clipboard.writeText(shareData.url);
+            Swal.fire({
+                icon: 'info',
+                title: 'Link Copied',
+                text: 'Article link copied to clipboard.'
+            });
+        }
+    } catch (e) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Share Failed',
+            text: 'Unable to share this article.'
+        });
+    }
+});
+
+// Retry
+document.getElementById('retryBtn').addEventListener('click', () => {
+    const id = getQueryParam('id') || '1001';
+    loadArticle(id);
+});
+
+// System Status Details
+document.getElementById('statusDetailsBtn').addEventListener('click', () => {
+    Swal.fire({
+        title: 'System Status',
+        html: `
+          <div class="text-start">
+            <div class="mb-2"><span class="status-dot status-ok me-2"></span>API Gateway: Operational</div>
+            <div class="mb-2"><span class="status-dot status-ok me-2"></span>Registrar A: Healthy</div>
+            <div class="mb-2"><span class="status-dot status-ok me-2"></span>Registrar B: Healthy</div>
+            <div class="mb-2"><span class="status-dot status-ok me-2"></span>Registrar C: Healthy</div>
+          </div>
+        `,
+        icon: 'success',
+        confirmButtonText: 'Close'
+    });
+});
+
+// Simulate status changes randomly (for demo)
+(function simulateStatus() {
+    const banner = document.getElementById('systemStatus');
+    const rnd = Math.random();
+    banner.classList.remove('is-ok', 'is-degraded', 'is-outage');
+    const dot = banner.querySelector('.status-dot');
+    dot.classList.remove('status-ok', 'status-degraded', 'status-outage');
+    if (rnd < 0.75) {
+        banner.classList.add('is-ok');
+        dot.classList.add('status-ok');
+        banner.querySelector('.fw-semibold').textContent = 'All Systems Operational';
+    } else if (rnd < 0.92) {
+        banner.classList.add('is-degraded');
+        dot.classList.add('status-degraded');
+        banner.querySelector('.fw-semibold').textContent = 'Degraded Performance';
+    } else {
+        banner.classList.add('is-outage');
+        dot.classList.add('status-outage');
+        banner.querySelector('.fw-semibold').textContent = 'Partial Outage';
+    }
+})();
+
+// Related table rendering, filtering, sorting, pagination
+const tbody = document.getElementById('relatedBody');
+const info = document.getElementById('relPaginationInfo');
+const prevBtn = document.getElementById('relPrev');
+const nextBtn = document.getElementById('relNext');
+const searchInput = document.getElementById('relSearch');
+const sourceFilter = document.getElementById('relSourceFilter');
+
+function compare(a, b, key) {
+    let va = a[key],
+        vb = b[key];
+    if (key === 'dateAD') {
+        va = new Date(va);
+        vb = new Date(vb);
+    }
+    if (va < vb) return relSortDir === 'asc' ? -1 : 1;
+    if (va > vb) return relSortDir === 'asc' ? 1 : -1;
+    return 0;
+}
+
+function filteredData() {
+    const q = searchInput.value.trim().toLowerCase();
+    const src = sourceFilter.value;
+    return RELATED.filter(r => {
+        const matchesQ = !q || r.title.toLowerCase().includes(q) || r.source.toLowerCase().includes(q);
+        const matchesS = !src || r.source === src;
+        return matchesQ && matchesS;
+    });
+}
+
+function renderRelated() {
+    const data = filteredData().slice().sort((a, b) => compare(a, b, relSortKey));
+    const total = data.length;
+    const pages = Math.max(1, Math.ceil(total / relPageSize));
+    relPage = Math.min(relPage, pages);
+    const start = (relPage - 1) * relPageSize;
+    const end = Math.min(start + relPageSize, total);
+    const pageData = data.slice(start, end);
+
+    tbody.innerHTML = pageData.map(row => `
+        <tr>
+          <td>${row.title}</td>
+          <td><span class="badge ${row.source==='SEBON'?'badge-info':row.source==='CDSC'?'badge-success':'badge-neutral'}">${row.source}</span></td>
+          <td>${row.dateAD}</td>
+          <td class="text-end">
+            <a href="./news_details.html?id=${row.id}" class="btn btn-sm btn-outline" title="Open"><i class="fa fa-up-right-from-square"></i></a>
+          </td>
+        </tr>
+      `).join('');
+
+    info.textContent = total ? `Showing ${start+1}-${end} of ${total}` : 'No results';
+    prevBtn.disabled = relPage <= 1;
+    nextBtn.disabled = relPage >= pages;
+}
+
+// Sort handlers
+document.querySelectorAll('#relatedTable th.sortable').forEach(th => {
+    th.style.cursor = 'pointer';
+    th.addEventListener('click', () => {
+        const key = th.getAttribute('data-sort');
+        if (relSortKey === key) {
+            relSortDir = relSortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+            relSortKey = key;
+            relSortDir = 'asc';
+        }
+        renderRelated();
+    });
+});
+
+prevBtn.addEventListener('click', () => {
+    if (relPage > 1) {
+        relPage--;
+        renderRelated();
+    }
+});
+nextBtn.addEventListener('click', () => {
+    relPage++;
+    renderRelated();
+});
+searchInput.addEventListener('input', () => {
+    relPage = 1;
+    renderRelated();
+});
+sourceFilter.addEventListener('change', () => {
+    relPage = 1;
+    renderRelated();
+});
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+    const id = getQueryParam('id') || '1001';
+    loadArticle(id);
+    renderRelated();
+    // Mark "News & Announcements" active in sidebar for context
+    document.querySelectorAll('.ri-sidebar .nav-link').forEach(a => a.classList.remove('active'));
+    const navNews = Array.from(document.querySelectorAll('.ri-sidebar .nav-link')).find(a => a.getAttribute('href') === './news_feed.html');
+    if (navNews) navNews.classList.add('active');
+});
+  </script>
+ </body>
+</html>

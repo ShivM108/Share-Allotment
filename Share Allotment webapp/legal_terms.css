@@ -1,0 +1,52 @@
+/* legal_terms.css - Page-specific styles for Legal Terms / Privacy Policy */
+/* Brand font override (scoped) */
+.legal-page, .legal-page *:not(i):not(.fa) {
+    font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", Helvetica, Arial !important
+    }
+/* Document header spacing harmony with global */
+.DocumentHeader {
+    background: var(--surface-0);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4)
+    }
+/* Feedback area style refinement */
+#feedbackArea {
+    border-left-width: 6px;
+    border-left-color: var(--color-info);
+    background: var(--surface-1)
+    }
+/* Legal content scroll area */
+.LegalContentView {
+    padding: var(--space-4)
+    }
+#docScroll {
+    line-height: 1.7;
+    color: var(--text-default)
+    }
+#docScroll h2, #docScroll h3 {
+    color: var(--text-strong)
+    }
+#docScroll ul {
+    padding-left: 1.2rem
+    }
+#docScroll hr {
+    margin: 1rem 0
+    }
+/* Onboarding footer (sticky within page) */
+.onboarding-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-stickybar)
+    }
+/* Buttons nuance for clarity */
+#acceptBtn[disabled] {
+    opacity: 0.7;
+    cursor: not-allowed
+    }
+/* Small enhancements */
+@media (max-width: 576px) {
+    .DocumentHeader {
+        padding: var(--space-3)
+        }
+    }

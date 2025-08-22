@@ -1,0 +1,46 @@
+/* Settings Page - page-specific styles (settings_page.css) */
+/* Typography override for brand requirement */
+body {
+    font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Noto Sans Devanagari", Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"
+    }
+/* Layout tweaks */
+.settings-group {
+    margin-bottom: var(--space-4)
+    }
+/* Settings list visuals */
+.settings-item-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-2);
+    color: var(--text-default)
+    }
+/* Badges mapping to theme variables */
+.badge-info {
+    background: rgba(0, 153, 210, 0.12);
+    color: var(--color-info)
+    }
+.badge-neutral {
+    background: rgba(108, 117, 125, 0.15);
+    color: var(--color-neutral)
+    }
+/* Improve list-group-item hit target & spacing */
+.list-group-item {
+    min-height: 56px
+    }
+/* Ensure sticky page header (uses global .PageHeader styles) sits well */
+.PageHeader .avatar {
+    background: var(--surface-2);
+    color: var(--text-muted)
+    }
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .PageHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2)
+        }
+    }

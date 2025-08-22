@@ -1,0 +1,52 @@
+/* result_page.css - Page-specific styles for Result Page */
+/* Use Poppins as brand typography for this page */
+body {
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", "Noto Sans Devanagari", Helvetica, Arial
+    }
+/* Centering and spacing tweaks for the main result card */
+.ResultDisplayCard {
+    animation: fade-in var(--transition-slow)
+    }
+.ResultDisplayCard .card-header {
+    background: var(--surface-1)
+    }
+/* Hero status block */
+.result-hero {
+    border-radius: var(--radius-sm);
+    padding: var(--space-4)
+    }
+.status-icon-large {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    box-shadow: var(--shadow-sm)
+    }
+/* Chips inside status banner */
+.chip .text-success {
+    color: var(--color-success) !important
+    }
+/* Registrar status list alignment */
+.RegistrarApiStatusList {
+    display: grid;
+    gap: var(--space-2)
+    }
+.RegistrarStatusRow .badge {
+    font-weight: 600
+    }
+/* Responsive image rounding handled by global rounded-md; ensure containment */
+#allottedImg, #pendingImg, #notAllottedImg {
+    border: 1px solid var(--border-color)
+    }
+/* Page actions spacing */
+.PageActions {
+    justify-content: flex-start
+    }
+@media (max-width: 576px) {
+    .PageActions {
+        justify-content: center
+        }
+    }

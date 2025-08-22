@@ -1,0 +1,72 @@
+/* issue_details.css - Page-specific styles for Issue Details */
+/* Apply brand typography while preserving Devanagari support via global .lang-ne */
+body {
+    font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans Devanagari", Helvetica, Arial, sans-serif
+    }
+/* Subtle page background with low-opacity image overlay */
+.page-bg {
+    position: relative
+    }
+.page-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(assets/subtle_background_for_issue_de_1_eed28803.jpg) center/cover no-repeat;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0
+    }
+.page-bg > * {
+    position: relative;
+    z-index: 1
+    }
+/* PageHeader tweaks for spacing */
+.PageHeader {
+    gap: var(--space-3)
+    }
+.PageHeader .TitleText {
+    font-size: var(--font-size-xl)
+    }
+/* Chip spacing inside issue card */
+.chip i {
+    color: var(--text-muted)
+    }
+/* SystemStatusBanner spacing */
+.SystemStatusBanner {
+    gap: var(--space-3)
+    }
+/* Submit button spinner alignment */
+#submitBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px
+    }
+#submitBtn .spinner {
+    width: 18px;
+    height: 18px;
+    border-width: 3px
+    }
+/* Table sorting indicators */
+#lookupsTable thead th.sortable.sorted-asc i, #lookupsTable thead th.sortable.sorted-desc i {
+    color: var(--color-info)
+    }
+#lookupsTable thead th.sortable.sorted-asc::after {
+    content: "";
+    font: var(--fa-font-solid);
+    margin-left: 6px
+    }
+#lookupsTable thead th.sortable.sorted-desc::after {
+    content: "";
+    font: var(--fa-font-solid);
+    margin-left: 6px
+    }
+/* Responsive improvements */
+@media (max-width: 576px) {
+    .IssueInformationCard .card-header .chip {
+        display: none
+        }
+    .PageHeader .TitleText {
+        font-size: var(--font-size-lg)
+        }
+    }

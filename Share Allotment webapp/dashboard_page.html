@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   SEBON Allotment Tracker - Dashboard
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <!-- Global Theme CSS -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page specific CSS -->
+  <link href="dashboard_page.css" rel="stylesheet"/>
+ </head>
+ <body class="page d-flex flex-column">
+  <!-- Header/Navbar (Common Component) -->
+  <style>
+   .ri-navbar { background:#FFFFFF; border-bottom:1px solid #eee; }
+    .ri-navbar .navbar-brand span { color:#000000; }
+    .ri-navbar .nav-link, .ri-navbar .navbar-text { color:#000000; }
+    .ri-navbar .nav-link:hover { color:#000000; opacity:.8; }
+    .ri-quick-btn { border-color:#000000; color:#000000; }
+    .ri-quick-btn:hover { background:rgba(0,0,0,0.06); color:#000000; }
+  </style>
+  <nav class="navbar navbar-expand-lg ri-navbar sticky-top">
+   <div class="container-fluid">
+    <button aria-controls="riSidebar" aria-label="Open Menu" class="btn" data-bs-target="#riSidebar" data-bs-toggle="offcanvas" type="button">
+     <i class="fa-solid fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center ms-2" href="./dashboard_page.html">
+     <img alt="SEBON" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold">
+      SEBON Allotment Tracker
+     </span>
+    </a>
+    <button aria-controls="riNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#riNav" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="riNav">
+     <!-- Optional search -->
+     <form action="./dashboard_page.html" class="d-none d-md-flex ms-lg-4 me-auto" role="search">
+      <input aria-label="Search" class="form-control" id="globalSearch" placeholder="Search issues or companies" type="search"/>
+     </form>
+     <div class="d-flex align-items-center gap-2">
+      <a class="btn btn-outline-dark ri-quick-btn d-none d-md-inline-flex" href="./issue_details.html">
+       Check Result
+      </a>
+      <button aria-label="Notifications" class="btn" id="notifyButton">
+       <i class="fa-solid fa-bell">
+       </i>
+      </button>
+      <!-- Language -->
+      <div class="dropdown">
+       <button aria-expanded="false" class="btn dropdown-toggle" data-bs-toggle="dropdown">
+        <i class="fa-solid fa-globe me-1">
+        </i>
+        EN
+       </button>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" data-lang="en" href="./language_selection.html">
+          English
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" data-lang="ne" href="./language_selection.html">
+          नेपाली
+         </a>
+        </li>
+       </ul>
+      </div>
+      <!-- Profile -->
+      <div class="dropdown">
+       <button aria-expanded="false" class="btn dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
+        <i class="fa-solid fa-user me-2">
+        </i>
+        Profile
+       </button>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./manage_boids.html">
+          <i class="fa-solid fa-id-card me-2">
+          </i>
+          My BOIDs
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./settings_page.html">
+          <i class="fa-solid fa-gear me-2">
+          </i>
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./dashboard_page.html">
+          <i class="fa-solid fa-door-open me-2">
+          </i>
+          Exit
+         </a>
+        </li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Sidebar (Common Component) -->
+  <style>
+   /* Sidebar styles scoped to .ri-sidebar */
+    .ri-sidebar { background:#FFFFFF; color:#000000; width: 280px; }
+    .ri-sidebar .nav-link { color:#000000; border-radius:.375rem; padding:.5rem .75rem; }
+    .ri-sidebar .nav-link:hover, .ri-sidebar .nav-link.active { background:rgba(0,0,0,0.06); color:#000000; }
+    .ri-sidebar .section-title { font-size:.75rem; color:#6c757d; text-transform:uppercase; letter-spacing:.05em; margin:1rem .75rem .25rem; }
+    .ri-sidebar .profile { border-bottom:1px solid #eee; }
+    .ri-sidebar .avatar { width:40px; height:40px; border-radius:50%; background:#e9ecef; display:inline-block; }
+  </style>
+  <div aria-labelledby="riSidebarLabel" class="offcanvas offcanvas-start ri-sidebar" id="riSidebar" tabindex="-1">
+   <div class="offcanvas-header align-items-center">
+    <a class="d-flex align-items-center text-decoration-none" href="./dashboard_page.html">
+     <img alt="SEBON" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold" id="riSidebarLabel">
+      SEBON Allotment Tracker
+     </span>
+    </a>
+    <button aria-label="Close" class="btn-close text-reset" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body d-flex flex-column p-0">
+    <!-- User Profile -->
+    <div class="profile d-flex align-items-center gap-3 p-3">
+     <span class="avatar">
+     </span>
+     <div>
+      <div class="fw-semibold">
+       Guest
+      </div>
+      <div class="text-muted small">
+       Investor
+      </div>
+     </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="px-2 py-2">
+     <div class="section-title">
+      Main
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link active" href="./dashboard_page.html">
+        <i class="fa-solid fa-table-cells-large me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./news_feed.html">
+        <i class="fa-solid fa-newspaper me-2">
+        </i>
+        News &amp; Announcements
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./manage_boids.html">
+        <i class="fa-solid fa-id-card me-2">
+        </i>
+        My BOIDs
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./allotment_history.html">
+        <i class="fa-solid fa-history me-2">
+        </i>
+        Allotment History
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Actions
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./issue_details.html">
+        <i class="fa-solid fa-arrow-up-right-from-square me-2">
+        </i>
+        Check Result
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="https://meroshare.cdsc.com.np/" rel="noopener" target="_blank">
+        <i class="fa-solid fa-arrow-up-right-from-square me-2">
+        </i>
+        C-ASBA Portals
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Settings
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./settings_page.html">
+        <i class="fa-solid fa-gear me-2">
+        </i>
+        App Settings
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./language_selection.html">
+        <i class="fa-solid fa-circle-info me-2">
+        </i>
+        Language
+       </a>
+      </li>
+      <li class="nav-item">
+       <a aria-controls="riLegalCollapse" aria-expanded="false" class="nav-link" data-bs-toggle="collapse" href="#riLegalCollapse" role="button">
+        <i class="fa-solid fa-shield me-2">
+        </i>
+        Legal &amp; Info
+       </a>
+       <div class="collapse ms-4" id="riLegalCollapse">
+        <ul class="nav flex-column mt-1">
+         <li class="nav-item">
+          <a class="nav-link" href="./legal_terms.html?doc=terms">
+           <i class="fa-solid fa-file-contract me-2">
+           </i>
+           Terms of Service
+          </a>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="./legal_terms.html?doc=privacy">
+           <i class="fa-solid fa-file-contract me-2">
+           </i>
+           Privacy Policy
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+     </ul>
+    </nav>
+   </div>
+  </div>
+  <!-- Main Content -->
+  <main class="flex-grow-1 has-bottom-nav">
+   <div class="container py-3">
+    <!-- System Status Banner -->
+    <div aria-live="polite" class="SystemStatusBanner is-ok mb-3" id="systemStatusBanner" role="status">
+     <span aria-hidden="true" class="status-dot status-ok">
+     </span>
+     <div class="flex-grow-1">
+      <div class="CurrentStatusDisplay">
+       All systems operational
+      </div>
+      <div class="text-muted small">
+       Registrar APIs: Nabil Invest, Siddhartha Capital, Nepal Share Market
+      </div>
+     </div>
+     <button class="btn btn-sm btn-outline-primary" id="statusDetailsBtn">
+      View details
+     </button>
+    </div>
+    <!-- Dashboard Top Row: Filters + Chart -->
+    <div class="row g-3 align-items-stretch">
+     <!-- Filters Card -->
+     <div class="col-12 col-lg-8">
+      <div class="card h-100">
+       <div class="card-header d-flex flex-wrap align-items-center gap-2">
+        <strong>
+         Public Issues
+        </strong>
+        <span class="badge badge-info ms-2">
+         Real-time
+        </span>
+        <div class="ms-auto d-flex align-items-center gap-2">
+         <div class="searchbar">
+          <i class="fa-solid fa-magnifying-glass text-muted">
+          </i>
+          <input id="issueSearch" placeholder="Search company or registrar" type="text"/>
+         </div>
+         <div class="dropdown">
+          <button aria-expanded="false" class="btn btn-outline dropdown-toggle" data-bs-toggle="dropdown">
+           <i class="fa-solid fa-sort me-1">
+           </i>
+           Sort
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+           <li>
+            <a class="dropdown-item sort-option" data-sort="date-desc" href="#">
+             Closing Date (newest)
+            </a>
+           </li>
+           <li>
+            <a class="dropdown-item sort-option" data-sort="date-asc" href="#">
+             Closing Date (oldest)
+            </a>
+           </li>
+           <li>
+            <a class="dropdown-item sort-option" data-sort="name-asc" href="#">
+             Company A-Z
+            </a>
+           </li>
+           <li>
+            <a class="dropdown-item sort-option" data-sort="name-desc" href="#">
+             Company Z-A
+            </a>
+           </li>
+          </ul>
+         </div>
+         <button class="btn btn-outline" id="refreshIssuesBtn" title="Refresh">
+          <i class="fa-solid fa-rotate">
+          </i>
+         </button>
+        </div>
+       </div>
+       <div class="card-body">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs IssueFilterTabs mb-3" id="issueTabs" role="tablist">
+         <li class="nav-item" role="presentation">
+          <button aria-controls="pane-ongoing" aria-selected="true" class="nav-link OngoingTab active" data-status="ongoing" id="tab-ongoing" role="tab">
+           Ongoing
+          </button>
+         </li>
+         <li class="nav-item" role="presentation">
+          <button aria-controls="pane-upcoming" aria-selected="false" class="nav-link UpcomingTab" data-status="upcoming" id="tab-upcoming" role="tab">
+           Upcoming
+          </button>
+         </li>
+         <li class="nav-item" role="presentation">
+          <button aria-controls="pane-closed" aria-selected="false" class="nav-link RecentlyClosedTab" data-status="closed" id="tab-closed" role="tab">
+           Recently Closed
+          </button>
+         </li>
+        </ul>
+        <!-- Loading State -->
+        <div class="u-grid auto" id="issuesSkeleton" style="display:none;">
+         <div class="skeleton" style="height:120px">
+         </div>
+         <div class="skeleton" style="height:120px">
+         </div>
+         <div class="skeleton" style="height:120px">
+         </div>
+         <div class="skeleton" style="height:120px">
+         </div>
+        </div>
+        <!-- Empty State -->
+        <div class="EmptyStateView d-none" id="issuesEmpty">
+         <div class="EmptyStateIcon">
+          <i class="fa-solid fa-inbox">
+          </i>
+         </div>
+         <img alt="No issues" class="mx-auto mb-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/empty-issues/800/600?grayscale';" src="assets/illustration_for_empty_issue_l_1_32cbccf2.png" style="max-width:360px;"/>
+         <div class="EmptyStateMessage">
+          No issues found for this filter.
+         </div>
+        </div>
+        <!-- Issues List -->
+        <div class="PublicIssueList u-grid auto" id="issuesList">
+         <!-- Sample Issue Cards with data attributes for filtering/sorting -->
+         <a class="IssueCard card text-decoration-none" data-date-ad="2025-08-31" data-name="Himalayan Hydropower Ltd." data-registrar="Nabil Invest" data-status="ongoing" href="./issue_details.html?issueId=HHL-IPO">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+           <div>
+            <div class="CompanyTitle">
+             Himalayan Hydropower Ltd.
+            </div>
+            <div class="IssueDetailsList">
+             IPO • Registrar: Nabil Invest
+            </div>
+           </div>
+           <span class="badge badge-success">
+            Ongoing
+           </span>
+          </div>
+          <div class="d-flex flex-wrap gap-3 text-muted">
+           <span>
+            <i class="fa-regular fa-calendar me-1">
+            </i>
+            Closing: 2082-05-15 (BS)
+           </span>
+           <span>
+            <i class="fa-regular fa-calendar-days me-1">
+            </i>
+            2025-08-31 (AD)
+           </span>
+          </div>
+         </a>
+         <a class="IssueCard card text-decoration-none" data-date-ad="2025-09-04" data-name="Siddhartha Microfinance Ltd." data-registrar="Siddhartha Capital" data-status="ongoing" href="./issue_details.html?issueId=SML-FPO">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+           <div>
+            <div class="CompanyTitle">
+             Siddhartha Microfinance Ltd.
+            </div>
+            <div class="IssueDetailsList">
+             FPO • Registrar: Siddhartha Capital
+            </div>
+           </div>
+           <span class="badge badge-success">
+            Ongoing
+           </span>
+          </div>
+          <div class="d-flex flex-wrap gap-3 text-muted">
+           <span>
+            <i class="fa-regular fa-calendar me-1">
+            </i>
+            Closing: 2082-05-20 (BS)
+           </span>
+           <span>
+            <i class="fa-regular fa-calendar-days me-1">
+            </i>
+            2025-09-04 (AD)
+           </span>
+          </div>
+         </a>
+         <a class="IssueCard card text-decoration-none" data-date-ad="2025-09-12" data-name="Nepal Telecom Rights" data-registrar="Nepal Share Market" data-status="upcoming" href="./issue_details.html?issueId=NTC-RIGHTS">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+           <div>
+            <div class="CompanyTitle">
+             Nepal Telecom Rights
+            </div>
+            <div class="IssueDetailsList">
+             Rights • Registrar: Nepal Share Market
+            </div>
+           </div>
+           <span class="badge badge-info">
+            Upcoming
+           </span>
+          </div>
+          <div class="d-flex flex-wrap gap-3 text-muted">
+           <span>
+            <i class="fa-regular fa-calendar me-1">
+            </i>
+            Closing: 2082-05-28 (BS)
+           </span>
+           <span>
+            <i class="fa-regular fa-calendar-days me-1">
+            </i>
+            2025-09-12 (AD)
+           </span>
+          </div>
+         </a>
+         <a class="IssueCard card text-decoration-none" data-date-ad="2025-09-10" data-name="Everest Mutual Fund - Scheme E" data-registrar="Nabil Invest" data-status="upcoming" href="./issue_details.html?issueId=EBL-MF">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+           <div>
+            <div class="CompanyTitle">
+             Everest Mutual Fund - Scheme E
+            </div>
+            <div class="IssueDetailsList">
+             Mutual Fund • Registrar: Nabil Invest
+            </div>
+           </div>
+           <span class="badge badge-info">
+            Upcoming
+           </span>
+          </div>
+          <div class="d-flex flex-wrap gap-3 text-muted">
+           <span>
+            <i class="fa-regular fa-calendar me-1">
+            </i>
+            Closing: 2082-05-26 (BS)
+           </span>
+           <span>
+            <i class="fa-regular fa-calendar-days me-1">
+            </i>
+            2025-09-10 (AD)
+           </span>
+          </div>
+         </a>
+         <a class="IssueCard card text-decoration-none" data-date-ad="2025-08-21" data-name="Prabhu Insurance Ltd." data-registrar="Nabil Invest" data-status="closed" href="./issue_details.html?issueId=PRU-IPO">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+           <div>
+            <div class="CompanyTitle">
+             Prabhu Insurance Ltd.
+            </div>
+            <div class="IssueDetailsList">
+             IPO • Registrar: Nabil Invest
+            </div>
+           </div>
+           <span class="badge badge-neutral">
+            Closed
+           </span>
+          </div>
+          <div class="d-flex flex-wrap gap-3 text-muted">
+           <span>
+            <i class="fa-regular fa-calendar me-1">
+            </i>
+            Closed: 2082-05-05 (BS)
+           </span>
+           <span>
+            <i class="fa-regular fa-calendar-days me-1">
+            </i>
+            2025-08-21 (AD)
+           </span>
+          </div>
+         </a>
+         <a class="IssueCard card text-decoration-none" data-date-ad="2025-08-18" data-name="Shivam Cements Ltd." data-registrar="Siddhartha Capital" data-status="closed" href="./issue_details.html?issueId=SHIV-FPO">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+           <div>
+            <div class="CompanyTitle">
+             Shivam Cements Ltd.
+            </div>
+            <div class="IssueDetailsList">
+             FPO • Registrar: Siddhartha Capital
+            </div>
+           </div>
+           <span class="badge badge-neutral">
+            Closed
+           </span>
+          </div>
+          <div class="d-flex flex-wrap gap-3 text-muted">
+           <span>
+            <i class="fa-regular fa-calendar me-1">
+            </i>
+            Closed: 2082-05-02 (BS)
+           </span>
+           <span>
+            <i class="fa-regular fa-calendar-days me-1">
+            </i>
+            2025-08-18 (AD)
+           </span>
+          </div>
+         </a>
+         <a class="IssueCard card text-decoration-none" data-date-ad="2025-09-02" data-name="Nirdhan Utthan Rights" data-registrar="Nepal Share Market" data-status="ongoing" href="./issue_details.html?issueId=NRIC-RIGHTS">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+           <div>
+            <div class="CompanyTitle">
+             Nirdhan Utthan Rights
+            </div>
+            <div class="IssueDetailsList">
+             Rights • Registrar: Nepal Share Market
+            </div>
+           </div>
+           <span class="badge badge-success">
+            Ongoing
+           </span>
+          </div>
+          <div class="d-flex flex-wrap gap-3 text-muted">
+           <span>
+            <i class="fa-regular fa-calendar me-1">
+            </i>
+            Closing: 2082-05-18 (BS)
+           </span>
+           <span>
+            <i class="fa-regular fa-calendar-days me-1">
+            </i>
+            2025-09-02 (AD)
+           </span>
+          </div>
+         </a>
+         <a class="IssueCard card text-decoration-none" data-date-ad="2025-09-15" data-name="Machhapuchhre Bank Ltd." data-registrar="Nabil Invest" data-status="upcoming" href="./issue_details.html?issueId=MBL-IPO">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+           <div>
+            <div class="CompanyTitle">
+             Machhapuchhre Bank Ltd.
+            </div>
+            <div class="IssueDetailsList">
+             IPO • Registrar: Nabil Invest
+            </div>
+           </div>
+           <span class="badge badge-info">
+            Upcoming
+           </span>
+          </div>
+          <div class="d-flex flex-wrap gap-3 text-muted">
+           <span>
+            <i class="fa-regular fa-calendar me-1">
+            </i>
+            Closing: 2082-06-01 (BS)
+           </span>
+           <span>
+            <i class="fa-regular fa-calendar-days me-1">
+            </i>
+            2025-09-15 (AD)
+           </span>
+          </div>
+         </a>
+        </div>
+        <!-- Pagination / Info -->
+        <div class="d-flex align-items-center justify-content-between mt-3">
+         <div class="text-muted small" id="paginationInfo">
+          Showing 1–8 of 8 issues
+         </div>
+         <nav aria-label="Issues pagination">
+          <ul class="pagination pagination-sm mb-0">
+           <li class="page-item disabled">
+            <span class="page-link">
+             Prev
+            </span>
+           </li>
+           <li class="page-item active">
+            <a class="page-link" href="#">
+             1
+            </a>
+           </li>
+           <li class="page-item">
+            <a class="page-link" href="#">
+             2
+            </a>
+           </li>
+           <li class="page-item">
+            <a class="page-link" href="#">
+             Next
+            </a>
+           </li>
+          </ul>
+         </nav>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Chart & Registrar Status Card -->
+     <div class="col-12 col-lg-4">
+      <div class="card mb-3">
+       <div class="card-header d-flex align-items-center justify-content-between">
+        <strong>
+         Issues Overview
+        </strong>
+        <button class="btn btn-sm btn-outline" id="downloadChartBtn" title="Download chart">
+         <i class="fa-solid fa-download">
+         </i>
+        </button>
+       </div>
+       <div class="card-body">
+        <canvas aria-label="Issues overview chart" height="220" id="issuesChart">
+        </canvas>
+        <div class="text-muted small mt-2">
+         Tip: Tap legend to toggle series.
+        </div>
+       </div>
+      </div>
+      <div class="card">
+       <div class="card-header">
+        <strong>
+         Registrar API Status
+        </strong>
+       </div>
+       <div class="card-body p-0">
+        <table class="table mb-0 table-hover align-middle">
+         <thead>
+          <tr>
+           <th>
+            Registrar
+           </th>
+           <th>
+            Status
+           </th>
+           <th class="text-end">
+            Latency
+           </th>
+          </tr>
+         </thead>
+         <tbody id="registrarStatusBody">
+          <tr>
+           <td>
+            Nabil Invest
+           </td>
+           <td>
+            <span class="status-dot status-ok me-2">
+            </span>
+            Operational
+           </td>
+           <td class="text-end">
+            <span class="text-muted">
+             120 ms
+            </span>
+           </td>
+          </tr>
+          <tr>
+           <td>
+            Siddhartha Capital
+           </td>
+           <td>
+            <span class="status-dot status-ok me-2">
+            </span>
+            Operational
+           </td>
+           <td class="text-end">
+            <span class="text-muted">
+             140 ms
+            </span>
+           </td>
+          </tr>
+          <tr>
+           <td>
+            Nepal Share Market
+           </td>
+           <td>
+            <span class="status-dot status-degraded me-2">
+            </span>
+            Degraded
+           </td>
+           <td class="text-end">
+            <span class="text-muted">
+             420 ms
+            </span>
+           </td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Bottom Navigation Bar (Primary app nav) -->
+  <div class="AppNavigationBar bottom-nav">
+   <div class="container d-flex justify-content-around">
+    <a class="NavigationItems nav-link active" href="./dashboard_page.html">
+     <i class="fa-solid fa-table-cells-large me-1">
+     </i>
+     Dashboard
+    </a>
+    <a class="NavigationItems nav-link" href="./news_feed.html">
+     <i class="fa-solid fa-newspaper me-1">
+     </i>
+     News
+    </a>
+    <a class="NavigationItems nav-link" href="./manage_boids.html">
+     <i class="fa-solid fa-users me-1">
+     </i>
+     My Allotments
+    </a>
+   </div>
+  </div>
+  <!-- Footer (Common Component) -->
+  <style>
+   .ri-footer { background:#FFFFFF; border-top:1px solid #eee; color:#000000; }
+    .ri-footer a { color:#000000; text-decoration:none; }
+    .ri-footer a:hover { text-decoration:underline; }
+    .ri-footer .nav .nav-link { color:#000000; border-radius:.375rem; }
+    .ri-footer .nav .nav-link:hover { background:rgba(0,0,0,0.06); }
+  </style>
+  <footer class="ri-footer mt-auto py-3">
+   <div class="container">
+    <div class="row align-items-center gy-2">
+     <div class="col-12 col-md-6">
+      <ul class="nav">
+       <li class="nav-item">
+        <a class="nav-link" href="./dashboard_page.html">
+         <i class="fa-solid fa-table-cells-large me-1">
+         </i>
+         Dashboard
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./news_feed.html">
+         <i class="fa-solid fa-newspaper me-1">
+         </i>
+         News
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./manage_boids.html">
+         <i class="fa-solid fa-id-card me-1">
+         </i>
+         My BOIDs
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./settings_page.html">
+         <i class="fa-solid fa-gear me-1">
+         </i>
+         Settings
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="col-12 col-md-3 text-md-center">
+      <a class="d-inline-flex align-items-center" href="./dashboard_page.html">
+       <img alt="SEBON" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px;"/>
+       <span class="small">
+        SEBON
+       </span>
+      </a>
+     </div>
+     <div class="col-12 col-md-3 text-md-end">
+      <a class="me-3 small" href="./legal_terms.html?doc=terms">
+       Terms
+      </a>
+      <a class="small" href="./legal_terms.html?doc=privacy">
+       Privacy
+      </a>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   // Apply Poppins font to body if available
+document.addEventListener('DOMContentLoaded', () => {
+    document.body.style.fontFamily = '\"Poppins\", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, \"Noto Sans Devanagari\", Helvetica, Arial';
+});
+
+// Simple notification click demo
+document.getElementById('notifyButton').addEventListener('click', () => {
+    Swal.fire({
+        icon: 'info',
+        title: 'Notifications',
+        text: 'Push notifications are enabled for result publications and new issues.',
+        confirmButtonText: 'Got it'
+    });
+});
+
+// System Status Banner simulation
+const systemStatusBanner = document.getElementById('systemStatusBanner');
+const statusDetailsBtn = document.getElementById('statusDetailsBtn');
+
+function setSystemStatus(state) {
+    systemStatusBanner.classList.remove('is-ok', 'is-degraded', 'is-outage');
+    const dot = systemStatusBanner.querySelector('.status-dot');
+    dot.classList.remove('status-ok', 'status-degraded', 'status-outage');
+    if (state === 'ok') {
+        systemStatusBanner.classList.add('is-ok');
+        dot.classList.add('status-ok');
+        systemStatusBanner.querySelector('.CurrentStatusDisplay').textContent = 'All systems operational';
+    } else if (state === 'degraded') {
+        systemStatusBanner.classList.add('is-degraded');
+        dot.classList.add('status-degraded');
+        systemStatusBanner.querySelector('.CurrentStatusDisplay').textContent = 'Some services are experiencing delays';
+    } else {
+        systemStatusBanner.classList.add('is-outage');
+        dot.classList.add('status-outage');
+        systemStatusBanner.querySelector('.CurrentStatusDisplay').textContent = 'Partial outage detected';
+    }
+}
+
+// Simulate periodic status changes (for demo)
+setTimeout(() => setSystemStatus('ok'), 600);
+setInterval(() => {
+    const states = ['ok', 'ok', 'degraded']; // biased towards ok
+    const selected = states[Math.floor(Math.random() * states.length)];
+    setSystemStatus(selected);
+}, 30000);
+
+statusDetailsBtn.addEventListener('click', () => {
+    Swal.fire({
+        title: 'System Health',
+        html: `
+          <div class="text-start">
+            <p><span class="status-dot status-ok me-2"></span><strong>Nabil Invest</strong>: Operational</p>
+            <p><span class="status-dot status-ok me-2"></span><strong>Siddhartha Capital</strong>: Operational</p>
+            <p><span class="status-dot status-degraded me-2"></span><strong>Nepal Share Market</strong>: Degraded</p>
+            <hr>
+            <p class="mb-0 text-muted">Last updated: <span id="lastUpdatedStamp"></span></p>
+          </div>
+        `,
+        showCloseButton: true,
+        confirmButtonText: 'Close',
+    });
+    const stamp = new Date().toLocaleString();
+    const el = document.getElementById('lastUpdatedStamp');
+    if (el) el.textContent = stamp;
+});
+
+// Issues list logic
+const issuesList = document.getElementById('issuesList');
+const issueCards = Array.from(issuesList.querySelectorAll('.IssueCard'));
+const issuesSkeleton = document.getElementById('issuesSkeleton');
+const issuesEmpty = document.getElementById('issuesEmpty');
+const issueTabs = document.getElementById('issueTabs');
+const issueSearch = document.getElementById('issueSearch');
+const globalSearch = document.getElementById('globalSearch');
+const paginationInfo = document.getElementById('paginationInfo');
+
+let activeStatus = 'ongoing';
+
+function showSkeleton(show) {
+    issuesSkeleton.style.display = show ? 'grid' : 'none';
+    issuesList.style.display = show ? 'none' : 'grid';
+    issuesEmpty.classList.toggle('d-none', true);
+}
+
+function filterIssues() {
+    const q = (issueSearch.value || globalSearch.value || '').trim().toLowerCase();
+    let visible = 0;
+    issueCards.forEach(card => {
+        const status = card.getAttribute('data-status');
+        const name = card.getAttribute('data-name').toLowerCase();
+        const reg = card.getAttribute('data-registrar').toLowerCase();
+        const matchesTab = status === activeStatus;
+        const matchesSearch = q === '' || name.includes(q) || reg.includes(q);
+        const shouldShow = matchesTab && matchesSearch;
+        card.style.display = shouldShow ? '' : 'none';
+        if (shouldShow) visible++;
+    });
+    issuesEmpty.classList.toggle('d-none', visible !== 0);
+    paginationInfo.textContent = `Showing ${visible} of ${issueCards.length} issues`;
+    updateChartCounts();
+}
+
+function setActiveTab(status) {
+    activeStatus = status;
+    // Update tab classes
+    Array.from(issueTabs.querySelectorAll('.nav-link')).forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-status') === status);
+    });
+    showSkeleton(true);
+    setTimeout(() => { // simulate load
+        showSkeleton(false);
+        filterIssues();
+    }, 600);
+}
+
+// Sorting
+function sortIssues(type) {
+    const getDate = card => new Date(card.getAttribute('data-date-ad'));
+    const getName = card => card.getAttribute('data-name').toLowerCase();
+    let sorted = [...issueCards];
+    if (type === 'date-desc') sorted.sort((a, b) => getDate(b) - getDate(a));
+    if (type === 'date-asc') sorted.sort((a, b) => getDate(a) - getDate(b));
+    if (type === 'name-asc') sorted.sort((a, b) => getName(a).localeCompare(getName(b)));
+    if (type === 'name-desc') sorted.sort((a, b) => getName(b).localeCompare(getName(a)));
+    sorted.forEach(card => issuesList.appendChild(card));
+    filterIssues();
+}
+
+// Event bindings
+issueTabs.addEventListener('click', (e) => {
+    if (e.target.matches('.nav-link')) {
+        const status = e.target.getAttribute('data-status');
+        setActiveTab(status);
+    }
+});
+issueSearch.addEventListener('input', filterIssues);
+globalSearch.addEventListener('input', filterIssues);
+document.querySelectorAll('.sort-option').forEach(el => {
+    el.addEventListener('click', (e) => {
+        e.preventDefault();
+        sortIssues(el.getAttribute('data-sort'));
+    });
+});
+document.getElementById('refreshIssuesBtn').addEventListener('click', () => {
+    showSkeleton(true);
+    setTimeout(() => {
+        showSkeleton(false);
+        filterIssues();
+        Swal.fire({
+            icon: 'success',
+            title: 'Refreshed',
+            timer: 1200,
+            showConfirmButton: false
+        });
+    }, 800);
+});
+
+// Initialize
+setActiveTab('ongoing');
+sortIssues('date-desc');
+
+// Chart.js - Issues Overview (counts per status)
+const ctx = document.getElementById('issuesChart');
+const chartData = {
+    labels: ['Ongoing', 'Upcoming', 'Closed'],
+    datasets: [{
+        label: 'Issues',
+        data: [0, 0, 0],
+        backgroundColor: ['#0099D2', '#FFA500', '#6C757D'],
+        borderRadius: 6,
+    }]
+};
+const issuesChart = new Chart(ctx, {
+    type: 'bar',
+    data: chartData,
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            },
+            tooltip: {
+                intersect: false,
+                mode: 'index'
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0
+                }
+            }
+        }
+    }
+});
+
+function updateChartCounts() {
+    const counts = {
+        ongoing: 0,
+        upcoming: 0,
+        closed: 0
+    };
+    issueCards.forEach(card => {
+        const st = card.getAttribute('data-status');
+        if (card.style.display !== 'none') counts[st]++;
+    });
+    issuesChart.data.datasets[0].data = [counts.ongoing, counts.upcoming, counts.closed];
+    issuesChart.update();
+}
+
+document.getElementById('downloadChartBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = issuesChart.toBase64Image('image/png', 1);
+    a.download = 'issues_overview.png';
+    a.click();
+});
+  </script>
+ </body>
+</html>

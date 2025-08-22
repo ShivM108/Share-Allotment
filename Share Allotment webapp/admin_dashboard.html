@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html class="h-100" lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   SEBON Admin Dashboard
+  </title>
+  <!-- Brand Typography: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfN5k7nt1YqoG5Q3LKYp5G3ZCkBv1h0OzQxQccaxsE6H0P2vQF4N3c3g==" referrerpolicy="no-referrer" rel="stylesheet">
+   <!-- SweetAlert2 CSS (optional as it's bundled with JS styles) -->
+   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.min.css" rel="stylesheet"/>
+   <!-- Global Theme CSS -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page-specific CSS -->
+   <link href="admin_dashboard.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body class="d-flex flex-column min-vh-100">
+  <!-- Admin Header/Navbar -->
+  <style>
+   .admin-navbar { background:#FFFFFF; border-bottom:1px solid #eee; }
+    .admin-navbar .nav-link, .admin-navbar .navbar-brand, .admin-navbar .btn { color:#000000; }
+    .admin-navbar .btn-outline-dark { border-color:#000000; }
+    .admin-navbar .btn-outline-dark:hover { background:rgba(0,0,0,0.06); color:#000000; }
+  </style>
+  <nav class="navbar navbar-expand-lg admin-navbar sticky-top">
+   <div class="container-fluid">
+    <button aria-controls="adminSidebarOff" aria-label="Open Menu" class="btn d-lg-none" data-bs-target="#adminSidebarOff" data-bs-toggle="offcanvas" type="button">
+     <i class="fa fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center ms-2" href="./admin_dashboard.html">
+     <img alt="SEBON" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebon-logo/140/28';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold">
+      SEBON Admin
+     </span>
+    </a>
+    <button aria-controls="adminNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#adminNav" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="adminNav">
+     <form action="./announcement_editor.html" class="d-none d-md-flex ms-lg-4 me-auto" role="search">
+      <input aria-label="Search" class="form-control" placeholder="Search announcements or issues" type="search"/>
+     </form>
+     <div class="d-flex align-items-center gap-2">
+      <a class="btn btn-outline-dark" href="./announcement_editor.html?new=true">
+       New Announcement
+      </a>
+      <a class="btn btn-outline-dark" href="./status_editor.html">
+       Update Status
+      </a>
+      <button aria-label="Notifications" class="btn">
+       <i class="fa fa-bell">
+       </i>
+      </button>
+      <button aria-label="Messages" class="btn">
+       <i class="fa fa-envelope">
+       </i>
+      </button>
+      <div class="dropdown">
+       <button aria-expanded="false" class="btn dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
+        <i class="fa fa-user-gear me-2">
+        </i>
+        Admin
+       </button>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./admin_dashboard.html">
+          <i class="fa fa-tachometer-alt me-2">
+          </i>
+          Dashboard
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./monitoring_dashboard.html">
+          <i class="fa fa-chart-line me-2">
+          </i>
+          Monitoring
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./admin_login.html">
+          <i class="fa fa-right-from-bracket me-2">
+          </i>
+          Sign Out
+         </a>
+        </li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Sidebar + Main Content Wrapper -->
+  <div class="d-flex flex-grow-1">
+   <!-- Admin Portal Sidebar -->
+   <style>
+    .admin-sidebar { background:#FFFFFF; color:#000000; width: 280px; }
+      .admin-sidebar .nav-link { color:#000000; border-radius:.375rem; padding:.5rem .75rem; }
+      .admin-sidebar .nav-link:hover, .admin-sidebar .nav-link.active { background:rgba(0,0,0,0.06); color:#000000; }
+      .admin-sidebar .section-title { font-size:.75rem; color:#6c757d; text-transform:uppercase; margin:1rem .75rem .25rem; letter-spacing:.05em; }
+      .admin-sidebar .profile { border-bottom:1px solid #eee; }
+      .admin-sidebar .avatar { width:40px; height:40px; border-radius:50%; background:#e9ecef; display:inline-block; }
+   </style>
+   <div class="admin-sidebar border-end d-none d-lg-flex flex-column" id="adminSidebar">
+    <div class="p-3 border-bottom d-flex align-items-center">
+     <a class="d-flex align-items-center text-decoration-none" href="./admin_dashboard.html">
+      <img alt="SEBON" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebon-logo2/140/28';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+      <span class="fw-semibold">
+       SEBON Admin
+      </span>
+     </a>
+    </div>
+    <div class="profile d-flex align-items-center gap-3 p-3">
+     <span class="avatar">
+     </span>
+     <div>
+      <div class="fw-semibold" id="sidebarAdminName">
+       Admin User
+      </div>
+      <div class="text-muted small">
+       Administrator
+      </div>
+     </div>
+    </div>
+    <nav class="px-2 py-2">
+     <div class="section-title">
+      Overview
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link active" href="./admin_dashboard.html">
+        <i class="fa fa-tachometer-alt me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./monitoring_dashboard.html">
+        <i class="fa fa-chart-line me-2">
+        </i>
+        Monitoring
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./status_editor.html">
+        <i class="fa fa-exclamation-triangle me-2">
+        </i>
+        Status Banner
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Announcements
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./announcement_editor.html">
+        <i class="fa fa-bullhorn me-2">
+        </i>
+        Manage Announcements
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./announcement_editor.html?new=true">
+        <i class="fa fa-plus-circle me-2">
+        </i>
+        Create New
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Admin
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./settings_page.html">
+        <i class="fa fa-gear me-2">
+        </i>
+        Settings
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./admin_login.html">
+        <i class="fa fa-right-from-bracket me-2">
+        </i>
+        Sign Out
+       </a>
+      </li>
+     </ul>
+    </nav>
+   </div>
+   <!-- Main Content Area -->
+   <main class="flex-grow-1 admin-content-bg">
+    <div class="container-fluid py-4">
+     <!-- Page Header inside content -->
+     <div class="PageHeader d-flex align-items-center justify-content-between rounded-md shadow-sm mb-3">
+      <div class="d-flex align-items-center gap-3">
+       <div class="avatar">
+        <i class="fa fa-user-gear">
+        </i>
+       </div>
+       <div>
+        <div class="TitleText">
+         Admin Dashboard
+        </div>
+        <div class="text-muted small">
+         Welcome,
+         <span id="adminNameInline">
+          Admin User
+         </span>
+        </div>
+       </div>
+      </div>
+      <div class="d-flex gap-2">
+       <button class="btn btn-outline" id="btnTestNotification">
+        <i class="fa fa-bell me-1">
+        </i>
+        Test Notification
+       </button>
+       <button class="btn btn-primary" id="btnRefresh">
+        <i class="fa fa-rotate me-1">
+        </i>
+        Refresh
+       </button>
+      </div>
+     </div>
+     <!-- System Status Banner (Overall) -->
+     <div aria-live="polite" class="SystemStatusBanner is-ok mb-4" id="overallStatusBanner" role="status">
+      <span class="status-dot status-ok">
+      </span>
+      <div>
+       <div class="CurrentStatusDisplay">
+        Overall System Status:
+        <span id="overallStatusText">
+         Healthy
+        </span>
+       </div>
+       <div class="text-muted small">
+        SEBON API Gateway and registrar integrations are operating normally.
+       </div>
+      </div>
+     </div>
+     <!-- Key Metrics Widgets -->
+     <div class="KeyMetricsWidget u-grid cols-3 mb-4">
+      <div aria-busy="true" class="KeyMetricsWidget card">
+       <div class="d-flex align-items-center justify-content-between">
+        <div>
+         <div class="card-header p-0 mb-2">
+          Total Users
+         </div>
+         <div class="display-6 fw-bold" id="metricUsers">
+          <span class="skeleton" style="display:inline-block;width:120px;height:36px;">
+          </span>
+         </div>
+         <div class="text-muted small">
+          Registered devices
+         </div>
+        </div>
+        <div class="stat-icon bg-surface-2 rounded-lg p-3 text-accent">
+         <i class="fa fa-users fa-lg">
+         </i>
+        </div>
+       </div>
+      </div>
+      <div aria-busy="true" class="KeyMetricsWidget card">
+       <div class="d-flex align-items-center justify-content-between">
+        <div>
+         <div class="card-header p-0 mb-2">
+          Active Sessions
+         </div>
+         <div class="display-6 fw-bold" id="metricSessions">
+          <span class="skeleton" style="display:inline-block;width:120px;height:36px;">
+          </span>
+         </div>
+         <div class="text-muted small">
+          Last 15 minutes
+         </div>
+        </div>
+        <div class="stat-icon bg-surface-2 rounded-lg p-3 text-success">
+         <i class="fa fa-signal fa-lg">
+         </i>
+        </div>
+       </div>
+      </div>
+      <div aria-busy="true" class="KeyMetricsWidget card">
+       <div class="d-flex align-items-center justify-content-between">
+        <div>
+         <div class="card-header p-0 mb-2">
+          Lookups (24h)
+         </div>
+         <div class="display-6 fw-bold" id="metricLookups">
+          <span class="skeleton" style="display:inline-block;width:120px;height:36px;">
+          </span>
+         </div>
+         <div class="text-muted small">
+          Allotment checks
+         </div>
+        </div>
+        <div class="stat-icon bg-surface-2 rounded-lg p-3 text-warning">
+         <i class="fa fa-magnifying-glass-chart fa-lg">
+         </i>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Charts Row -->
+     <div class="row g-3 mb-4">
+      <div class="col-12 col-xxl-8">
+       <div class="card KeyMetricsWidget">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+         <h3 class="h5 m-0">
+          Lookups (Last 24 hours)
+         </h3>
+         <div class="d-flex align-items-center gap-2">
+          <span class="badge badge-info">
+           Realtime
+          </span>
+          <div aria-hidden="true" class="spinner" id="chartSpinner">
+          </div>
+         </div>
+        </div>
+        <canvas aria-label="Lookups Time Series" height="120" id="lookupsChart" role="img">
+        </canvas>
+        <div class="text-muted small mt-2">
+         Hover to view hourly counts. Pinch/scroll to zoom (desktop scroll enabled).
+        </div>
+       </div>
+      </div>
+      <div class="col-12 col-xxl-4">
+       <div class="card SystemHealthSummaryWidget h-100">
+        <div class="card-header">
+         System Health
+        </div>
+        <div class="mb-3">
+         <div class="d-flex align-items-center justify-content-between">
+          <div>
+           <div class="fw-semibold">
+            SEBON API Gateway
+           </div>
+           <div class="text-muted small">
+            Last check:
+            <span id="gatewayLastChecked">
+             —
+            </span>
+           </div>
+          </div>
+          <span class="status-dot status-ok" id="gatewayStatusDot" title="Healthy">
+          </span>
+         </div>
+        </div>
+        <div>
+         <div class="fw-semibold mb-2">
+          Registrars
+         </div>
+         <div class="RegistrarStatusList" id="registrarStatusList">
+          <!-- Registrar rows injected via JS -->
+         </div>
+        </div>
+        <div class="mt-3 d-flex justify-content-end">
+         <a class="btn btn-primary ViewMonitoringDashboardButton" href="./monitoring_dashboard.html">
+          <i class="fa fa-chart-line me-1">
+          </i>
+          View Full Report
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Quick Actions -->
+     <div class="card mb-4">
+      <div class="card-header">
+       Quick Actions
+      </div>
+      <div class="ActionButtons d-flex gap-2 flex-wrap">
+       <a class="btn btn-primary ManageAnnouncementsButton" href="./announcement_editor.html">
+        <i class="fa fa-bullhorn me-2">
+        </i>
+        Manage Announcements
+       </a>
+       <a class="btn btn-outline UpdateStatusBannerButton" href="./status_editor.html">
+        <i class="fa fa-exclamation-triangle me-2">
+        </i>
+        Update Status Banner
+       </a>
+      </div>
+     </div>
+     <!-- System Feedback Area -->
+     <div class="alert alert-info d-flex align-items-center" id="feedbackArea" role="alert">
+      <i class="fa fa-circle-info me-2">
+      </i>
+      <div>
+       Tip: Use the Quick Actions above to publish an announcement or update the public status banner.
+      </div>
+     </div>
+     <!-- Latest Activity Logs -->
+     <div class="card">
+      <div class="d-flex flex-wrap align-items-center justify-content-between mb-2">
+       <h3 class="h5 m-0">
+        Latest Activity Logs
+       </h3>
+       <div class="d-flex align-items-center gap-2">
+        <div class="searchbar">
+         <i class="fa fa-search text-muted">
+         </i>
+         <input aria-label="Filter logs" id="logSearch" placeholder="Filter by user or action" type="search"/>
+        </div>
+        <div class="dropdown">
+         <button aria-expanded="false" class="btn btn-outline dropdown-toggle" data-bs-toggle="dropdown">
+          <i class="fa fa-filter me-1">
+          </i>
+          Filter
+         </button>
+         <ul class="dropdown-menu dropdown-menu-end">
+          <li>
+           <button class="dropdown-item" data-filter="all">
+            All
+           </button>
+          </li>
+          <li>
+           <button class="dropdown-item" data-filter="Login">
+            Login
+           </button>
+          </li>
+          <li>
+           <button class="dropdown-item" data-filter="Announcement">
+            Announcement
+           </button>
+          </li>
+          <li>
+           <button class="dropdown-item" data-filter="Status">
+            Status
+           </button>
+          </li>
+         </ul>
+        </div>
+       </div>
+      </div>
+      <div class="table-responsive">
+       <table class="table table-hover align-middle" id="logsTable">
+        <thead>
+         <tr>
+          <th data-sort="timestamp" role="button" scope="col">
+           Timestamp
+           <i class="fa fa-sort ms-1">
+           </i>
+          </th>
+          <th data-sort="user" role="button" scope="col">
+           User
+           <i class="fa fa-sort ms-1">
+           </i>
+          </th>
+          <th data-sort="action" role="button" scope="col">
+           Action
+           <i class="fa fa-sort ms-1">
+           </i>
+          </th>
+          <th scope="col">
+           Details
+          </th>
+         </tr>
+        </thead>
+        <tbody id="logsTbody">
+         <!-- Rows injected via JS -->
+        </tbody>
+       </table>
+      </div>
+      <div class="d-flex align-items-center justify-content-between mt-2">
+       <div class="text-muted small" id="paginationInfo">
+        Showing 1–6 of 6
+       </div>
+       <nav aria-label="Logs pagination">
+        <ul class="pagination m-0">
+         <li class="page-item disabled">
+          <a aria-disabled="true" class="page-link" href="#" tabindex="-1">
+           Previous
+          </a>
+         </li>
+         <li aria-current="page" class="page-item active">
+          <a class="page-link" href="#">
+           1
+          </a>
+         </li>
+         <li class="page-item disabled">
+          <a class="page-link" href="#">
+           Next
+          </a>
+         </li>
+        </ul>
+       </nav>
+      </div>
+     </div>
+    </div>
+   </main>
+   <!-- Optional mobile offcanvas -->
+   <div aria-labelledby="adminSidebarOffLabel" class="offcanvas offcanvas-start admin-sidebar d-lg-none" id="adminSidebarOff" tabindex="-1">
+    <div class="offcanvas-header align-items-center">
+     <a class="d-flex align-items-center text-decoration-none" href="./admin_dashboard.html">
+      <img alt="SEBON" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebon-logo3/140/28';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+      <span class="fw-semibold" id="adminSidebarOffLabel">
+       SEBON Admin
+      </span>
+     </a>
+     <button aria-label="Close" class="btn-close text-reset" data-bs-dismiss="offcanvas" type="button">
+     </button>
+    </div>
+    <div class="offcanvas-body p-0">
+     <nav class="px-2 py-2">
+      <div class="section-title">
+       Overview
+      </div>
+      <ul class="nav flex-column">
+       <li class="nav-item">
+        <a class="nav-link" href="./admin_dashboard.html">
+         <i class="fa fa-tachometer-alt me-2">
+         </i>
+         Dashboard
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./monitoring_dashboard.html">
+         <i class="fa fa-chart-line me-2">
+         </i>
+         Monitoring
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./status_editor.html">
+         <i class="fa fa-exclamation-triangle me-2">
+         </i>
+         Status Banner
+        </a>
+       </li>
+      </ul>
+      <div class="section-title">
+       Announcements
+      </div>
+      <ul class="nav flex-column">
+       <li class="nav-item">
+        <a class="nav-link" href="./announcement_editor.html">
+         <i class="fa fa-bullhorn me-2">
+         </i>
+         Manage Announcements
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./announcement_editor.html?new=true">
+         <i class="fa fa-plus-circle me-2">
+         </i>
+         Create New
+        </a>
+       </li>
+      </ul>
+      <div class="section-title">
+       Admin
+      </div>
+      <ul class="nav flex-column">
+       <li class="nav-item">
+        <a class="nav-link" href="./settings_page.html">
+         <i class="fa fa-gear me-2">
+         </i>
+         Settings
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./admin_login.html">
+         <i class="fa fa-right-from-bracket me-2">
+         </i>
+         Sign Out
+        </a>
+       </li>
+      </ul>
+     </nav>
+    </div>
+   </div>
+  </div>
+  <!-- Admin Footer -->
+  <style>
+   .admin-footer { background:#FFFFFF; border-top:1px solid #eee; color:#000000; }
+    .admin-footer a { color:#000000; text-decoration:none; }
+    .admin-footer a:hover { text-decoration:underline; }
+    .admin-footer .nav .nav-link { color:#000000; border-radius:.375rem; }
+    .admin-footer .nav .nav-link:hover { background:rgba(0,0,0,0.06); }
+  </style>
+  <footer class="admin-footer mt-auto py-3">
+   <div class="container">
+    <div class="row align-items-center gy-2">
+     <div class="col-12 col-md-6">
+      <ul class="nav">
+       <li class="nav-item">
+        <a class="nav-link" href="./monitoring_dashboard.html">
+         <i class="fa fa-chart-line me-1">
+         </i>
+         Monitoring
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./announcement_editor.html">
+         <i class="fa fa-bullhorn me-1">
+         </i>
+         Announcements
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./status_editor.html">
+         <i class="fa fa-exclamation-triangle me-1">
+         </i>
+         Status
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="col-12 col-md-3 text-md-center">
+      <a class="d-inline-flex align-items-center" href="./admin_dashboard.html">
+       <img alt="SEBON" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebon-logo4/100/20';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px;"/>
+       <span class="small">
+        SEBON Admin
+       </span>
+      </a>
+     </div>
+     <div class="col-12 col-md-3 text-md-end">
+      <a class="me-3 small" href="./legal_terms.html?doc=terms">
+       Terms
+      </a>
+      <a class="small" href="./legal_terms.html?doc=privacy">
+       Privacy
+      </a>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <!-- Bootstrap 5 JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js">
+  </script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.all.min.js">
+  </script>
+  <script>
+   // Mock session admin name
+const adminName = 'Admin User';
+document.getElementById('adminNameInline').textContent = adminName;
+document.getElementById('sidebarAdminName').textContent = adminName;
+
+// SweetAlert2: Test notification
+document.getElementById('btnTestNotification').addEventListener('click', () => {
+    Swal.fire({
+        icon: 'success',
+        title: 'Notification test',
+        text: 'This is a sample success notification.',
+        timer: 1800,
+        showConfirmButton: false
+    });
+});
+
+// Utilities
+const fmtInt = (n) => n.toLocaleString('en-US');
+const fmtTime = (d) => new Intl.DateTimeFormat('en-GB', {
+    dateStyle: 'medium',
+    timeStyle: 'short'
+}).format(d);
+
+// Load Metrics (mocked fetch)
+async function loadMetrics() {
+    try {
+        // Simulate API calls
+        const users = 128742; // /api/admin/stats/users
+        const sessions = Math.floor(Math.random() * 200) + 450; // /api/admin/stats/sessions
+        const lookups = Math.floor(Math.random() * 5000) + 24500; // /api/admin/stats/lookups
+
+        document.getElementById('metricUsers').textContent = fmtInt(users);
+        document.getElementById('metricSessions').textContent = fmtInt(sessions);
+        document.getElementById('metricLookups').textContent = fmtInt(lookups);
+    } catch (e) {
+        console.error(e);
+        Swal.fire({
+            icon: 'error',
+            title: 'Metrics load failed',
+            text: 'Please try again.'
+        });
+    }
+}
+
+// Load Health Summary (mocked)
+async function loadHealth() {
+    try {
+        const now = new Date();
+        document.getElementById('gatewayLastChecked').textContent = fmtTime(now);
+        // Gateway: 90% Healthy, else Degraded
+        const gatewayHealthy = Math.random() > 0.1;
+        const dot = document.getElementById('gatewayStatusDot');
+        dot.classList.remove('status-ok', 'status-degraded', 'status-outage');
+        if (gatewayHealthy) {
+            dot.classList.add('status-ok');
+            dot.title = 'Healthy';
+            document.getElementById('overallStatusBanner').classList.remove('is-degraded', 'is-outage');
+            document.getElementById('overallStatusBanner').classList.add('is-ok');
+            document.getElementById('overallStatusText').textContent = 'Healthy';
+        } else {
+            dot.classList.add('status-degraded');
+            dot.title = 'Degraded';
+            document.getElementById('overallStatusBanner').classList.remove('is-ok', 'is-outage');
+            document.getElementById('overallStatusBanner').classList.add('is-degraded');
+            document.getElementById('overallStatusText').textContent = 'Degraded';
+        }
+
+        // Registrar statuses
+        const registrarData = [{
+            name: 'Nepal Share Market',
+            status: 'Healthy',
+            last: new Date(now.getTime() - 60 * 1000)
+        }, {
+            name: 'Siddhartha Capital',
+            status: Math.random() > 0.15 ? 'Healthy' : 'Degraded',
+            last: new Date(now.getTime() - 90 * 1000)
+        }, {
+            name: 'Nabil Invest',
+            status: Math.random() > 0.1 ? 'Healthy' : 'Down',
+            last: new Date(now.getTime() - 75 * 1000)
+        }];
+        const list = document.getElementById('registrarStatusList');
+        list.innerHTML = '';
+        registrarData.forEach(r => {
+            const row = document.createElement('div');
+            row.className = 'RegistrarStatusRow';
+            const statusDotClass = r.status === 'Healthy' ? 'status-ok' : (r.status === 'Degraded' ? 'status-degraded' : 'status-outage');
+            row.innerHTML = `
+            <div>
+              <div class="fw-semibold">${r.name}</div>
+              <div class="text-muted small">Last check: ${fmtTime(r.last)}</div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="status-dot ${statusDotClass}" title="${r.status}"></span>
+              <span class="badge ${r.status==='Healthy'?'badge-success': r.status==='Degraded'?'badge-warning':'badge-danger'}">${r.status}</span>
+            </div>
+          `;
+            list.appendChild(row);
+        });
+    } catch (e) {
+        console.error(e);
+        Swal.fire({
+            icon: 'error',
+            title: 'Health check failed',
+            text: 'Unable to load system health.'
+        });
+    }
+}
+
+// Chart.js - Lookups time series
+let lookupsChart;
+
+function buildChart() {
+    const ctx = document.getElementById('lookupsChart');
+    const labels = [...Array(24).keys()].map(h => {
+        const d = new Date();
+        d.setHours(d.getHours() - (23 - h));
+        return new Intl.DateTimeFormat('en-GB', {
+            hour: '2-digit',
+            minute: '2-digit'
+        }).format(d);
+    });
+    const data = labels.map(() => Math.floor(Math.random() * 800) + 200);
+    document.getElementById('chartSpinner').style.display = 'none';
+    lookupsChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Lookups',
+                data,
+                borderColor: '#0099D2',
+                backgroundColor: 'rgba(0,153,210,0.12)',
+                tension: 0.3,
+                fill: true,
+                pointRadius: 0,
+                hoverRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    grid: {
+                        color: 'rgba(0,0,0,0.05)'
+                    }
+                },
+                y: {
+                    grid: {
+                        color: 'rgba(0,0,0,0.05)'
+                    },
+                    beginAtZero: true
+                }
+            },
+            interaction: {
+                mode: 'index',
+                intersect: false
+            },
+            plugins: {
+                legend: {
+                    display: true
+                },
+                tooltip: {
+                    enabled: true
+                }
+            }
+        }
+    });
+}
+
+// Logs table - sample data
+const sampleLogs = [{
+    timestamp: new Date(Date.now() - 5 * 60 * 1000),
+    user: 'Admin User',
+    action: 'Login',
+    details: 'Logged in from 192.168.1.24'
+}, {
+    timestamp: new Date(Date.now() - 15 * 60 * 1000),
+    user: 'Ops Manager',
+    action: 'Announcement',
+    details: 'Published notice: IPO results for XYZ Ltd.'
+}, {
+    timestamp: new Date(Date.now() - 35 * 60 * 1000),
+    user: 'Admin User',
+    action: 'Status',
+    details: 'Updated status banner to Healthy'
+}, {
+    timestamp: new Date(Date.now() - 65 * 60 * 1000),
+    user: 'Content Admin',
+    action: 'Announcement',
+    details: 'Drafted: Maintenance window 22:00–23:00'
+}, {
+    timestamp: new Date(Date.now() - 3 * 60 * 60 * 1000),
+    user: 'Security Admin',
+    action: 'Login',
+    details: 'MFA challenge passed'
+}, {
+    timestamp: new Date(Date.now() - 6 * 60 * 60 * 1000),
+    user: 'Ops Manager',
+    action: 'Status',
+    details: 'Registrar Nabil Invest marked Degraded'
+}];
+
+function renderLogs(rows) {
+    const tbody = document.getElementById('logsTbody');
+    tbody.innerHTML = '';
+    rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${fmtTime(r.timestamp)}</td>
+          <td>${r.user}</td>
+          <td><span class="chip">${r.action}</span></td>
+          <td>${r.details}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+    document.getElementById('paginationInfo').textContent = `Showing 1–${rows.length} of ${rows.length}`;
+}
+
+// Sorting and filtering
+let currentSort = {
+    key: 'timestamp',
+    asc: false
+};
+
+function sortLogs(key) {
+    if (currentSort.key === key) currentSort.asc = !currentSort.asc;
+    else currentSort = {
+        key,
+        asc: true
+    };
+    const sorted = [...sampleLogs].sort((a, b) => {
+        const va = a[key],
+            vb = b[key];
+        if (key === 'timestamp') return currentSort.asc ? va - vb : vb - va;
+        return currentSort.asc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+    });
+    renderLogs(sorted);
+}
+
+document.querySelectorAll('#logsTable thead th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => sortLogs(th.getAttribute('data-sort')));
+});
+
+document.getElementById('logSearch').addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase();
+    const filtered = sampleLogs.filter(r => r.user.toLowerCase().includes(q) || r.action.toLowerCase().includes(q) || r.details.toLowerCase().includes(q));
+    renderLogs(filtered);
+});
+
+document.querySelectorAll('.dropdown-item[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const type = btn.getAttribute('data-filter');
+        const filtered = type === 'all' ? sampleLogs : sampleLogs.filter(r => r.action === type);
+        renderLogs(filtered);
+    });
+});
+
+// Refresh button aggregates
+document.getElementById('btnRefresh').addEventListener('click', async () => {
+    document.getElementById('chartSpinner').style.display = '';
+    if (lookupsChart) {
+        lookupsChart.destroy();
+    }
+    await Promise.all([loadMetrics(), loadHealth()]);
+    setTimeout(buildChart, 400);
+    Swal.fire({
+        icon: 'success',
+        title: 'Dashboard refreshed',
+        timer: 1200,
+        showConfirmButton: false
+    });
+});
+
+// Initial load
+(async function init() {
+    await Promise.all([loadMetrics(), loadHealth()]);
+    setTimeout(buildChart, 400);
+    renderLogs(sampleLogs);
+})();
+  </script>
+ </body>
+</html>

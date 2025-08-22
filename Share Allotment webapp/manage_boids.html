@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   My BOIDs - SEBON Allotment Tracker
+  </title>
+  <!-- Brand Typography: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfAMZPn6z6N5tUN0jz8Dq4b8H7FoTRXG4G6dkhTWl5kL5c5xg3RyT8Yg==" referrerpolicy="no-referrer" rel="stylesheet">
+   <!-- Global Theme CSS -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page-specific CSS -->
+   <link href="manage_boids.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body class="page page--grid-bg d-flex flex-column min-vh-100">
+  <!-- Header/Navbar (include on this page) -->
+  <style>
+   .ri-navbar { background:#FFFFFF; border-bottom:1px solid #eee; }
+    .ri-navbar .navbar-brand span { color:#000000; }
+    .ri-navbar .nav-link, .ri-navbar .navbar-text { color:#000000; }
+    .ri-navbar .nav-link:hover { color:#000000; opacity:.8; }
+    .ri-quick-btn { border-color:#000000; color:#000000; }
+    .ri-quick-btn:hover { background:rgba(0,0,0,0.06); color:#000000; }
+  </style>
+  <nav class="navbar navbar-expand-lg ri-navbar sticky-top">
+   <div class="container-fluid">
+    <button aria-controls="riSidebar" aria-label="Open Menu" class="btn" data-bs-target="#riSidebar" data-bs-toggle="offcanvas" type="button">
+     <i class="fa fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center ms-2" href="./dashboard_page.html">
+     <img alt="SEBON" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold">
+      SEBON Allotment Tracker
+     </span>
+    </a>
+    <button aria-controls="riNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#riNav" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="riNav">
+     <!-- Optional search -->
+     <form action="./dashboard_page.html" class="d-none d-md-flex ms-lg-4 me-auto" role="search">
+      <input aria-label="Search" class="form-control" placeholder="Search issues or companies" type="search"/>
+     </form>
+     <div class="d-flex align-items-center gap-2">
+      <a class="btn btn-outline-dark ri-quick-btn d-none d-md-inline-flex" href="./issue_details.html">
+       Check Result
+      </a>
+      <button aria-label="Notifications" class="btn">
+       <i class="fa fa-bell">
+       </i>
+      </button>
+      <!-- Language -->
+      <div class="dropdown">
+       <button aria-expanded="false" class="btn dropdown-toggle" data-bs-toggle="dropdown">
+        <i class="fa fa-globe me-1">
+        </i>
+        EN
+       </button>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" data-lang="en" href="./language_selection.html">
+          English
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" data-lang="ne" href="./language_selection.html">
+          नेपाली
+         </a>
+        </li>
+       </ul>
+      </div>
+      <!-- Profile -->
+      <div class="dropdown">
+       <button aria-expanded="false" class="btn dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
+        <i class="fa fa-user me-2">
+        </i>
+        Profile
+       </button>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./manage_boids.html">
+          <i class="fa fa-id-card me-2">
+          </i>
+          My BOIDs
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./settings_page.html">
+          <i class="fa fa-gear me-2">
+          </i>
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./dashboard_page.html">
+          <i class="fa fa-door-open me-2">
+          </i>
+          Exit
+         </a>
+        </li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Sidebar (Offcanvas) - include on this page -->
+  <style>
+   /* Sidebar styles scoped to .ri-sidebar */
+    .ri-sidebar { background:#FFFFFF; color:#000000; width: 280px; }
+    .ri-sidebar .nav-link { color:#000000; border-radius:.375rem; padding:.5rem .75rem; }
+    .ri-sidebar .nav-link:hover, .ri-sidebar .nav-link.active { background:rgba(0,0,0,0.06); color:#000000; }
+    .ri-sidebar .section-title { font-size:.75rem; color:#6c757d; text-transform:uppercase; letter-spacing:.05em; margin:1rem .75rem .25rem; }
+    .ri-sidebar .profile { border-bottom:1px solid #eee; }
+    .ri-sidebar .avatar { width:40px; height:40px; border-radius:50%; background:#e9ecef; display:inline-block; }
+  </style>
+  <div aria-labelledby="riSidebarLabel" class="offcanvas offcanvas-start ri-sidebar" id="riSidebar" tabindex="-1">
+   <div class="offcanvas-header align-items-center">
+    <a class="d-flex align-items-center text-decoration-none" href="./dashboard_page.html">
+     <img alt="SEBON" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold" id="riSidebarLabel">
+      SEBON Allotment Tracker
+     </span>
+    </a>
+    <button aria-label="Close" class="btn-close text-reset" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body d-flex flex-column p-0">
+    <!-- User Profile -->
+    <div class="profile d-flex align-items-center gap-3 p-3">
+     <span class="avatar">
+     </span>
+     <div>
+      <div class="fw-semibold">
+       Guest
+      </div>
+      <div class="text-muted small">
+       Investor
+      </div>
+     </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="px-2 py-2">
+     <div class="section-title">
+      Main
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./dashboard_page.html">
+        <i class="fa fa-th-large me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./news_feed.html">
+        <i class="fa fa-newspaper me-2">
+        </i>
+        News &amp; Announcements
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link active" href="./manage_boids.html">
+        <i class="fa fa-id-card me-2">
+        </i>
+        My BOIDs
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./allotment_history.html">
+        <i class="fa fa-history me-2">
+        </i>
+        Allotment History
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Actions
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./issue_details.html">
+        <i class="fa fa-arrow-up-right-from-square me-2">
+        </i>
+        Check Result
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="https://meroshare.cdsc.com.np/" rel="noopener" target="_blank">
+        <i class="fa fa-arrow-up-right-from-square me-2">
+        </i>
+        C-ASBA Portals
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Settings
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./settings_page.html">
+        <i class="fa fa-gear me-2">
+        </i>
+        App Settings
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./language_selection.html">
+        <i class="fa fa-circle-info me-2">
+        </i>
+        Language
+       </a>
+      </li>
+      <li class="nav-item">
+       <a aria-controls="riLegalCollapse" aria-expanded="false" class="nav-link" data-bs-toggle="collapse" href="#riLegalCollapse" role="button">
+        <i class="fa fa-shield me-2">
+        </i>
+        Legal &amp; Info
+       </a>
+       <div class="collapse ms-4" id="riLegalCollapse">
+        <ul class="nav flex-column mt-1">
+         <li class="nav-item">
+          <a class="nav-link" href="./legal_terms.html?doc=terms">
+           <i class="fa fa-file-contract me-2">
+           </i>
+           Terms of Service
+          </a>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="./legal_terms.html?doc=privacy">
+           <i class="fa fa-file-contract me-2">
+           </i>
+           Privacy Policy
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+     </ul>
+    </nav>
+   </div>
+  </div>
+  <main class="flex-grow-1">
+   <div class="container py-4">
+    <!-- Page header -->
+    <div class="d-flex align-items-center justify-content-between mb-3">
+     <h1 class="m-0">
+      My BOIDs
+     </h1>
+     <div class="d-flex align-items-center gap-2">
+      <span class="chip" id="boidCountChip">
+       <i class="fa-solid fa-id-card-clip">
+       </i>
+       <span id="boidCount">
+        0
+       </span>
+       /10
+      </span>
+      <a class="btn btn-primary" href="./add_boid.html" id="addBoidBtn">
+       <i class="fa fa-plus me-2">
+       </i>
+       Add New BOID
+      </a>
+     </div>
+    </div>
+    <!-- Info/Status Banner -->
+    <div aria-live="polite" class="SystemStatusBanner is-ok mb-3" role="status">
+     <span aria-hidden="true" class="status-dot status-ok">
+     </span>
+     <div>
+      <div class="fw-semibold CurrentStatusDisplay">
+       On-device storage active
+      </div>
+      <div class="text-muted small">
+       For demo purposes, your BOIDs are stored locally in this browser only. Max 10 BOIDs per device.
+      </div>
+     </div>
+    </div>
+    <!-- Toolbar: search, sort, page size -->
+    <div class="boid-list-toolbar d-flex flex-wrap align-items-center gap-2 mb-3">
+     <div class="searchbar flex-grow-1" style="max-width:520px;">
+      <i class="fa fa-search text-muted">
+      </i>
+      <input class="form-control" id="searchInput" placeholder="Search by label or BOID" type="text"/>
+     </div>
+     <div class="d-flex align-items-center gap-2">
+      <select class="form-select" id="sortBy">
+       <option value="label">
+        Sort: Label (A→Z)
+       </option>
+       <option value="labelDesc">
+        Sort: Label (Z→A)
+       </option>
+       <option value="date">
+        Sort: Added (Newest)
+       </option>
+       <option value="dateAsc">
+        Sort: Added (Oldest)
+       </option>
+      </select>
+      <select class="form-select" id="pageSize" style="max-width:120px;">
+       <option value="5">
+        5 / page
+       </option>
+       <option value="10">
+        10 / page
+       </option>
+      </select>
+     </div>
+    </div>
+    <!-- Loading state -->
+    <div class="card p-4 mb-3" id="loadingState">
+     <div class="d-flex align-items-center gap-3">
+      <div aria-hidden="true" class="spinner">
+      </div>
+      <div>
+       Loading your saved BOIDs…
+      </div>
+     </div>
+    </div>
+    <!-- Empty State -->
+    <div class="EmptyStateView text-center d-none" id="emptyState">
+     <img alt="No BOIDs saved yet" class="mx-auto mb-3" onerror="this.onerror=null;this.src='https://picsum.photos/seed/boidempty/800/600?grayscale';" src="assets/illustration_for_empty_boid_li_3_6ba04d53.png" style="max-width:360px; height:auto;"/>
+     <div class="h5 mb-2">
+      You have no saved BOIDs
+     </div>
+     <p class="text-muted mb-3">
+      Save BOIDs for yourself and family members to check allotment results quickly.
+     </p>
+     <a class="btn btn-primary" href="./add_boid.html">
+      <i class="fa fa-plus me-2">
+      </i>
+      Add Your First BOID
+     </a>
+    </div>
+    <!-- List Container -->
+    <div class="card d-none" id="listCard">
+     <div class="SavedBOIDList" id="boidList">
+     </div>
+     <div class="d-flex flex-wrap align-items-center justify-content-between mt-3">
+      <div class="small text-muted" id="pageInfo">
+       Showing 0–0 of 0
+      </div>
+      <nav aria-label="BOID list pagination">
+       <ul class="pagination mb-0" id="pagination">
+       </ul>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer (include on this page) -->
+  <style>
+   .ri-footer { background:#FFFFFF; border-top:1px solid #eee; color:#000000; }
+    .ri-footer a { color:#000000; text-decoration:none; }
+    .ri-footer a:hover { text-decoration:underline; }
+    .ri-footer .nav .nav-link { color:#000000; border-radius:.375rem; }
+    .ri-footer .nav .nav-link:hover { background:rgba(0,0,0,0.06); }
+  </style>
+  <footer class="ri-footer mt-auto py-3">
+   <div class="container">
+    <div class="row align-items-center gy-2">
+     <div class="col-12 col-md-6">
+      <ul class="nav">
+       <li class="nav-item">
+        <a class="nav-link" href="./dashboard_page.html">
+         <i class="fa fa-th-large me-1">
+         </i>
+         Dashboard
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./news_feed.html">
+         <i class="fa fa-newspaper me-1">
+         </i>
+         News
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./manage_boids.html">
+         <i class="fa fa-id-card me-1">
+         </i>
+         My BOIDs
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./settings_page.html">
+         <i class="fa fa-gear me-1">
+         </i>
+         Settings
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="col-12 col-md-3 text-md-center">
+      <a class="d-inline-flex align-items-center" href="./dashboard_page.html">
+       <img alt="SEBON" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px;"/>
+       <span class="small">
+        SEBON
+       </span>
+      </a>
+     </div>
+     <div class="col-12 col-md-3 text-md-end">
+      <a class="me-3 small" href="./legal_terms.html?doc=terms">
+       Terms
+      </a>
+      <a class="small" href="./legal_terms.html?doc=privacy">
+       Privacy
+      </a>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Day.js for date formatting -->
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/relativeTime.js">
+  </script>
+  <script>
+   dayjs.extend(window.dayjs_plugin_relativeTime);
+  </script>
+  <!-- Bootstrap 5 JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   (function() {
+    const STORAGE_KEY = 'savedBoids';
+    const MAX_BOIDS = 10;
+
+    // State
+    let boids = [];
+    let filtered = [];
+    let currentPage = 1;
+    let pageSize = 5;
+    let sortMode = 'label'; // label, labelDesc, date, dateAsc
+    let searchTerm = '';
+
+    // Elements
+    const loadingStateEl = document.getElementById('loadingState');
+    const emptyStateEl = document.getElementById('emptyState');
+    const listCardEl = document.getElementById('listCard');
+    const boidListEl = document.getElementById('boidList');
+    const paginationEl = document.getElementById('pagination');
+    const pageInfoEl = document.getElementById('pageInfo');
+    const boidCountEl = document.getElementById('boidCount');
+    const addBoidBtn = document.getElementById('addBoidBtn');
+    const searchInput = document.getElementById('searchInput');
+    const sortBySelect = document.getElementById('sortBy');
+    const pageSizeSelect = document.getElementById('pageSize');
+
+    // Utils
+    function maskBOID(boid) {
+        if (!boid || boid.length < 8) return boid;
+        const first = boid.slice(0, 4);
+        const last = boid.slice(-4);
+        return `${first}••••••••${last}`;
+    }
+
+    function saveBoids() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(boids));
+    }
+
+    function loadBoids() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            try {
+                boids = JSON.parse(raw) || [];
+            } catch (e) {
+                boids = [];
+            }
+        }
+        // Seed with realistic sample data if empty (for demo)
+        if (!boids.length) {
+            boids = [{
+                id: crypto.randomUUID(),
+                label: 'Self',
+                boid: '1301234567890123',
+                addedAt: dayjs().subtract(12, 'day').toISOString()
+            }, {
+                id: crypto.randomUUID(),
+                label: 'Dad',
+                boid: '1301987654321098',
+                addedAt: dayjs().subtract(10, 'day').toISOString()
+            }, {
+                id: crypto.randomUUID(),
+                label: 'Mom',
+                boid: '1301765432109876',
+                addedAt: dayjs().subtract(8, 'day').toISOString()
+            }, {
+                id: crypto.randomUUID(),
+                label: 'Spouse',
+                boid: '1301678901234567',
+                addedAt: dayjs().subtract(6, 'day').toISOString()
+            }, {
+                id: crypto.randomUUID(),
+                label: 'Brother',
+                boid: '1301456789012345',
+                addedAt: dayjs().subtract(4, 'day').toISOString()
+            }, {
+                id: crypto.randomUUID(),
+                label: 'Sister',
+                boid: '1301345678901234',
+                addedAt: dayjs().subtract(2, 'day').toISOString()
+            }, ];
+            saveBoids();
+        }
+    }
+
+    function applyFilters() {
+        filtered = boids.filter(b => {
+            if (!searchTerm) return true;
+            const term = searchTerm.toLowerCase().trim();
+            return b.label.toLowerCase().includes(term) || b.boid.includes(term);
+        });
+        switch (sortMode) {
+            case 'label':
+                filtered.sort((a, b) => a.label.localeCompare(b.label));
+                break;
+            case 'labelDesc':
+                filtered.sort((a, b) => b.label.localeCompare(a.label));
+                break;
+            case 'date': // newest first
+                filtered.sort((a, b) => new Date(b.addedAt) - new Date(a.addedAt));
+                break;
+            case 'dateAsc': // oldest first
+                filtered.sort((a, b) => new Date(a.addedAt) - new Date(b.addedAt));
+                break;
+        }
+    }
+
+    function renderPagination(total) {
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        currentPage = Math.min(currentPage, totalPages);
+        paginationEl.innerHTML = '';
+        const createItem = (label, page, disabled = false, active = false, aria = '') => {
+            const li = document.createElement('li');
+            li.className = `page-item ${disabled ? 'disabled' : ''} ${active ? 'active' : ''}`;
+            const a = document.createElement('a');
+            a.className = 'page-link';
+            a.href = '#';
+            if (aria) a.setAttribute('aria-label', aria);
+            a.textContent = label;
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (!disabled) {
+                    currentPage = page;
+                    render();
+                }
+            });
+            li.appendChild(a);
+            paginationEl.appendChild(li);
+        };
+        createItem('«', Math.max(1, currentPage - 1), currentPage === 1, false, 'Previous');
+        for (let p = 1; p <= totalPages; p++) {
+            createItem(String(p), p, false, p === currentPage);
+        }
+        createItem('»', Math.min(totalPages, currentPage + 1), currentPage === totalPages, false, 'Next');
+    }
+
+    function renderList() {
+        const total = filtered.length;
+        const startIdx = (currentPage - 1) * pageSize;
+        const endIdx = Math.min(startIdx + pageSize, total);
+        const pageItems = filtered.slice(startIdx, endIdx);
+
+        boidListEl.innerHTML = '';
+        pageItems.forEach((item) => {
+            const row = document.createElement('div');
+            row.className = 'BOIDListItem d-flex align-items-center justify-content-between gap-3';
+
+            // Left: label + masked boid + added date
+            const left = document.createElement('div');
+            left.className = 'd-flex flex-column';
+            const label = document.createElement('div');
+            label.className = 'boid-label';
+            label.innerHTML = `<span class="badge bg-light text-dark me-2"><i class="fa-solid fa-user-tag me-1"></i>${item.label}</span>`;
+            const boid = document.createElement('div');
+            boid.className = 'boid-mask text-muted';
+            boid.innerHTML = `<span class="MaskedBOIDDisplay">${maskBOID(item.boid)}</span>`;
+            const meta = document.createElement('div');
+            meta.className = 'small text-muted';
+            meta.textContent = `Added ${dayjs(item.addedAt).fromNow()} • ${dayjs(item.addedAt).format('YYYY-MM-DD HH:mm')}`;
+            left.appendChild(label);
+            left.appendChild(boid);
+            left.appendChild(meta);
+
+            // Right: actions
+            const right = document.createElement('div');
+            right.className = 'boid-actions d-flex align-items-center gap-2';
+
+            const editBtn = document.createElement('button');
+            editBtn.className = 'btn btn-outline btn-icon';
+            editBtn.setAttribute('aria-label', `Edit ${item.label}`);
+            editBtn.innerHTML = '<i class="fa-regular fa-pen-to-square"></i>';
+            editBtn.addEventListener('click', () => onEdit(item.id));
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'btn btn-danger btn-icon';
+            deleteBtn.setAttribute('aria-label', `Delete ${item.label}`);
+            deleteBtn.innerHTML = '<i class="fa-regular fa-trash-can"></i>';
+            deleteBtn.addEventListener('click', () => onDelete(item.id, item.label));
+
+            right.appendChild(editBtn);
+            right.appendChild(deleteBtn);
+
+            row.appendChild(left);
+            row.appendChild(right);
+            boidListEl.appendChild(row);
+        });
+
+        pageInfoEl.textContent = total ?
+            `Showing ${startIdx + 1}–${endIdx} of ${total}` :
+            'No items to display';
+    }
+
+    function updateHeaderState() {
+        boidCountEl.textContent = String(boids.length);
+        const atLimit = boids.length >= MAX_BOIDS;
+        addBoidBtn.classList.toggle('disabled', atLimit);
+        addBoidBtn.setAttribute('aria-disabled', atLimit ? 'true' : 'false');
+        if (atLimit) {
+            addBoidBtn.title = 'Maximum of 10 BOIDs reached';
+        } else {
+            addBoidBtn.removeAttribute('title');
+        }
+    }
+
+    function render() {
+        updateHeaderState();
+        applyFilters();
+
+        loadingStateEl.classList.add('d-none');
+
+        if (!boids.length) {
+            emptyStateEl.classList.remove('d-none');
+            listCardEl.classList.add('d-none');
+            return;
+        }
+        emptyStateEl.classList.add('d-none');
+        listCardEl.classList.remove('d-none');
+
+        renderPagination(filtered.length);
+        renderList();
+    }
+
+    // Actions
+    function onEdit(id) {
+        // Navigate to Add BOID in edit mode with query params
+        window.location.href = `./add_boid.html?id=${encodeURIComponent(id)}`;
+    }
+
+    function onDelete(id, label) {
+        Swal.fire({
+            title: 'Delete BOID?',
+            html: `<div class="text-start">Are you sure you want to remove <strong>${label}</strong> from this device?</div>`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, delete',
+            cancelButtonText: 'Cancel',
+            reverseButtons: true,
+            confirmButtonColor: '#CD2026'
+        }).then(result => {
+            if (result.isConfirmed) {
+                boids = boids.filter(b => b.id !== id);
+                saveBoids();
+                // Reset to first page if current page overflows
+                const maxPage = Math.max(1, Math.ceil(boids.length / pageSize));
+                if (currentPage > maxPage) currentPage = maxPage;
+                render();
+                Swal.fire({
+                    title: 'Deleted',
+                    text: 'The BOID has been removed.',
+                    icon: 'success',
+                    timer: 1400,
+                    showConfirmButton: false
+                });
+            }
+        });
+    }
+
+    // Event bindings
+    searchInput.addEventListener('input', (e) => {
+        searchTerm = e.target.value || '';
+        currentPage = 1;
+        render();
+    });
+    sortBySelect.addEventListener('change', (e) => {
+        sortMode = e.target.value;
+        currentPage = 1;
+        render();
+    });
+    pageSizeSelect.addEventListener('change', (e) => {
+        pageSize = parseInt(e.target.value, 10) || 5;
+        currentPage = 1;
+        render();
+    });
+
+    // Init
+    function init() {
+        // Simulate short loading state
+        loadBoids();
+        setTimeout(() => render(), 350);
+    }
+    document.addEventListener('DOMContentLoaded', init);
+})();
+  </script>
+ </body>
+</html>

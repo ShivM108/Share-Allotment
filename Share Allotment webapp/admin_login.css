@@ -1,0 +1,48 @@
+/* admin_login.css - Page-specific styles for Admin Login
+   Note: Reuses global variables and utilities from style.css
+*/
+/* Typography override for this page */
+body.admin-login-scope, .admin-login-scope {
+    font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Noto Sans Devanagari", Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"
+    }
+/* Hero background */
+.login-bg {
+    min-height: calc(100vh - 56px - 56px);
+    /* approximate space for header & footer */
+    background-image: url(assets/background_image_for_admin_log_1_241b1044.jpg);
+    background-size: cover;
+    background-position: center;
+    position: relative
+    }
+.login-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.45) 100%)
+    }
+/* Auth card styling */
+.login-card {
+    backdrop-filter: blur(6px);
+    border-radius: var(--radius-lg)
+    }
+.auth-logo {
+    height: 36px;
+    width: auto
+    }
+/* Tune the status banner inside the card for compactness */
+.SystemStatusBanner {
+    padding: var(--space-2) var(--space-3)
+    }
+/* Inputs */
+#togglePassword {
+    min-width: 44px
+    }
+/* Test accounts table tweaks */
+.table code {
+    color: var(--text-default)
+    }
+/* Small view spacing */
+@media (max-width: 576px) {
+    .login-card .card-body {
+        padding: var(--space-3)
+        }
+    }

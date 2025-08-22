@@ -1,0 +1,61 @@
+/* Announcement Editor - Page specific styles (announcement_editor.css) */
+/* Use brand typography on this page */
+/* Action bar stickiness and elevation */
+.editor-actionbar {
+    position: sticky;
+    top: 56px;
+    z-index: var(--z-stickybar, 1020);
+    box-shadow: var(--shadow-sm)
+    }
+.editor-actionbar .chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border-color)
+    }
+/* Quill editor sizing */
+#editor_en .ql-editor, #editor_np .ql-editor {
+    min-height: 220px
+    }
+#editor_en .ql-container, #editor_np .ql-container {
+    border-radius: var(--radius-sm)
+    }
+/* Preview styles shown inside SweetAlert2 */
+.preview-mobile {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden
+    }
+.preview-header {
+    background: var(--surface-1);
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+    }
+.preview-body {
+    padding: 14px
+    }
+.preview-body .ArticleBody p {
+    margin-bottom: 0.75rem
+    }
+/* Table header sort state */
+#recentTable thead th.sorted-asc i, #recentTable thead th.sorted-desc i {
+    color: var(--color-info)
+    }
+/* Adjustments for grid background clarity */
+.card, .admin-navbar, .admin-footer, .admin-sidebar {
+    background: var(--surface-0)
+    }
+/* Smaller controls within SweetAlert preview */
+.swal2-container .btn.btn-sm {
+    padding: 6px 10px;
+    font-size: 0.875rem
+    }
+/* Responsive tweaks */
+@media (max-width: 992px) {
+    .editor-actionbar {
+        top: 56px
+        }
+    }

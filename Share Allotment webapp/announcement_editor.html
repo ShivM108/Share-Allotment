@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   SEBON Admin • Announcement Editor
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+   <!-- Quill Editor CSS -->
+   <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet"/>
+   <!-- SweetAlert2 CSS -->
+   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Global App Theme -->
+    <link href="style.css" rel="stylesheet"/>
+    <!-- Page-specific CSS -->
+    <link href="announcement_editor.css" rel="stylesheet"/>
+   </link>
+  </link>
+ </head>
+ <body class="page page--grid-bg">
+  <!-- Admin Header/Navbar (common component) -->
+  <style>
+   .admin-navbar { background:#FFFFFF; border-bottom:1px solid #eee; }
+    .admin-navbar .nav-link, .admin-navbar .navbar-brand, .admin-navbar .btn { color:#000000; }
+    .admin-navbar .btn-outline-dark { border-color:#000000; }
+    .admin-navbar .btn-outline-dark:hover { background:rgba(0,0,0,0.06); color:#000000; }
+  </style>
+  <nav aria-label="Admin Navigation Bar" class="navbar navbar-expand-lg admin-navbar sticky-top no-print">
+   <div class="container-fluid">
+    <button aria-controls="adminSidebarOff" aria-label="Open Menu" class="btn d-lg-none" data-bs-target="#adminSidebarOff" data-bs-toggle="offcanvas" type="button">
+     <i class="fa fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center ms-2" href="./admin_dashboard.html">
+     <img alt="SEBON" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebonlogo/140/28';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span class="fw-semibold">
+      SEBON Admin
+     </span>
+    </a>
+    <button aria-controls="adminNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#adminNav" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="adminNav">
+     <form action="./announcement_editor.html" class="d-none d-md-flex ms-lg-4 me-auto" role="search">
+      <input aria-label="Search announcements or issues" class="form-control" placeholder="Search announcements or issues" type="search"/>
+     </form>
+     <div class="d-flex align-items-center gap-2">
+      <a class="btn btn-outline-dark" href="./announcement_editor.html?new=true">
+       New Announcement
+      </a>
+      <a class="btn btn-outline-dark" href="./status_editor.html">
+       Update Status
+      </a>
+      <button aria-label="Notifications" class="btn">
+       <i class="fa fa-bell">
+       </i>
+      </button>
+      <button aria-label="Messages" class="btn">
+       <i class="fa fa-envelope">
+       </i>
+      </button>
+      <div class="dropdown">
+       <button aria-expanded="false" class="btn dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
+        <i class="fa fa-user-gear me-2">
+        </i>
+        Admin
+       </button>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./admin_dashboard.html">
+          <i class="fa fa-tachometer-alt me-2">
+          </i>
+          Dashboard
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./monitoring_dashboard.html">
+          <i class="fa fa-chart-line me-2">
+          </i>
+          Monitoring
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./admin_login.html">
+          <i class="fa fa-right-from-bracket me-2">
+          </i>
+          Sign Out
+         </a>
+        </li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Page Layout: Sidebar + Main Content -->
+  <div class="d-flex" style="min-height: calc(100vh - 56px);">
+   <!-- Admin Sidebar (common component) -->
+   <style>
+    .admin-sidebar { background:#FFFFFF; color:#000000; width: 280px; }
+      .admin-sidebar .nav-link { color:#000000; border-radius:.375rem; padding:.5rem .75rem; }
+      .admin-sidebar .nav-link:hover, .admin-sidebar .nav-link.active { background:rgba(0,0,0,0.06); color:#000000; }
+      .admin-sidebar .section-title { font-size:.75rem; color:#6c757d; text-transform:uppercase; margin:1rem .75rem .25rem; letter-spacing:.05em; }
+      .admin-sidebar .profile { border-bottom:1px solid #eee; }
+      .admin-sidebar .avatar { width:40px; height:40px; border-radius:50%; background:#e9ecef; display:inline-block; }
+   </style>
+   <div class="admin-sidebar border-end d-none d-lg-flex flex-column no-print" id="adminSidebar">
+    <div class="p-3 border-bottom d-flex align-items-center">
+     <a class="d-flex align-items-center text-decoration-none" href="./admin_dashboard.html">
+      <img alt="SEBON" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebonlogo/140/28';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+      <span class="fw-semibold">
+       SEBON Admin
+      </span>
+     </a>
+    </div>
+    <div class="profile d-flex align-items-center gap-3 p-3">
+     <span class="avatar">
+     </span>
+     <div>
+      <div class="fw-semibold">
+       Admin User
+      </div>
+      <div class="text-muted small">
+       Administrator
+      </div>
+     </div>
+    </div>
+    <nav class="px-2 py-2">
+     <div class="section-title">
+      Overview
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./admin_dashboard.html">
+        <i class="fa fa-tachometer-alt me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./monitoring_dashboard.html">
+        <i class="fa fa-chart-line me-2">
+        </i>
+        Monitoring
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./status_editor.html">
+        <i class="fa fa-exclamation-triangle me-2">
+        </i>
+        Status Banner
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Announcements
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link active" href="./announcement_editor.html">
+        <i class="fa fa-bullhorn me-2">
+        </i>
+        Manage Announcements
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./announcement_editor.html?new=true">
+        <i class="fa fa-plus-circle me-2">
+        </i>
+        Create New
+       </a>
+      </li>
+     </ul>
+     <div class="section-title">
+      Admin
+     </div>
+     <ul class="nav flex-column">
+      <li class="nav-item">
+       <a class="nav-link" href="./admin_dashboard.html#settings">
+        <i class="fa fa-gear me-2">
+        </i>
+        Settings
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./admin_login.html">
+        <i class="fa fa-right-from-bracket me-2">
+        </i>
+        Sign Out
+       </a>
+      </li>
+     </ul>
+    </nav>
+   </div>
+   <!-- Mobile Offcanvas Sidebar -->
+   <div aria-labelledby="adminSidebarOffLabel" class="offcanvas offcanvas-start admin-sidebar d-lg-none" id="adminSidebarOff" tabindex="-1">
+    <div class="offcanvas-header align-items-center">
+     <a class="d-flex align-items-center text-decoration-none" href="./admin_dashboard.html">
+      <img alt="SEBON" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebonlogo/140/28';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+      <span class="fw-semibold" id="adminSidebarOffLabel">
+       SEBON Admin
+      </span>
+     </a>
+     <button aria-label="Close" class="btn-close text-reset" data-bs-dismiss="offcanvas" type="button">
+     </button>
+    </div>
+    <div class="offcanvas-body p-0">
+     <nav class="px-2 py-2">
+      <div class="section-title">
+       Overview
+      </div>
+      <ul class="nav flex-column">
+       <li class="nav-item">
+        <a class="nav-link" href="./admin_dashboard.html">
+         <i class="fa fa-tachometer-alt me-2">
+         </i>
+         Dashboard
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./monitoring_dashboard.html">
+         <i class="fa fa-chart-line me-2">
+         </i>
+         Monitoring
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./status_editor.html">
+         <i class="fa fa-exclamation-triangle me-2">
+         </i>
+         Status Banner
+        </a>
+       </li>
+      </ul>
+      <div class="section-title">
+       Announcements
+      </div>
+      <ul class="nav flex-column">
+       <li class="nav-item">
+        <a class="nav-link" href="./announcement_editor.html">
+         <i class="fa fa-bullhorn me-2">
+         </i>
+         Manage Announcements
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./announcement_editor.html?new=true">
+         <i class="fa fa-plus-circle me-2">
+         </i>
+         Create New
+        </a>
+       </li>
+      </ul>
+      <div class="section-title">
+       Admin
+      </div>
+      <ul class="nav flex-column">
+       <li class="nav-item">
+        <a class="nav-link" href="./admin_dashboard.html#settings">
+         <i class="fa fa-gear me-2">
+         </i>
+         Settings
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link" href="./admin_login.html">
+         <i class="fa fa-right-from-bracket me-2">
+         </i>
+         Sign Out
+        </a>
+       </li>
+      </ul>
+     </nav>
+    </div>
+   </div>
+   <!-- Main Content -->
+   <main class="flex-grow-1 d-flex flex-column bg-surface-0">
+    <!-- System Status Banner -->
+    <div class="container-fluid mt-3">
+     <div aria-live="polite" class="SystemStatusBanner is-ok" role="status">
+      <span aria-hidden="true" class="status-dot status-ok">
+      </span>
+      <div class="CurrentStatusDisplay">
+       All systems operational
+      </div>
+      <div class="ms-auto d-none d-md-flex align-items-center gap-2">
+       <span class="badge badge-success">
+        Gateway
+       </span>
+       <span class="badge badge-success">
+        Registrar APIs
+       </span>
+       <span class="badge badge-success">
+        Notifications
+       </span>
+      </div>
+     </div>
+    </div>
+    <!-- Persistent Action Bar -->
+    <div aria-label="Announcement Actions" class="editor-actionbar border-bottom bg-white no-print" id="actionBar">
+     <div class="container-fluid py-2 d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-3">
+       <h1 class="h3 m-0">
+        Create/Edit Announcement
+       </h1>
+       <span class="chip" id="draftStateChip">
+        <i aria-hidden="true" class="fa fa-circle text-warning">
+        </i>
+        Draft
+       </span>
+       <span class="chip d-none" id="publishedStateChip">
+        <i aria-hidden="true" class="fa fa-circle text-success">
+        </i>
+        Published
+       </span>
+      </div>
+      <div class="ActionButtons">
+       <button class="btn btn-outline me-2" id="saveDraftBtn">
+        <i class="fa fa-floppy-disk me-1">
+        </i>
+        Save Draft
+       </button>
+       <button class="btn btn-secondary me-2" id="previewBtn">
+        <i class="fa fa-eye me-1">
+        </i>
+        Preview
+       </button>
+       <button class="btn btn-primary" id="publishBtn">
+        <i class="fa fa-paper-plane me-1">
+        </i>
+        Publish
+       </button>
+       <button class="btn btn-link ms-2 text-danger" id="cancelBtn">
+        <i class="fa fa-xmark me-1">
+        </i>
+        Cancel
+       </button>
+      </div>
+     </div>
+    </div>
+    <!-- Content Area -->
+    <div class="container-fluid py-3">
+     <div class="row g-3">
+      <!-- Editor Column -->
+      <div class="col-12 col-xl-8">
+       <div class="card fade-in" id="editorCard">
+        <div class="card-header d-flex align-items-center justify-content-between">
+         <div>
+          <div class="h5 m-0">
+           Announcement Editor
+          </div>
+          <small class="text-muted">
+           Fill in both English and Nepali content. All fields are required for publishing.
+          </small>
+         </div>
+         <div aria-hidden="true" class="d-none" id="loadingSpinner">
+          <div aria-label="Loading announcement" class="spinner" role="status">
+          </div>
+         </div>
+        </div>
+        <div class="card-body">
+         <!-- Language Tabs -->
+         <ul class="nav nav-tabs" id="languageTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+           <button aria-controls="pane-en" aria-selected="true" class="nav-link active" data-bs-target="#pane-en" data-bs-toggle="tab" id="tab-en" role="tab" type="button">
+            English
+           </button>
+          </li>
+          <li class="nav-item" role="presentation">
+           <button aria-controls="pane-np" aria-selected="false" class="nav-link" data-bs-target="#pane-np" data-bs-toggle="tab" id="tab-np" role="tab" type="button">
+            नेपाली
+           </button>
+          </li>
+         </ul>
+         <div class="tab-content pt-3" id="languageTabContent">
+          <!-- English Pane -->
+          <div aria-labelledby="tab-en" class="tab-pane fade show active" id="pane-en" role="tabpanel">
+           <div class="mb-3">
+            <label class="form-label" for="title_en">
+             Title (English)
+             <span class="text-danger">
+              *
+             </span>
+            </label>
+            <input class="form-control" id="title_en" maxlength="255" placeholder="Enter announcement title in English" required="" type="text"/>
+            <div class="form-text">
+             Between 5 and 255 characters.
+            </div>
+           </div>
+           <div class="mb-3">
+            <label class="form-label">
+             Body (English)
+             <span class="text-danger">
+              *
+             </span>
+            </label>
+            <div class="EnglishBodyEditor" id="editor_en">
+            </div>
+           </div>
+          </div>
+          <!-- Nepali Pane -->
+          <div aria-labelledby="tab-np" class="tab-pane fade" id="pane-np" role="tabpanel">
+           <div class="mb-3">
+            <label class="form-label lang-ne" for="title_np">
+             शीर्षक (नेपाली)
+             <span class="text-danger">
+              *
+             </span>
+            </label>
+            <input class="form-control lang-ne" id="title_np" maxlength="255" placeholder="यहाँ नेपाली शीर्षक लेख्नुहोस्" required="" type="text"/>
+            <div class="form-text">
+             Publish requires Nepali title and body too.
+            </div>
+           </div>
+           <div class="mb-3">
+            <label class="form-label lang-ne">
+             समाचार विवरण (नेपाली)
+             <span class="text-danger">
+              *
+             </span>
+            </label>
+            <div class="NepaliBodyEditor" id="editor_np">
+            </div>
+           </div>
+          </div>
+         </div>
+         <!-- Metadata Section -->
+         <div class="mt-4">
+          <h6 class="text-muted mb-2">
+           Metadata
+          </h6>
+          <div class="row g-3 align-items-end">
+           <div class="col-12 col-md-6">
+            <label class="form-label" for="source_selector">
+             Source
+             <span class="text-danger">
+              *
+             </span>
+            </label>
+            <select class="form-select" id="source_selector" required="">
+             <option disabled="" selected="" value="">
+              Select source
+             </option>
+             <option value="SEBON">
+              SEBON
+             </option>
+             <option value="CDSC">
+              CDSC
+             </option>
+             <option value="NEPSE">
+              NEPSE
+             </option>
+            </select>
+            <div class="form-text">
+             Official source displayed to users.
+            </div>
+           </div>
+           <div class="col-12 col-md-6">
+            <label class="form-label" for="tags_input">
+             Tags (optional)
+            </label>
+            <input class="form-control" id="tags_input" placeholder="e.g., IPO, Notice, Rights" type="text">
+             <div class="form-text">
+              Comma separated keywords.
+             </div>
+            </input>
+           </div>
+          </div>
+         </div>
+         <!-- Validation messages -->
+         <div class="alert alert-danger mt-3 d-none" id="validationErrors" role="alert">
+          <strong>
+           Fix the following to publish:
+          </strong>
+          <ul class="mb-0" id="errorList">
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Side Panel: Recent & Activity -->
+      <div class="col-12 col-xl-4">
+       <!-- Activity Chart -->
+       <div class="card mb-3">
+        <div class="card-header d-flex align-items-center justify-content-between">
+         <span class="h6 m-0">
+          Publishing Activity (30 days)
+         </span>
+         <i class="fa fa-chart-line text-accent">
+         </i>
+        </div>
+        <div class="card-body">
+         <canvas aria-label="Announcements over time" height="160" id="activityChart" role="img">
+         </canvas>
+        </div>
+       </div>
+       <!-- Recent Announcements Table -->
+       <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+         <div class="h6 m-0">
+          Recent Announcements
+         </div>
+         <div class="searchbar fit-content">
+          <i class="fa fa-search text-muted">
+          </i>
+          <input id="recentFilter" placeholder="Filter..." type="text"/>
+         </div>
+        </div>
+        <div class="table-responsive">
+         <table class="table table-hover align-middle mb-0" id="recentTable">
+          <thead>
+           <tr>
+            <th class="sortable" data-sort="title" scope="col">
+             Title
+             <i class="fa fa-sort ms-1">
+             </i>
+            </th>
+            <th class="sortable" data-sort="source" scope="col">
+             Source
+             <i class="fa fa-sort ms-1">
+             </i>
+            </th>
+            <th class="sortable" data-sort="date" scope="col">
+             Date
+             <i class="fa fa-sort ms-1">
+             </i>
+            </th>
+            <th scope="col">
+             Status
+            </th>
+            <th class="text-end" scope="col">
+             Actions
+            </th>
+           </tr>
+          </thead>
+          <tbody>
+           <tr>
+            <td>
+             [Draft] FY 2081/82 Annual Report Release
+            </td>
+            <td>
+             SEBON
+            </td>
+            <td data-value="2025-08-18">
+             18 Aug 2025
+            </td>
+            <td>
+             <span class="badge badge-warning">
+              Draft
+             </span>
+            </td>
+            <td class="text-end">
+             <button class="btn btn-sm btn-outline me-1 btn-preview-row">
+              <i class="fa fa-eye">
+              </i>
+             </button>
+             <a class="btn btn-sm btn-outline" href="./announcement_editor.html?announcementId=101">
+              <i class="fa fa-pen">
+              </i>
+             </a>
+            </td>
+           </tr>
+           <tr>
+            <td>
+             CDSC System Maintenance Notice
+            </td>
+            <td>
+             CDSC
+            </td>
+            <td data-value="2025-08-15">
+             15 Aug 2025
+            </td>
+            <td>
+             <span class="badge badge-success">
+              Published
+             </span>
+            </td>
+            <td class="text-end">
+             <button class="btn btn-sm btn-outline me-1 btn-preview-row">
+              <i class="fa fa-eye">
+              </i>
+             </button>
+             <a class="btn btn-sm btn-outline" href="./announcement_editor.html?announcementId=100">
+              <i class="fa fa-pen">
+              </i>
+             </a>
+            </td>
+           </tr>
+           <tr>
+            <td>
+             NEPSE Trading Holiday Announcement
+            </td>
+            <td>
+             NEPSE
+            </td>
+            <td data-value="2025-08-12">
+             12 Aug 2025
+            </td>
+            <td>
+             <span class="badge badge-success">
+              Published
+             </span>
+            </td>
+            <td class="text-end">
+             <button class="btn btn-sm btn-outline me-1 btn-preview-row">
+              <i class="fa fa-eye">
+              </i>
+             </button>
+             <a class="btn btn-sm btn-outline" href="./announcement_editor.html?announcementId=99">
+              <i class="fa fa-pen">
+              </i>
+             </a>
+            </td>
+           </tr>
+           <tr>
+            <td>
+             IPO Result Publication Window Update
+            </td>
+            <td>
+             SEBON
+            </td>
+            <td data-value="2025-08-10">
+             10 Aug 2025
+            </td>
+            <td>
+             <span class="badge badge-success">
+              Published
+             </span>
+            </td>
+            <td class="text-end">
+             <button class="btn btn-sm btn-outline me-1 btn-preview-row">
+              <i class="fa fa-eye">
+              </i>
+             </button>
+             <a class="btn btn-sm btn-outline" href="./announcement_editor.html?announcementId=98">
+              <i class="fa fa-pen">
+              </i>
+             </a>
+            </td>
+           </tr>
+           <tr>
+            <td>
+             [Draft] Registrar SLA Update
+            </td>
+            <td>
+             SEBON
+            </td>
+            <td data-value="2025-08-07">
+             07 Aug 2025
+            </td>
+            <td>
+             <span class="badge badge-warning">
+              Draft
+             </span>
+            </td>
+            <td class="text-end">
+             <button class="btn btn-sm btn-outline me-1 btn-preview-row">
+              <i class="fa fa-eye">
+              </i>
+             </button>
+             <a class="btn btn-sm btn-outline" href="./announcement_editor.html?announcementId=97">
+              <i class="fa fa-pen">
+              </i>
+             </a>
+            </td>
+           </tr>
+           <tr>
+            <td>
+             Guidelines for Upcoming Rights Issues
+            </td>
+            <td>
+             SEBON
+            </td>
+            <td data-value="2025-08-03">
+             03 Aug 2025
+            </td>
+            <td>
+             <span class="badge badge-success">
+              Published
+             </span>
+            </td>
+            <td class="text-end">
+             <button class="btn btn-sm btn-outline me-1 btn-preview-row">
+              <i class="fa fa-eye">
+              </i>
+             </button>
+             <a class="btn btn-sm btn-outline" href="./announcement_editor.html?announcementId=96">
+              <i class="fa fa-pen">
+              </i>
+             </a>
+            </td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+         <div class="small text-muted">
+          Showing 6 of 24 • Page 1 of 4
+         </div>
+         <nav>
+          <ul class="pagination pagination-sm mb-0">
+           <li class="page-item disabled">
+            <a class="page-link" href="#">
+             Prev
+            </a>
+           </li>
+           <li class="page-item active">
+            <a class="page-link" href="#">
+             1
+            </a>
+           </li>
+           <li class="page-item">
+            <a class="page-link" href="#">
+             2
+            </a>
+           </li>
+           <li class="page-item">
+            <a class="page-link" href="#">
+             3
+            </a>
+           </li>
+           <li class="page-item">
+            <a class="page-link" href="#">
+             Next
+            </a>
+           </li>
+          </ul>
+         </nav>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Footer (common component) -->
+    <style>
+     .admin-footer { background:#FFFFFF; border-top:1px solid #eee; color:#000000; }
+        .admin-footer a { color:#000000; text-decoration:none; }
+        .admin-footer a:hover { text-decoration:underline; }
+        .admin-footer .nav .nav-link { color:#000000; border-radius:.375rem; }
+        .admin-footer .nav .nav-link:hover { background:rgba(0,0,0,0.06); }
+    </style>
+    <footer class="admin-footer mt-auto py-3 no-print">
+     <div class="container">
+      <div class="row align-items-center gy-2">
+       <div class="col-12 col-md-6">
+        <ul class="nav">
+         <li class="nav-item">
+          <a class="nav-link" href="./monitoring_dashboard.html">
+           <i class="fa fa-chart-line me-1">
+           </i>
+           Monitoring
+          </a>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="./announcement_editor.html">
+           <i class="fa fa-bullhorn me-1">
+           </i>
+           Announcements
+          </a>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="./status_editor.html">
+           <i class="fa fa-exclamation-triangle me-1">
+           </i>
+           Status
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div class="col-12 col-md-3 text-md-center">
+        <a class="d-inline-flex align-items-center" href="./admin_dashboard.html">
+         <img alt="SEBON" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sebonlogo/100/20';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px;"/>
+         <span class="small">
+          SEBON Admin
+         </span>
+        </a>
+       </div>
+       <div class="col-12 col-md-3 text-md-end">
+        <a class="me-3 small" href="./legal_terms.html?doc=terms">
+         Terms
+        </a>
+        <a class="small" href="./legal_terms.html?doc=privacy">
+         Privacy
+        </a>
+       </div>
+      </div>
+     </div>
+    </footer>
+   </main>
+  </div>
+  <!-- Toast Container for notifications -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+   <div aria-atomic="true" aria-live="polite" class="toast align-items-center" id="liveToast" role="status">
+    <div class="d-flex">
+     <div class="toast-body" id="toastBody">
+      Saved successfully.
+     </div>
+     <button aria-label="Close" class="btn-close me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Bootstrap 5 JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- Quill JS -->
+  <script src="https://cdn.quilljs.com/1.3.7/quill.min.js">
+  </script>
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.all.min.js">
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <script>
+   // Brand: Initialize Quill editors
+const quillOptions = {
+    theme: 'snow',
+    placeholder: 'Write the announcement body here...',
+    modules: {
+        toolbar: [
+            [{
+                header: [1, 2, 3, false]
+            }],
+            ['bold', 'italic', 'underline'],
+            [{
+                list: 'ordered'
+            }, {
+                list: 'bullet'
+            }],
+            ['link'],
+            ['clean']
+        ]
+    }
+};
+
+const editorEn = new Quill('#editor_en', quillOptions);
+const editorNp = new Quill('#editor_np', quillOptions);
+
+// State
+let isDirty = false;
+let isLoading = false;
+let isPublished = false;
+
+const titleEnEl = document.getElementById('title_en');
+const titleNpEl = document.getElementById('title_np');
+const sourceEl = document.getElementById('source_selector');
+const tagsEl = document.getElementById('tags_input');
+const draftChip = document.getElementById('draftStateChip');
+const publishedChip = document.getElementById('publishedStateChip');
+
+// Handle dirty state
+const markDirty = () => {
+    isDirty = true;
+};
+titleEnEl.addEventListener('input', markDirty);
+titleNpEl.addEventListener('input', markDirty);
+sourceEl.addEventListener('change', markDirty);
+tagsEl.addEventListener('input', markDirty);
+editorEn.on('text-change', markDirty);
+editorNp.on('text-change', markDirty);
+
+// Validation
+function getValidationErrors() {
+    const errors = [];
+    const titleEn = titleEnEl.value.trim();
+    const titleNp = titleNpEl.value.trim();
+    const bodyEn = editorEn.getText().trim();
+    const bodyNp = editorNp.getText().trim();
+    const source = sourceEl.value;
+    if (titleEn.length < 5 || titleEn.length > 255) errors.push('English title must be between 5 and 255 characters.');
+    if (!bodyEn) errors.push('English body is required.');
+    if (titleNp.length < 1) errors.push('Nepali title is required.');
+    if (!bodyNp) errors.push('Nepali body is required.');
+    if (!source) errors.push('Please select an official source.');
+    return errors;
+}
+
+function showValidation(errors) {
+    const container = document.getElementById('validationErrors');
+    const list = document.getElementById('errorList');
+    if (errors.length === 0) {
+        container.classList.add('d-none');
+        list.innerHTML = '';
+    } else {
+        container.classList.remove('d-none');
+        list.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+    }
+}
+
+function isFormValid() {
+    return getValidationErrors().length === 0;
+}
+
+// Buttons
+const saveDraftBtn = document.getElementById('saveDraftBtn');
+const previewBtn = document.getElementById('previewBtn');
+const publishBtn = document.getElementById('publishBtn');
+const cancelBtn = document.getElementById('cancelBtn');
+
+function refreshActionStates() {
+    publishBtn.disabled = !isFormValid();
+}
+
+// Toast
+const toastEl = document.getElementById('liveToast');
+const toastBody = document.getElementById('toastBody');
+const toast = new bootstrap.Toast(toastEl, {
+    delay: 2500
+});
+
+function showToast(msg) {
+    toastBody.textContent = msg;
+    toast.show();
+}
+
+// Mock load if announcementId present
+function getParam(name) {
+    const url = new URL(window.location.href);
+    return url.searchParams.get(name);
+}
+
+const announcementId = getParam('announcementId');
+const newFlag = getParam('new');
+
+(function initLoad() {
+    if (announcementId) {
+        isLoading = true;
+        document.getElementById('loadingSpinner').classList.remove('d-none');
+        setTimeout(() => {
+            // Mock fetched values
+            titleEnEl.value = 'Sample Announcement #' + announcementId;
+            titleNpEl.value = 'नमुना सूचना #' + announcementId;
+            editorEn.clipboard.dangerouslyPasteHTML('<p>This is the <strong>English</strong> body for announcement #' + announcementId + '.</p>');
+            editorNp.clipboard.dangerouslyPasteHTML('<p class="lang-ne">यो सूचना #' + announcementId + ' को नेपाली सामग्री हो।</p>');
+            sourceEl.value = ['SEBON', 'CDSC', 'NEPSE'][Math.floor(Math.random() * 3)];
+            isLoading = false;
+            document.getElementById('loadingSpinner').classList.add('d-none');
+            isDirty = false;
+            refreshActionStates();
+        }, 800);
+    } else if (newFlag === 'true') {
+        // new announcement composition
+        isDirty = false;
+    }
+    refreshActionStates();
+})();
+
+// Save Draft handler
+saveDraftBtn.addEventListener('click', function() {
+    showValidation([]);
+    // Simulate save
+    showToast('Draft saved locally.');
+    isDirty = false;
+});
+
+// Publish handler
+publishBtn.addEventListener('click', function() {
+    const errors = getValidationErrors();
+    showValidation(errors);
+    if (errors.length > 0) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Cannot Publish',
+            html: '<ul style="text-align:left">' + errors.map(e => `<li>${e}</li>`).join('') + '</ul>'
+        });
+        return;
+    }
+    Swal.fire({
+        icon: 'question',
+        title: 'Publish Announcement?',
+        text: 'Are you sure you want to publish this announcement for all users?',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Publish',
+        cancelButtonText: 'Cancel'
+    }).then(res => {
+        if (res.isConfirmed) {
+            Swal.showLoading();
+            setTimeout(() => {
+                Swal.close();
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Published',
+                    text: 'Announcement published successfully.'
+                });
+                isPublished = true;
+                draftChip.classList.add('d-none');
+                publishedChip.classList.remove('d-none');
+                isDirty = false;
+            }, 900);
+        }
+    });
+});
+
+// Preview handler
+function buildPreviewHTML(lang) {
+    const source = sourceEl.value || 'SEBON';
+    const title = lang === 'en' ? (titleEnEl.value || 'Untitled') : (titleNpEl.value || 'शीर्षक');
+    const bodyHTML = lang === 'en' ? editorEn.root.innerHTML : editorNp.root.innerHTML;
+    const date = new Date().toLocaleString();
+    return `
+        <div class="preview-mobile">
+          <div class="preview-header">
+            <div class="d-flex align-items-center"><i class="fa fa-bullhorn me-2"></i><strong>${source}</strong></div>
+            <small class="text-muted">${date}</small>
+          </div>
+          <div class="preview-body">
+            <div class="h5 mb-2 ${lang==='np'?'lang-ne':''}">${title}</div>
+            <article class="ArticleBody">${bodyHTML}</article>
+          </div>
+        </div>`;
+}
+
+function openPreview() {
+    const html = `
+        <div class="d-flex justify-content-center mb-2 gap-2">
+          <button id="prevEn" class="btn btn-outline btn-sm">English</button>
+          <button id="prevNp" class="btn btn-outline btn-sm">नेपाली</button>
+        </div>
+        <div id="previewContainer">${buildPreviewHTML('en')}</div>`;
+    Swal.fire({
+        width: 520,
+        html: html,
+        showConfirmButton: false,
+        showCloseButton: true,
+        didOpen: () => {
+            document.getElementById('prevEn').addEventListener('click', () => {
+                document.getElementById('previewContainer').innerHTML = buildPreviewHTML('en');
+            });
+            document.getElementById('prevNp').addEventListener('click', () => {
+                document.getElementById('previewContainer').innerHTML = buildPreviewHTML('np');
+            });
+        }
+    });
+}
+
+previewBtn.addEventListener('click', openPreview);
+
+// Cancel handler
+cancelBtn.addEventListener('click', function() {
+    if (isDirty) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Discard changes?',
+            text: 'You have unsaved changes. Do you want to discard them?',
+            showCancelButton: true,
+            confirmButtonText: 'Discard',
+            cancelButtonText: 'Keep Editing'
+        }).then(r => {
+            if (r.isConfirmed) {
+                window.location.href = './admin_dashboard.html';
+            }
+        });
+    } else {
+        window.location.href = './admin_dashboard.html';
+    }
+});
+
+// Recent table filter and sort
+const filterInput = document.getElementById('recentFilter');
+filterInput.addEventListener('input', function() {
+    const term = this.value.toLowerCase();
+    document.querySelectorAll('#recentTable tbody tr').forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(term) ? '' : 'none';
+    });
+});
+
+document.querySelectorAll('#recentTable thead th.sortable').forEach(th => {
+    th.style.cursor = 'pointer';
+    th.addEventListener('click', () => {
+        const key = th.getAttribute('data-sort');
+        const rows = Array.from(document.querySelectorAll('#recentTable tbody tr'));
+        const asc = !th.classList.contains('sorted-asc');
+        document.querySelectorAll('#recentTable thead th').forEach(h => h.classList.remove('sorted-asc', 'sorted-desc'));
+        th.classList.add(asc ? 'sorted-asc' : 'sorted-desc');
+        rows.sort((a, b) => {
+            let av, bv;
+            if (key === 'date') {
+                av = a.querySelector('[data-value]')?.getAttribute('data-value');
+                bv = b.querySelector('[data-value]')?.getAttribute('data-value');
+            } else if (key === 'title') {
+                av = a.cells[0].innerText.toLowerCase();
+                bv = b.cells[0].innerText.toLowerCase();
+            } else if (key === 'source') {
+                av = a.cells[1].innerText.toLowerCase();
+                bv = b.cells[1].innerText.toLowerCase();
+            }
+            return asc ? (av > bv ? 1 : -1) : (av < bv ? 1 : -1);
+        });
+        const tbody = document.querySelector('#recentTable tbody');
+        rows.forEach(r => tbody.appendChild(r));
+    });
+});
+
+// Row preview
+document.querySelectorAll('.btn-preview-row').forEach(btn => btn.addEventListener('click', () => openPreview()));
+
+// Activity Chart
+const ctx = document.getElementById('activityChart');
+if (ctx) {
+    const labels = Array.from({
+        length: 8
+    }, (_, i) => `W${i+1}`);
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Published',
+                data: [2, 3, 4, 2, 5, 4, 6, 5],
+                fill: false,
+                borderColor: '#0099D2',
+                backgroundColor: 'rgba(0,153,210,0.2)',
+                tension: 0.25,
+                pointRadius: 3
+            }, {
+                label: 'Drafts Saved',
+                data: [1, 2, 1, 3, 2, 2, 1, 3],
+                borderColor: '#6C757D',
+                backgroundColor: 'rgba(108,117,125,0.2)',
+                tension: 0.25,
+                pointRadius: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false
+                }
+            },
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Periodically validate to update publish button
+setInterval(refreshActionStates, 500);
+  </script>
+ </body>
+</html>
